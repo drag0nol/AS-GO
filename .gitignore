@@ -175,3 +175,7 @@ x86/
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+# Unity project package dependencies
+!/Packages/manifest.json
+!/Packages/packages-lock.json
