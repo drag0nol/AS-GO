@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="NaughtyAttributes.Test.csproj" />
+  <Project Path="CFXREditor.csproj" />
+  <Project Path="NaughtyAttributes.Editor.csproj" />
+  <Project Path="NaughtyAttributes.Core.csproj" />
+  <Project Path="CFXRRuntime.csproj" />
+</Solution>
