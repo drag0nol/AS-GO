@@ -99,20 +99,27 @@ public class PlayerInput : MonoBehaviour
     private void EnableGoingUp(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingUp = true;
+        Debug.Log("Going up start");
+        
     }
     
     private void DisableGoingUp(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingUp = false;
+        Debug.Log("Going up stop");
+        
     }
     
     private void EnableGoingDown(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingDown = true;
+        Debug.Log("Going down start");
     }
     
     private void DisableGoingDown(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingDown = false;
+        Debug.Log("Going down stop");
+        
     }
 }

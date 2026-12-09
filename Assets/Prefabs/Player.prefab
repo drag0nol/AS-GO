@@ -140,13 +140,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMotor
   _pRef: {fileID: 4865204245307058882}
   _moveSpeed: 5
+  _maxSpeed: 5
   _sprintMultiplier: 2
   _lookSpeed: 2
   _FOV: 60
   _FOVAdder: 0
-  _jumpHeight: 0
-  _jumpTime: 0
-  _isJumping: 0
+  _isGoingUp: 0
+  _isGoingDown: 0
   _moveDirection: {x: 0, y: 0, z: 0}
   _lookDirection: {x: 0, y: 0}
 --- !u!1 &5164295730581726811
@@ -160,6 +160,7 @@ GameObject:
   - component: {fileID: 7913102137854991783}
   - component: {fileID: 4865204245307058882}
   - component: {fileID: 6777709563823568500}
+  - component: {fileID: 2796757496441776382}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -201,6 +202,7 @@ MonoBehaviour:
   _playerInput: {fileID: 6372923007686845315}
   _playerRoot: {fileID: 5164295730581726811}
   _camera: {fileID: 0}
+  _rigidbody: {fileID: 6777709563823568500}
 --- !u!54 &6777709563823568500
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -210,8 +212,8 @@ Rigidbody:
   m_GameObject: {fileID: 5164295730581726811}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -228,6 +230,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!136 &2796757496441776382
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5164295730581726811}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5923939838707674360
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,6 +299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
   _moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _LookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _goUpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _goDownAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _playerMotor: {fileID: 8226497015070761044}
