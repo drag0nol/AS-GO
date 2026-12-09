@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: db4318a9e5ed3654b9dab06c944b5ca6
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _unlock: {fileID: 4287886917730743253, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - _lock: {fileID: 8379134942449306513, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
