@@ -7,24 +7,22 @@ public class PlayerInput : MonoBehaviour
     [Header("Input Actions References")]
     [SerializeField] InputActionReference _moveAction;
     [SerializeField] InputActionReference _LookAction;
-    [SerializeField] InputActionReference _jumpAction;
-    [SerializeField] InputActionReference _attackAction;
+    [SerializeField] InputActionReference _goUpAction;
+    [SerializeField] InputActionReference _goDownAction;
     [SerializeField] InputActionReference _sprintAction;
-    
 
+    [SerializeField] private PlayerMotor _playerMotor;
+    
     // Events for input actions
     public event Action<Vector2> OnMove;
     public event Action<Vector2> OnLook;
-    public event Action OnJump;
-    public event Action OnAttack;
     public event Action<bool> OnSprint;
     
     private void Start()
     {
         _moveAction.action.Enable();
         _LookAction.action.Enable();
-        _jumpAction.action.Enable();
-        _attackAction.action.Enable();
+        _goUpAction.action.Enable();
         _sprintAction.action.Enable();
 
         _moveAction.action.performed += HandleMove;
@@ -33,9 +31,11 @@ public class PlayerInput : MonoBehaviour
         _LookAction.action.performed += HandleLook;
         // _LookAction.action.canceled += HandleLookCanceled;
         
-        _jumpAction.action.performed += HandleJump;
-
-        _attackAction.action.performed += HandleAttack;
+        _goUpAction.action.started += EnableGoingUp;
+        _goUpAction.action.canceled += DisableGoingUp;
+        
+        _goDownAction.action.started += EnableGoingDown;
+        _goDownAction.action.canceled += DisableGoingDown;
 
         _sprintAction.action.started += HandleSprint;
         _sprintAction.action.canceled += HandleSprintCanceled;
@@ -49,9 +49,11 @@ public class PlayerInput : MonoBehaviour
         _LookAction.action.performed -= HandleLook;
         // _LookAction.action.canceled -= HandleLookCanceled;
         
-        _jumpAction.action.performed -= HandleJump;
-        _attackAction.action.performed -= HandleAttack;
+        _goUpAction.action.started -= EnableGoingUp;
+        _goUpAction.action.canceled -= DisableGoingUp;
         
+        _goDownAction.action.started -= EnableGoingDown;
+        _goDownAction.action.canceled -= DisableGoingDown;
         
         _sprintAction.action.started -= HandleSprint;
         _sprintAction.action.canceled -= HandleSprintCanceled;
@@ -89,13 +91,28 @@ public class PlayerInput : MonoBehaviour
     //    OnLook?.Invoke(Vector2.zero);
     //}
 
-    private void HandleJump(InputAction.CallbackContext context)
+    /*private void HandleGoUp(InputAction.CallbackContext context)
     {
-        OnJump?.Invoke();
-    }
+        OnGoUp?.Invoke();
+    }*/
 
-    private void HandleAttack(InputAction.CallbackContext context)
+    private void EnableGoingUp(InputAction.CallbackContext context)
     {
-        OnAttack?.Invoke();
+        _playerMotor.IsGoingUp = true;
+    }
+    
+    private void DisableGoingUp(InputAction.CallbackContext context)
+    {
+        _playerMotor.IsGoingUp = false;
+    }
+    
+    private void EnableGoingDown(InputAction.CallbackContext context)
+    {
+        _playerMotor.IsGoingDown = true;
+    }
+    
+    private void DisableGoingDown(InputAction.CallbackContext context)
+    {
+        _playerMotor.IsGoingDown = false;
     }
 }
