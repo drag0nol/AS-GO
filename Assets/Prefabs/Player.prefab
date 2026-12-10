@@ -139,14 +139,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMotor
   _pRef: {fileID: 4865204245307058882}
-  _moveSpeed: 5
-  _maxSpeed: 5
+  _moveSpeed: 20
+  _maxSpeed: 20
   _sprintMultiplier: 2
   _lookSpeed: 2
   _FOV: 60
   _FOVAdder: 0
   _isGoingUp: 0
   _isGoingDown: 0
+  _strafeMultiplier: 0.75
+  _backwardMultiplier: 0.5
+  _gamepadLookSpeed: 150
   _moveDirection: {x: 0, y: 0, z: 0}
   _lookDirection: {x: 0, y: 0}
 --- !u!1 &5164295730581726811
