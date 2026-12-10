@@ -15,7 +15,7 @@ public class PlayerInput : MonoBehaviour
     
     // Events for input actions
     public event Action<Vector2> OnMove;
-    public event Action<Vector2> OnLook;
+    public event Action<Vector2, bool> OnLook;
     public event Action<bool> OnSprint;
     
     private void Start()
@@ -29,7 +29,7 @@ public class PlayerInput : MonoBehaviour
         _moveAction.action.canceled += HandleMoveCanceled;
 
         _LookAction.action.performed += HandleLook;
-        // _LookAction.action.canceled += HandleLookCanceled;
+        _LookAction.action.canceled += HandleLookCanceled;
         
         _goUpAction.action.started += EnableGoingUp;
         _goUpAction.action.canceled += DisableGoingUp;
@@ -47,7 +47,7 @@ public class PlayerInput : MonoBehaviour
         _moveAction.action.canceled -= HandleMoveCanceled;
         
         _LookAction.action.performed -= HandleLook;
-        // _LookAction.action.canceled -= HandleLookCanceled;
+        _LookAction.action.canceled -= HandleLookCanceled;
         
         _goUpAction.action.started -= EnableGoingUp;
         _goUpAction.action.canceled -= DisableGoingUp;
@@ -82,14 +82,13 @@ public class PlayerInput : MonoBehaviour
     
     private void HandleLook(InputAction.CallbackContext context)
     {
-        Vector2 lookInput = context.ReadValue<Vector2>();
-        OnLook?.Invoke(lookInput);
+        OnLook?.Invoke(context.ReadValue<Vector2>(), context.control.device is Gamepad);
     }
     
-    //private void HandleLookCanceled(InputAction.CallbackContext context)
-    //{
-    //    OnLook?.Invoke(Vector2.zero);
-    //}
+    private void HandleLookCanceled(InputAction.CallbackContext context)
+    {
+        OnLook?.Invoke(Vector2.zero, context.control.device is Gamepad);
+    }
 
     /*private void HandleGoUp(InputAction.CallbackContext context)
     {
@@ -99,27 +98,24 @@ public class PlayerInput : MonoBehaviour
     private void EnableGoingUp(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingUp = true;
-        Debug.Log("Going up start");
-        
+        // Debug.Log("Going up start");
     }
     
     private void DisableGoingUp(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingUp = false;
-        Debug.Log("Going up stop");
-        
+        // Debug.Log("Going up stop");
     }
     
     private void EnableGoingDown(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingDown = true;
-        Debug.Log("Going down start");
+        // Debug.Log("Going down start");
     }
     
     private void DisableGoingDown(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingDown = false;
-        Debug.Log("Going down stop");
-        
+        // Debug.Log("Going down stop");
     }
 }

@@ -17,6 +17,12 @@ public class PlayerMotor : MonoBehaviour
     [SerializeField] private bool _isGoingUp;
     [SerializeField] private bool _isGoingDown;
     
+    [SerializeField] private float _strafeMultiplier = 0.75f;
+    [SerializeField] private float _backwardMultiplier = 0.5f;
+    
+    [SerializeField] private float _gamepadLookSpeed = 150f;
+    bool _lookIsGamepad;
+    
     public bool IsGoingUp { get => _isGoingUp; set => _isGoingUp = value; }
     public bool IsGoingDown { get => _isGoingDown; set => _isGoingDown = value; }
     
@@ -60,36 +66,52 @@ public class PlayerMotor : MonoBehaviour
 
     void FixedUpdate()
     {
-        _pRef.Rigidbody.AddRelativeForce(_moveDirection * _moveSpeed * _sprintMultiplier, ForceMode.Acceleration);
-        
-        if (_pRef.Rigidbody.linearVelocity.magnitude > _maxSpeed * _sprintMultiplier)
-            _pRef.Rigidbody.linearVelocity = _pRef.Rigidbody.linearVelocity.normalized * _maxSpeed * _sprintMultiplier;
+        Vector3 dir = _moveDirection;
+        dir.x *= _strafeMultiplier;
+        if (dir.z < 0f) dir.z *= _backwardMultiplier;
 
+        if (dir != Vector3.zero)
+        {
+            Vector3 targetVel = _pRef.Rigidbody.rotation * dir * _maxSpeed * _sprintMultiplier;
+
+            float targetSpeed = targetVel.magnitude;
+            Vector3 targetDir = targetVel / targetSpeed;
+
+            float currentSpeed = Vector3.Dot(_pRef.Rigidbody.linearVelocity, targetDir);
+
+            if (currentSpeed < targetSpeed)
+            {
+                float add = Mathf.Min(_moveSpeed * Time.fixedDeltaTime, targetSpeed - currentSpeed);
+                _pRef.Rigidbody.AddForce(targetDir * add, ForceMode.VelocityChange);
+            }
+        }
+        
+        
         if (_isGoingUp)
         {
             _pRef.Rigidbody.AddForce(Vector3.up * _moveSpeed, ForceMode.Acceleration);
-            Debug.Log("Going Up");
+            // Debug.Log("Going Up");
         }
         if (_isGoingDown)
         {
             _pRef.Rigidbody.AddForce(Vector3.down * _moveSpeed, ForceMode.Acceleration);
-            Debug.Log("Going Down");
+            // Debug.Log("Going Down");
         }
         
-        Vector2 lookDelta = _lookDirection;
-        _lookDirection = Vector2.zero;
+        Vector2 lookDelta;
+        if (_lookIsGamepad)
+        {
+            lookDelta = _lookDirection * _gamepadLookSpeed * Time.fixedDeltaTime;
+        }
+        else
+        {
+            lookDelta = _lookDirection * 0.1f * _lookSpeed;
+            _lookDirection = Vector2.zero;
+        }
 
-         _pRef.PlayerRoot.transform.Rotate(
-             Vector3.up,
-             lookDelta.x * 0.1f * _lookSpeed,
-             Space.World
-         );
+        _pRef.PlayerRoot.transform.Rotate(Vector3.up, lookDelta.x, Space.World);
 
-        _cameraPitch = Mathf.Clamp(
-            _cameraPitch - lookDelta.y * 0.1f * _lookSpeed,
-            -90f,
-            90f
-        );
+        _cameraPitch = Mathf.Clamp(_cameraPitch - lookDelta.y, -90f, 90f);
         
         _pRef.transform.rotation = Quaternion.Euler(
             _cameraPitch,
@@ -132,8 +154,12 @@ public class PlayerMotor : MonoBehaviour
             _moveDirection = new Vector3(ctx.x, 0, ctx.y);
     }
 
-    void HandleLook(Vector2 ctx)
+    void HandleLook(Vector2 ctx, bool isGamepad)
     {
-        _lookDirection = ctx;
+        _lookIsGamepad = isGamepad;
+        if (isGamepad)
+            _lookDirection = ctx;
+        else
+            _lookDirection += ctx;
     }
 }
