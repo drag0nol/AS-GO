@@ -19,16 +19,9 @@ public class PlayerMotor : MonoBehaviour
     [SerializeField] private bool _isJumping;
     
     
-
-    
-    
-    
     float _cameraPitch;
     float _cameraYawOffset;
     bool _isSprinting;
-    
-    
-
     
     
     [Header("Debug")]
@@ -142,26 +135,28 @@ public class PlayerMotor : MonoBehaviour
 
     async void JumpLoop()
     {
-        float initYAxis = _pRef.PlayerRoot.transform.position.y;
-        
-        float targetYAxis = _pRef.PlayerRoot.transform.position.y + _jumpHeight;
-        
-        float step = _jumpHeight / _jumpTime;
-        
-        Debug.Log($"{initYAxis}: {targetYAxis}: {step}");
+        // float initYAxis = _pRef.PlayerRoot.transform.position.y;
+        //
+        // float targetYAxis = _pRef.PlayerRoot.transform.position.y + _jumpHeight;
+        //
+        // float step = _jumpHeight / _jumpTime;
+        //
+        // Debug.Log($"{initYAxis}: {targetYAxis}: {step}");
+        //
+        // // init pos -> target
+        // while (_pRef.PlayerRoot.transform.position.y < targetYAxis)
+        // {
+        //     _pRef.PlayerRoot.transform.position += Vector3.up * step * _jumpHeight * Time.deltaTime;
+        //     await Awaitable.NextFrameAsync();
+        // }
+        //
+        // while (!Physics.Raycast(transform.position, Vector3.down, 1.1f))
+        // {
+        //     _pRef.PlayerRoot.transform.position -= Vector3.up * step * Time.deltaTime;
+        //     await Awaitable.NextFrameAsync();
+        // }
 
-        // init pos -> target
-        while (_pRef.PlayerRoot.transform.position.y < targetYAxis)
-        {
-            _pRef.PlayerRoot.transform.position += Vector3.up * step * _jumpHeight * Time.deltaTime;
-            await Awaitable.NextFrameAsync();
-        }
-
-        while (!Physics.Raycast(transform.position, Vector3.down, 1.1f))
-        {
-            _pRef.PlayerRoot.transform.position -= Vector3.up * step * Time.deltaTime;
-            await Awaitable.NextFrameAsync();
-        }
+        await Awaitable.NextFrameAsync();
         
         _isJumping = false;
     }

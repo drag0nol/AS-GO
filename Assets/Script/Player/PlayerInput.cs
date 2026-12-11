@@ -8,7 +8,6 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] InputActionReference _moveAction;
     [SerializeField] InputActionReference _LookAction;
     [SerializeField] InputActionReference _jumpAction;
-    [SerializeField] InputActionReference _attackAction;
     [SerializeField] InputActionReference _sprintAction;
     
 
@@ -16,7 +15,6 @@ public class PlayerInput : MonoBehaviour
     public event Action<Vector2> OnMove;
     public event Action<Vector2> OnLook;
     public event Action OnJump;
-    public event Action OnAttack;
     public event Action<bool> OnSprint;
     
     private void Start()
@@ -24,7 +22,6 @@ public class PlayerInput : MonoBehaviour
         _moveAction.action.Enable();
         _LookAction.action.Enable();
         _jumpAction.action.Enable();
-        _attackAction.action.Enable();
         _sprintAction.action.Enable();
 
         _moveAction.action.performed += HandleMove;
@@ -34,8 +31,6 @@ public class PlayerInput : MonoBehaviour
         // _LookAction.action.canceled += HandleLookCanceled;
         
         _jumpAction.action.performed += HandleJump;
-
-        _attackAction.action.performed += HandleAttack;
 
         _sprintAction.action.started += HandleSprint;
         _sprintAction.action.canceled += HandleSprintCanceled;
@@ -50,8 +45,6 @@ public class PlayerInput : MonoBehaviour
         // _LookAction.action.canceled -= HandleLookCanceled;
         
         _jumpAction.action.performed -= HandleJump;
-        _attackAction.action.performed -= HandleAttack;
-        
         
         _sprintAction.action.started -= HandleSprint;
         _sprintAction.action.canceled -= HandleSprintCanceled;
@@ -83,19 +76,9 @@ public class PlayerInput : MonoBehaviour
         Vector2 lookInput = context.ReadValue<Vector2>();
         OnLook?.Invoke(lookInput);
     }
-    
-    //private void HandleLookCanceled(InputAction.CallbackContext context)
-    //{
-    //    OnLook?.Invoke(Vector2.zero);
-    //}
 
     private void HandleJump(InputAction.CallbackContext context)
     {
         OnJump?.Invoke();
-    }
-
-    private void HandleAttack(InputAction.CallbackContext context)
-    {
-        OnAttack?.Invoke();
     }
 }
