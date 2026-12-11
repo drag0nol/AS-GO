@@ -15,6 +15,5 @@ public class PlayerReferences : MonoBehaviour
     public GameObject PlayerRoot => _playerRoot;
     
     public Camera Camera => _camera;
-
     public Rigidbody Rigidbody => _rigidbody;
 }
