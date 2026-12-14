@@ -1113,7 +1113,7 @@
                     "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "LeftTrigger",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -1124,7 +1124,7 @@
                     "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Gamepad",
                     "action": "LeftTrigger",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -1135,7 +1135,7 @@
                     "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "RightTrigger",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -1146,18 +1146,18 @@
                     "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Gamepad",
                     "action": "RightTrigger",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "1a3f7241-a979-4a34-9511-f388f148629e",
-                    "path": "<Mouse>/{Forward}",
+                    "id": "7b4c95ae-afb0-44a5-ad07-ec51be926787",
+                    "path": "<Mouse>/scroll",
                     "interactions": "",
-                    "processors": "",
-                    "groups": "",
+                    "processors": "Invert",
+                    "groups": ";Keyboard&Mouse",
                     "action": "WeaponSwapUp",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -1168,18 +1168,18 @@
                     "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Gamepad",
                     "action": "WeaponSwapUp",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "7e7be964-9482-4758-a7e7-6e3ca102921d",
-                    "path": "<Mouse>/{Back}",
+                    "id": "e0ee4351-925f-496d-963d-27a3d73dd652",
+                    "path": "<Mouse>/scroll",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "WeaponSwapDown",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -1190,7 +1190,7 @@
                     "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Gamepad",
                     "action": "WeaponSwapDown",
                     "isComposite": false,
                     "isPartOfComposite": false

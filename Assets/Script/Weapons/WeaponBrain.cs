@@ -20,18 +20,103 @@ public class WeaponBrain : MonoBehaviour
     [Header("Switch Weapon Input")] 
     [SerializeField] private InputActionReference _switchLeftWeapon;
     [SerializeField] private InputActionReference _switchRightWeapon;
+    
+    [SerializeField] private InputActionReference _switchAkimbo;
+    [SerializeField] private InputActionReference _switchJet;
+    [SerializeField] private InputActionReference _switchHandSlash;
+    [SerializeField] private InputActionReference _switchNone;
 
     [Header("Brain Settings")] 
-    [SerializeField] private GameObject _weapons;
+    [SerializeField] private List<GameObject> _weapons;
     [SerializeField] private GameObject _currentWeapon;
     [SerializeField] private WEAPON_TYPE _currentWeaponIndex;
+
 
     public event Action LeftWeaponTrigger;
     public event Action RightWeaponTrigger;
 
-    void Awake()
+    void Start()
     {
+        if (_switchLeftWeapon)
+        {
+            _switchLeftWeapon.action.performed += SwitchLeft;
+        }
+        
     }
+
+    private void OnDestroy()
+    {
+        if (_switchLeftWeapon)
+        {
+            _switchLeftWeapon.action.performed -= SwitchLeft;
+        }
+    }
+
+    [ContextMenu("DisableAll")]
+    void DisableWeapons()
+    {
+        foreach (GameObject weapon in _weapons)
+        {
+            weapon.SetActive(false);
+        }
+    }
+
+    void SwitchLeft(InputAction.CallbackContext context)
+    {
+        Debug.Log("Switch Left");
+        if (_currentWeaponIndex == WEAPON_TYPE.AKIMBO)
+            _currentWeaponIndex = WEAPON_TYPE.HANDSLASH;
+        else
+        {
+            _currentWeaponIndex -= 1;
+        }
+        SetActiveWeapon(_currentWeaponIndex);
+    }
+    
+    void SwitchRight(InputAction.CallbackContext context)
+    {
+        Debug.Log("Switch Left");
+        if (_currentWeaponIndex == WEAPON_TYPE.HANDSLASH)
+            _currentWeaponIndex = WEAPON_TYPE.AKIMBO;
+        else
+        {
+            _currentWeaponIndex += 1;
+        }
+        SetActiveWeapon(_currentWeaponIndex);
+    }
+    
+    
+    void SetActiveWeapon(WEAPON_TYPE index)
+    {
+        _currentWeapon.SetActive(false);
+        _currentWeaponIndex = index;
+        _currentWeapon =  _weapons[(int)index];
+        _currentWeapon.SetActive(true);
+    }
+
+    
+    
+    
+    void SetAkimbo()
+    {
+        SetActiveWeapon(WEAPON_TYPE.AKIMBO);
+    }
+    
+    void SetJet()
+    {
+        SetActiveWeapon(WEAPON_TYPE.JETSTREAM);
+    }
+
+    void SetHANDSLASH()
+    {
+        SetActiveWeapon(WEAPON_TYPE.HANDSLASH);
+    }
+
+    void SetNONE()
+    {
+        SetActiveWeapon(WEAPON_TYPE.NONE);
+    }
+    
     
     
     
