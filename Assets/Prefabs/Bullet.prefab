@@ -9,9 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5235356814193994727}
-  - component: {fileID: 1674840888715386783}
+  - component: {fileID: 1029277980441792643}
   - component: {fileID: 6212310289253318009}
-  - component: {fileID: 6916748198501156688}
+  - component: {fileID: 7895103667511665744}
   - component: {fileID: -5266383431338096307}
   - component: {fileID: -7189455072017637080}
   m_Layer: 0
@@ -31,19 +31,19 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.10000001, y: 0.10000001, z: 0.10000001}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!33 &1674840888715386783
+--- !u!33 &1029277980441792643
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4021111764421483265}
-  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &6212310289253318009
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -93,8 +93,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &6916748198501156688
-CapsuleCollider:
+--- !u!135 &7895103667511665744
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -111,10 +111,8 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
+  serializedVersion: 3
   m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &-5266383431338096307
 Rigidbody:
@@ -125,7 +123,7 @@ Rigidbody:
   m_GameObject: {fileID: 4021111764421483265}
   serializedVersion: 5
   m_Mass: 0.05
-  m_LinearDamping: 3
+  m_LinearDamping: 1.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -156,3 +154,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _rb: {fileID: -5266383431338096307}
+  _collider: {fileID: 7895103667511665744}
+  _lifeSpan: 5
+  _speed: 75

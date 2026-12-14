@@ -16,18 +16,28 @@ public class AkimboLogic : MonoBehaviour
     
     [Header("Booleans")]
     [SerializeField] private bool _isReadyToFire = true;
+    [SerializeField] private bool _isAutomatic = false;
 
     void Awake()
     {
         _fireInput.action.Enable();
 
         _fireInput.action.performed += Shoot;
+        _fireInput.action.canceled += CancelShoot;
+    }
+    
+    void Reset()
+    {
+        _damage = 15;
+        _fireRate = 0.3f;
+        _spread = 30f;
+        _bulletsPerShot = 1;
     }
 
     void Start()
     {
         _damage = 15;
-        _fireRate = 0.1f;
+        _fireRate = 0.3f;
         _spread = 30f;
         _bulletsPerShot = 1;
     }
@@ -35,6 +45,7 @@ public class AkimboLogic : MonoBehaviour
     void OnDestroy()
     {
         _fireInput.action.performed -= Shoot;
+        _fireInput.action.canceled -= CancelShoot;
     }
     
     async void Shoot(InputAction.CallbackContext context)
@@ -42,11 +53,22 @@ public class AkimboLogic : MonoBehaviour
         if (!_isReadyToFire) return;
         
         _isReadyToFire = false;
-
-        FireBullet();
+        _isAutomatic = true;
         
-        await Awaitable.WaitForSecondsAsync(_fireRate);
-        _isReadyToFire = true;
+        while (_isAutomatic)
+        {
+            FireBullet();
+
+            await Awaitable.WaitForSecondsAsync(_fireRate);
+            _isReadyToFire = true;
+
+            if (!_fireInput.action.inProgress) _isAutomatic = false;
+        }
+    }
+
+    void CancelShoot(InputAction.CallbackContext context)
+    {
+        _isAutomatic = false;
     }
     
     void FireBullet()
