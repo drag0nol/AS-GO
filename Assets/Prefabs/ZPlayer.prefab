@@ -353,13 +353,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMotor
   _pRef: {fileID: 4865204245307058882}
   _moveSpeed: 5
+  _maxSpeed: 0
   _sprintMultiplier: 2
   _lookSpeed: 2
   _FOV: 60
   _FOVAdder: 0
-  _jumpHeight: 0
-  _jumpTime: 0
-  _isJumping: 0
+  _isGoingUp: 0
+  _isGoingDown: 0
+  _strafeMultiplier: 0.75
+  _backwardMultiplier: 0.5
+  _gamepadLookSpeed: 150
   _moveDirection: {x: 0, y: 0, z: 0}
   _lookDirection: {x: 0, y: 0}
 --- !u!1 &5164295730581726811
@@ -416,6 +419,7 @@ MonoBehaviour:
   _playerInput: {fileID: 8657997965654469685}
   _playerRoot: {fileID: 5164295730581726811}
   _camera: {fileID: 0}
+  _rigidbody: {fileID: 0}
 --- !u!54 &6777709563823568500
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -532,8 +536,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
   _moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _LookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _goUpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _goDownAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _playerMotor: {fileID: 8226497015070761044}
 --- !u!1 &5994295620849271747
 GameObject:
   m_ObjectHideFlags: 0
