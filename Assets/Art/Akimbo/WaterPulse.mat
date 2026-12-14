@@ -36,7 +36,7 @@ Material:
     - _Ripple: 0.68
     - _Spread: 0.73
     m_Colors:
-    - _Crest: {r: 0.14, g: 1.05, b: 0.91, a: 1}
-    - _Depth: {r: 0.02, g: 0.32, b: 0.86, a: 1}
+    - _Crest: {r: 1.05, g: 0.1429319, b: 0.92144436, a: 1}
+    - _Depth: {r: 0.85882354, g: 0.01960782, b: 0.75432897, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
