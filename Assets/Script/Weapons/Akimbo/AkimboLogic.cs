@@ -6,7 +6,7 @@ public class AkimboLogic : MonoBehaviour
 {
     [Header("Weapons Settings")]
     [SerializeField] private int _damage;
-    [SerializeField] private float _fireRate, _spread;
+    [SerializeField] private float _fireRate;
     [SerializeField] private int _bulletsPerShot;
     [SerializeField] private GameObject _bulletPrefab;
     [SerializeField] private Transform _bulletSpawn;
@@ -17,20 +17,11 @@ public class AkimboLogic : MonoBehaviour
     [Header("Booleans")]
     [SerializeField] private bool _isReadyToFire = true;
     [SerializeField] private bool _isAutomatic = false;
-
-    void Awake()
-    {
-        _fireInput.action.Enable();
-
-        _fireInput.action.performed += Shoot;
-        _fireInput.action.canceled += CancelShoot;
-    }
     
     void Reset()
     {
         _damage = 15;
         _fireRate = 0.3f;
-        _spread = 30f;
         _bulletsPerShot = 1;
     }
 
@@ -38,8 +29,13 @@ public class AkimboLogic : MonoBehaviour
     {
         _damage = 15;
         _fireRate = 0.3f;
-        _spread = 30f;
         _bulletsPerShot = 1;
+        
+        
+        _fireInput.action.Enable();
+
+        _fireInput.action.performed += Shoot;
+        _fireInput.action.canceled += CancelShoot;
     }
 
     void OnDestroy()

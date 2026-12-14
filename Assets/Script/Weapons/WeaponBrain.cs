@@ -22,7 +22,7 @@ public class WeaponBrain : MonoBehaviour
     [SerializeField] private InputActionReference _switchRightWeapon;
 
     [Header("Brain Settings")] 
-    [SerializeField] private GameObject _weapons;
+    [SerializeField] private List<GameObject> _weapons;
     [SerializeField] private GameObject _currentWeapon;
     [SerializeField] private WEAPON_TYPE _currentWeaponIndex;
 
@@ -32,7 +32,5 @@ public class WeaponBrain : MonoBehaviour
     void Awake()
     {
     }
-    
-    
     
 }
