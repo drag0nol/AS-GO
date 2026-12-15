@@ -284,7 +284,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8483136107564532191}
-  - component: {fileID: 398725717225389385}
   m_Layer: 0
   m_Name: HSStartPoint
   m_TagString: Untagged
@@ -301,31 +300,12 @@ Transform:
   m_GameObject: {fileID: 3147690771388384928}
   serializedVersion: 2
   m_LocalRotation: {x: -0.008726465, y: 0, z: 0, w: 0.999962}
-  m_LocalPosition: {x: 0, y: -0.369, z: 0.556}
+  m_LocalPosition: {x: 0, y: -0.479, z: 0.558}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3851356375386548905}
   m_LocalEulerAnglesHint: {x: -18.209, y: 0, z: 0}
---- !u!114 &398725717225389385
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3147690771388384928}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4baf68ad2bc78a94a9dc6729ae663adc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JetStreamLogic
-  _damage: 15
-  _fireRate: 20
-  _bulletPrefab: {fileID: 2985569178665049416, guid: 3bf8574ef7d2cd54ca272745ec90be25, type: 3}
-  _bulletSpawn: {fileID: 8483136107564532191}
-  _fireInput: {fileID: -2080307275912490235, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _playerMotor: {fileID: 8226497015070761044}
-  _isReadyToFire: 1
 --- !u!1 &3426197310489933352
 GameObject:
   m_ObjectHideFlags: 0
@@ -559,9 +539,10 @@ MonoBehaviour:
   _fireRate: 20
   _bulletPrefab: {fileID: 2985569178665049416, guid: 3bf8574ef7d2cd54ca272745ec90be25, type: 3}
   _bulletSpawn: {fileID: 8483136107564532191}
+  _rayDistance: 0
   _fireInput: {fileID: -2080307275912490235, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _playerMotor: {fileID: 8226497015070761044}
-  _isReadyToFire: 1
+  _isReadyToFire: 0
 --- !u!1 &5923939838707674360
 GameObject:
   m_ObjectHideFlags: 0

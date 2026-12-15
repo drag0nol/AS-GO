@@ -64,6 +64,7 @@ public class AkimboLogic : MonoBehaviour
 
     void CancelShoot(InputAction.CallbackContext context)
     {
+        _isReadyToFire = true;
         _isAutomatic = false;
     }
     

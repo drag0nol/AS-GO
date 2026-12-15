@@ -16,7 +16,7 @@ public class JetStreamLogic : MonoBehaviour
     [SerializeField] private PlayerMotor _playerMotor;
     
     [Header("Booleans")]
-    [SerializeField] private bool _isReadyToFire = true;
+    [SerializeField] private bool _isReadyToFire = false;
 
     void Awake()
     {
@@ -36,7 +36,7 @@ public class JetStreamLogic : MonoBehaviour
     void Start()
     {
         _damage = 15;
-        _fireRate = 0.3f;
+        _fireRate = 20f;
         _rayDistance = 50f;
     }
 
@@ -63,10 +63,12 @@ public class JetStreamLogic : MonoBehaviour
     {
         if (!_isReadyToFire) return;
         _isReadyToFire = false;
+
+        RaycastHit hit;
         
-        _playerMotor.enabled = false;
-        
-        FireBullet();
+        if (Physics.Raycast(_bulletSpawn.position, transform.forward, out hit, _rayDistance))
+            if (hit.collider.gameObject.GetComponent<EnemyTag>())
+                FireBullet(hit.point);
 
         await Awaitable.WaitForSecondsAsync(_fireRate);
         _isReadyToFire = true;
@@ -74,21 +76,34 @@ public class JetStreamLogic : MonoBehaviour
 
     void CancelShoot(InputAction.CallbackContext context)
     {
-        _playerMotor.enabled = true;
+        _isReadyToFire = true;
     }
     
-    void FireBullet()
+    void FireBullet(Vector3 hitPos)
     {
-        RaycastHit hit;
-
-        if (Physics.Raycast(_bulletSpawn.position, transform.forward, out hit, 500))
-        {
+            // var spawnPos = new Vector3(
+            //     (hitPos.x - _bulletSpawn.transform.position.x) * 0.5f,
+            //     (hitPos.y - _bulletSpawn.transform.position.y) * 0.5f,
+            //     (hitPos.z - _bulletSpawn.transform.position.z) * 0.5f);
+            //
+            // Instantiate(_bulletPrefab, (spawnPos), _bulletPrefab.gameObject.transform.rotation);
+            //
+            // Debug.Log(spawnPos + "spawnPos" + hitPos + "hit" + _bulletSpawn.position);
+            
+            Vector3 pos = Vector3.Lerp(_bulletSpawn.position,hitPos,(float)0.5);
+            GameObject segObj = (GameObject)Instantiate(_bulletPrefab);
+            segObj.transform.position = pos;
+            segObj.transform.LookAt(hitPos);
+            
+            Vector3 newScale = segObj.transform.localScale;
+            newScale.z = Vector3.Distance(_bulletSpawn.position,hitPos) * 5 + 0.5f;
+            segObj.transform.localScale = newScale;
             
             /*
              * calculer le centre du ray
              * instanciate un cylindre au centre et le scale de Raydist/2
              */
-            
+
             /*
              *
 m_transform = GetComponent<Transform>();
@@ -100,7 +115,7 @@ void ShootLaser()
 {
     if (Physics2D. Raycast (m_transform.position, transform.right))
     {
-        RaycastHit2D _hit = Physics2D. Raycast(laserFirePoint.position, transform.right); 
+        RaycastHit2D _hit = Physics2D. Raycast(laserFirePoint.position, transform.right);
         Draw2DRay (laserFirePoint.position, _hit.point);
     }
     else
@@ -110,11 +125,11 @@ void ShootLaser()
 }
 void Draw2DRay (Vector2 startPos, Vector2 endPos)
 {
-    m_lineRenderer.SetPosition(0, startPos); 
+    m_lineRenderer.SetPosition(0, startPos);
     m_lineRenderer.SetPosition(1, endPos);
 S}
-             * 
+             *
              */
-        }
+        
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class JetStreamBehaviour : MonoBehaviour
@@ -6,23 +7,21 @@ public class JetStreamBehaviour : MonoBehaviour
     
     [Header("JetStream Settings")]
     [SerializeField] private float _lifeSpan = 5f;
-    [SerializeField] private float _speed = 75;
+    [SerializeField] private float _speed = 2500;
     
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        Destroy(gameObject, _lifeSpan);
     }
 
-    void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.GetComponent<PlayerTag>())
+        if (other.gameObject.GetComponent<PlayerTag>())
             return;
         
-        if (collision.gameObject.GetComponent<EnemyTag>())
-            Debug.Log("Enemy");
-            //collision.gameObject.GetComponent<Rigidbody>().AddForce(-transform.forward * _speed);
+        if (other.gameObject.GetComponent<EnemyTag>())
+            other.gameObject.GetComponent<Rigidbody>().AddForce(gameObject.transform.up * _speed);
     }
-
 }
