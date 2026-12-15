@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 public class AkimboLogic : MonoBehaviour
 {
     [Header("Weapons Settings")]
-    [SerializeField] private int _damage;
     [SerializeField] private float _fireRate;
     [SerializeField] private int _bulletsPerShot;
     [SerializeField] private GameObject _bulletPrefab;
@@ -20,14 +19,12 @@ public class AkimboLogic : MonoBehaviour
     
     void Reset()
     {
-        _damage = 15;
         _fireRate = 0.3f;
         _bulletsPerShot = 1;
     }
 
     void Start()
     {
-        _damage = 15;
         _fireRate = 0.3f;
         _bulletsPerShot = 1;
         
