@@ -1134,6 +1134,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "New action",
+                    "type": "Value",
+                    "id": "9a82afa7-4246-4820-8c4f-511ee550efa6",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -1183,10 +1193,10 @@
                 },
                 {
                     "name": "",
-                    "id": "7b4c95ae-afb0-44a5-ad07-ec51be926787",
-                    "path": "<Mouse>/scroll",
+                    "id": "3ef2185f-0b2f-49f8-a851-39953fa75c1b",
+                    "path": "<Mouse>/scroll/up",
                     "interactions": "",
-                    "processors": "Invert",
+                    "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "WeaponSwapUp",
                     "isComposite": false,
@@ -1205,8 +1215,8 @@
                 },
                 {
                     "name": "",
-                    "id": "e0ee4351-925f-496d-963d-27a3d73dd652",
-                    "path": "<Mouse>/scroll",
+                    "id": "98cba757-355c-490f-82db-6e866586800b",
+                    "path": "<Mouse>/scroll/down",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",

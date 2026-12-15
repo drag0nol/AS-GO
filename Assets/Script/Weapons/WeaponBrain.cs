@@ -42,6 +42,11 @@ public class WeaponBrain : MonoBehaviour
             _switchLeftWeapon.action.performed += SwitchLeft;
         }
 
+        if (_switchRightWeapon)
+        {
+            _switchRightWeapon.action.performed += SwitchRight;
+        }
+
         if (_switchAkimbo)
             _switchAkimbo.action.performed += SetAkimbo;
         if (_switchJet)
@@ -61,6 +66,10 @@ public class WeaponBrain : MonoBehaviour
         if (_switchLeftWeapon)
         {
             _switchLeftWeapon.action.performed -= SwitchLeft;
+        }
+        if (_switchRightWeapon)
+        {
+            _switchRightWeapon.action.performed -= SwitchRight;
         }
         if (_switchAkimbo)
             _switchAkimbo.action.performed -= SetAkimbo;
@@ -103,7 +112,7 @@ public class WeaponBrain : MonoBehaviour
     
     void SwitchRight(InputAction.CallbackContext context)
     {
-        Debug.Log("Switch Left");
+        Debug.Log("Switch Right");
         if (_currentWeaponIndex == WEAPON_TYPE.HANDSLASH)
             _currentWeaponIndex = WEAPON_TYPE.AKIMBO;
         else
