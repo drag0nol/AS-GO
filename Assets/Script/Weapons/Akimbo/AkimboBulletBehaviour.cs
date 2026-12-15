@@ -12,7 +12,6 @@ public class AkimboBulletBehaviour : MonoBehaviour
     [SerializeField] private int _damage;
     
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _lifeSpan = 5f;

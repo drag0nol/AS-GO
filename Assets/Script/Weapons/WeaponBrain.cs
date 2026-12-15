@@ -39,12 +39,12 @@ public class WeaponBrain : MonoBehaviour
     {
         if (_switchLeftWeapon)
         {
-            _switchLeftWeapon.action.performed += SwitchLeft;
+            _switchLeftWeapon.action.started += SwitchLeft;
         }
 
         if (_switchRightWeapon)
         {
-            _switchRightWeapon.action.performed += SwitchRight;
+            _switchRightWeapon.action.started += SwitchRight;
         }
 
         if (_switchAkimbo)
@@ -65,11 +65,11 @@ public class WeaponBrain : MonoBehaviour
     {
         if (_switchLeftWeapon)
         {
-            _switchLeftWeapon.action.performed -= SwitchLeft;
+            _switchLeftWeapon.action.started -= SwitchLeft;
         }
         if (_switchRightWeapon)
         {
-            _switchRightWeapon.action.performed -= SwitchRight;
+            _switchRightWeapon.action.started -= SwitchRight;
         }
         if (_switchAkimbo)
             _switchAkimbo.action.performed -= SetAkimbo;

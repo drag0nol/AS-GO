@@ -58,7 +58,7 @@ MonoBehaviour:
   _switchNone: {fileID: 0}
   _weapons:
   - {fileID: 4021781982009433277}
-  - {fileID: 0}
+  - {fileID: 7806259100951064451}
   - {fileID: 2758008552996232577}
   - {fileID: 1905881260913385657}
   _currentWeapon: {fileID: 4021781982009433277}
