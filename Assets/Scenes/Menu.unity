@@ -347,6 +347,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 3321335100758730763, guid: 14655bb975bbf7f4cb09db0ed7db1f56, type: 3}
+      propertyPath: _playScene
+      value: test palette 02
+      objectReference: {fileID: 0}
+    - target: {fileID: 3951711882203542012, guid: 14655bb975bbf7f4cb09db0ed7db1f56, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3951711882203542012, guid: 14655bb975bbf7f4cb09db0ed7db1f56, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8301887
+      objectReference: {fileID: 0}
+    - target: {fileID: 3951711882203542012, guid: 14655bb975bbf7f4cb09db0ed7db1f56, type: 3}
+      propertyPath: m_Color.g
+      value: 0.34062022
+      objectReference: {fileID: 0}
+    - target: {fileID: 3951711882203542012, guid: 14655bb975bbf7f4cb09db0ed7db1f56, type: 3}
+      propertyPath: m_Color.r
+      value: 0.11356357
+      objectReference: {fileID: 0}
+    - target: {fileID: 3951711882203542012, guid: 14655bb975bbf7f4cb09db0ed7db1f56, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6752836280989685014, guid: 14655bb975bbf7f4cb09db0ed7db1f56, type: 3}
       propertyPath: m_Pivot.x
       value: 0
