@@ -587,6 +587,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MouseLock
   _unlock: {fileID: 4287886917730743253, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _lock: {fileID: 8379134942449306513, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!1001 &1760134377104295685
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.91087
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.22123
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3982553719203745826, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_Name
+      value: Akimbo
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -595,3 +652,4 @@ SceneRoots:
   - {fileID: 328708424}
   - {fileID: 401164605}
   - {fileID: 437219161}
+  - {fileID: 1760134377104295685}
