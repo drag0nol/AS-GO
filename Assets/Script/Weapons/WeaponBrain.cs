@@ -41,7 +41,19 @@ public class WeaponBrain : MonoBehaviour
         {
             _switchLeftWeapon.action.performed += SwitchLeft;
         }
+
+        if (_switchAkimbo)
+            _switchAkimbo.action.performed += SetAkimbo;
+        if (_switchJet)
+            _switchJet.action.performed += SetJet;
+        if (_switchHandSlash)
+            _switchHandSlash.action.performed += SetHANDSLASH;
         
+        if (_leftAttackTrigger)
+            _leftAttackTrigger.action.performed += FireLeft;
+        if (_rightAttackTrigger)
+            _rightAttackTrigger.action.performed += FireRight;
+
     }
 
     private void OnDestroy()
@@ -50,6 +62,22 @@ public class WeaponBrain : MonoBehaviour
         {
             _switchLeftWeapon.action.performed -= SwitchLeft;
         }
+        if (_switchAkimbo)
+            _switchAkimbo.action.performed -= SetAkimbo;
+        if (_switchJet)
+            _switchJet.action.performed -= SetJet;
+        if (_switchHandSlash)
+            _switchHandSlash.action.performed -= SetHANDSLASH;
+    }
+
+    void FireLeft(InputAction.CallbackContext context)
+    {
+        LeftWeaponTrigger.Invoke();
+    }
+
+    void FireRight(InputAction.CallbackContext context)
+    {
+        RightWeaponTrigger.Invoke();
     }
 
     [ContextMenu("DisableAll")]
@@ -97,17 +125,17 @@ public class WeaponBrain : MonoBehaviour
     
     
     
-    void SetAkimbo()
+    void SetAkimbo(InputAction.CallbackContext context)
     {
         SetActiveWeapon(WEAPON_TYPE.AKIMBO);
     }
     
-    void SetJet()
+    void SetJet(InputAction.CallbackContext context)
     {
         SetActiveWeapon(WEAPON_TYPE.JETSTREAM);
     }
 
-    void SetHANDSLASH()
+    void SetHANDSLASH(InputAction.CallbackContext context)
     {
         SetActiveWeapon(WEAPON_TYPE.HANDSLASH);
     }
