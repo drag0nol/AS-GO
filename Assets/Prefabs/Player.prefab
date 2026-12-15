@@ -48,16 +48,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19991535d0fc8e449b585bfdd18f8197, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponBrain
-  _leftAttackTrigger: {fileID: 0}
-  _rightAttackTrigger: {fileID: 0}
-  _switchLeftWeapon: {fileID: 0}
-  _switchRightWeapon: {fileID: 0}
+  _leftAttackTrigger: {fileID: -2080307275912490235, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _rightAttackTrigger: {fileID: 984881506165407999, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchLeftWeapon: {fileID: 9147668890123783062, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchRightWeapon: {fileID: -5220492201783245248, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchAkimbo: {fileID: -8510407500330516848, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchJet: {fileID: -2862981276677890814, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchHandSlash: {fileID: 8115270337827046188, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchNone: {fileID: 0}
   _weapons:
   - {fileID: 4021781982009433277}
   - {fileID: 6121007313585434604}
   - {fileID: 2758008552996232577}
   - {fileID: 1905881260913385657}
-  _currentWeapon: {fileID: 0}
+  _currentWeapon: {fileID: 4021781982009433277}
   _currentWeaponIndex: 0
 --- !u!1 &804448284106456792
 GameObject:
@@ -137,7 +141,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8096698079954925090
 Transform:
   m_ObjectHideFlags: 0
@@ -459,7 +463,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2640133149249241012
 Transform:
   m_ObjectHideFlags: 0
@@ -522,10 +526,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMotor
   _pRef: {fileID: 4865204245307058882}
-  _moveSpeed: 20
-  _maxSpeed: 20
+  _moveSpeed: 40
+  _maxSpeed: 40
   _sprintMultiplier: 2
-  _lookSpeed: 5
+  _lookSpeed: 10
   _FOV: 60
   _FOVAdder: 0
   _isGoingUp: 0
@@ -549,7 +553,7 @@ GameObject:
   - component: {fileID: 3666108979529583938}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -616,7 +620,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!114 &3666108979529583938
 MonoBehaviour:
