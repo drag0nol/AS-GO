@@ -156,4 +156,4 @@ MonoBehaviour:
   _rb: {fileID: -5266383431338096307}
   _collider: {fileID: 7895103667511665744}
   _lifeSpan: 5
-  _speed: 75
+  _speed: 350
