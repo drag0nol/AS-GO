@@ -33,8 +33,16 @@ public class WeaponBrain : MonoBehaviour
 
 
     public event Action LeftWeaponTrigger;
+    public event Action LeftWeaponTriggerEnd;
+    
     public event Action RightWeaponTrigger;
+    public event Action RightWeaponTriggerEnd;
 
+    void Awake()
+    {
+        DisableWeapons();
+    }
+    
     void Start()
     {
         if (_switchLeftWeapon)
@@ -55,9 +63,15 @@ public class WeaponBrain : MonoBehaviour
             _switchHandSlash.action.performed += SetHANDSLASH;
         
         if (_leftAttackTrigger)
+        {
             _leftAttackTrigger.action.performed += FireLeft;
+            _leftAttackTrigger.action.canceled += StopFireLeft;
+        }
         if (_rightAttackTrigger)
+        {
             _rightAttackTrigger.action.performed += FireRight;
+            _rightAttackTrigger.action.canceled += StopFireRight;
+        }
 
     }
 
@@ -79,20 +93,37 @@ public class WeaponBrain : MonoBehaviour
             _switchHandSlash.action.performed -= SetHANDSLASH;
         
         if (_leftAttackTrigger)
+        {
             _leftAttackTrigger.action.performed -= FireLeft;
+            _leftAttackTrigger.action.canceled -= StopFireLeft;
+        }
         if (_rightAttackTrigger)
+        {
             _rightAttackTrigger.action.performed -= FireRight;
+            _rightAttackTrigger.action.canceled -= StopFireRight;
+        }
     }
 
     void FireLeft(InputAction.CallbackContext context)
     {
         LeftWeaponTrigger?.Invoke();
     }
+    void StopFireLeft(InputAction.CallbackContext context)
+    {
+        LeftWeaponTriggerEnd?.Invoke();
+    }
 
     void FireRight(InputAction.CallbackContext context)
     {
         RightWeaponTrigger?.Invoke();
     }
+    void StopFireRight(InputAction.CallbackContext context)
+    {
+        RightWeaponTriggerEnd?.Invoke();
+    }
+
+    
+    
 
     [ContextMenu("DisableAll")]
     void DisableWeapons()
