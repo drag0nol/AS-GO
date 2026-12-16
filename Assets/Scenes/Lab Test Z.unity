@@ -925,6 +925,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 79fc30e2113eda84ab8653d4623e43aa, type: 3}
+--- !u!1 &956037518 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2807400156745219267, guid: 640e5c55579cd9b4d87e43ffb9f1db2e, type: 3}
+  m_PrefabInstance: {fileID: 1114123717}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1052630684
 GameObject:
   m_ObjectHideFlags: 0
@@ -1157,6 +1162,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 991950817220033473, guid: 640e5c55579cd9b4d87e43ffb9f1db2e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4865204245307058882, guid: 640e5c55579cd9b4d87e43ffb9f1db2e, type: 3}
       propertyPath: _camera
       value: 
@@ -1165,6 +1174,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ZPlayer
       objectReference: {fileID: 0}
+    - target: {fileID: 5533943441684120633, guid: 640e5c55579cd9b4d87e43ffb9f1db2e, type: 3}
+      propertyPath: _currentWeapon
+      value: 
+      objectReference: {fileID: 956037518}
     - target: {fileID: 7913102137854991783, guid: 640e5c55579cd9b4d87e43ffb9f1db2e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.46308

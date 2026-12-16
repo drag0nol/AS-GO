@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 4449673318136372075}
   - component: {fileID: 658779733173296193}
   - component: {fileID: 1860782850441797288}
-  - component: {fileID: 8507921798915387692}
   - component: {fileID: 2471090560992068446}
   m_Layer: 0
   m_Name: ZEnemy
@@ -108,21 +107,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LifeSystem
   _maxHealth: 100
   _health: 100
---- !u!114 &8507921798915387692
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7949851793952147581}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15d5dee5242d7c94c818899847259c14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemyreferences
-  _enemyRoot: {fileID: 7949851793952147581}
-  _lifeSystem: {fileID: 1860782850441797288}
-  _rigidbody: {fileID: 2916526163332425493}
 --- !u!114 &2471090560992068446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,7 +119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dc3039ffefdc4f42847b5aaca995a2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMotor
-  _eReferences: {fileID: 8507921798915387692}
+  _eReferences: {fileID: 6786247428662381513}
   _moveSpeed: 0
   _moveSpeedVariation: 0
   _maxSpeed: 0
@@ -156,6 +140,7 @@ GameObject:
   - component: {fileID: 2916526163332425493}
   - component: {fileID: 5266834363120128298}
   - component: {fileID: 4806374659141825993}
+  - component: {fileID: 6786247428662381513}
   m_Layer: 0
   m_Name: fiuaf
   m_TagString: Untagged
@@ -238,3 +223,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6786247428662381513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8111964528414286616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15d5dee5242d7c94c818899847259c14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemyreferences
+  _enemyRoot: {fileID: 7949851793952147581}
+  _lifeSystem: {fileID: 1860782850441797288}
+  _rigidbody: {fileID: 2916526163332425493}
