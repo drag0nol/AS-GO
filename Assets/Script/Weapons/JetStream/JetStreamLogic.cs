@@ -9,21 +9,14 @@ public class JetStreamLogic : MonoBehaviour
     [SerializeField] private GameObject _bulletPrefab;
     [SerializeField] private Transform _bulletSpawn;
     [SerializeField] private float _rayDistance;
-    
-    [Header("References")]
-    [SerializeField] private InputActionReference _fireInput;
+
+    [Header("References")] 
+    [SerializeField] private WeaponBrain _weaponBrain;
     [SerializeField] private PlayerMotor _playerMotor;
     
     [Header("Booleans")]
     [SerializeField] private bool _isReadyToFire = false;
 
-    void Awake()
-    {
-        _fireInput.action.Enable();
-
-        _fireInput.action.performed += Shoot;
-        _fireInput.action.canceled += CancelShoot;
-    }
     
     void Reset()
     {
@@ -37,10 +30,34 @@ public class JetStreamLogic : MonoBehaviour
         _rayDistance = 50f;
     }
 
+    void OnEnable()
+    {
+        if (_weaponBrain)
+        {
+            _weaponBrain.LeftWeaponTrigger += Shoot;
+            _weaponBrain.LeftWeaponTriggerEnd += CancelShoot;
+        }
+        
+    }
+
+    void OnDisable()
+    {
+        if (_weaponBrain)
+        {
+            _weaponBrain.LeftWeaponTrigger -= Shoot;
+            _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
+        }
+        
+    }
+    
+
     void OnDestroy()
     {
-        _fireInput.action.performed -= Shoot;
-        _fireInput.action.canceled -= CancelShoot;
+        if (_weaponBrain)
+        {
+            _weaponBrain.LeftWeaponTrigger -= Shoot;
+            _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
+        }
     }
 
     private void Update()
@@ -56,7 +73,7 @@ public class JetStreamLogic : MonoBehaviour
         }
     }
 
-    async void Shoot(InputAction.CallbackContext context)
+    async void Shoot()
     {
         if (!_isReadyToFire) return;
         _isReadyToFire = false;
@@ -71,7 +88,7 @@ public class JetStreamLogic : MonoBehaviour
         _isReadyToFire = true;
     }
 
-    void CancelShoot(InputAction.CallbackContext context)
+    void CancelShoot()
     {
         _isReadyToFire = true;
     }

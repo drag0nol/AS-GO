@@ -11,7 +11,7 @@ public class AkimboLogic : MonoBehaviour
     [SerializeField] private Transform _bulletSpawn;
     
     [Header("References")]
-    [SerializeField] private InputActionReference _fireInput;
+    [SerializeField] private WeaponBrain _weaponBrain;
     
     [Header("Booleans")]
     [SerializeField] private bool _isReadyToFire = true;
@@ -29,37 +29,57 @@ public class AkimboLogic : MonoBehaviour
         _bulletsPerShot = 1;
         
         
-        _fireInput.action.Enable();
-
-        _fireInput.action.performed += Shoot;
-        _fireInput.action.canceled += CancelShoot;
     }
+
+    void OnEnable()
+    {
+        if (_weaponBrain)
+        {
+            _weaponBrain.LeftWeaponTrigger += Shoot;
+            _weaponBrain.LeftWeaponTriggerEnd += CancelShoot;
+        }
+        
+    }
+
+    void OnDisable()
+    {
+        if (_weaponBrain)
+        {
+            _weaponBrain.LeftWeaponTrigger -= Shoot;
+            _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
+        }
+        
+    }
+    
 
     void OnDestroy()
     {
-        _fireInput.action.performed -= Shoot;
-        _fireInput.action.canceled -= CancelShoot;
+        if (_weaponBrain)
+        {
+            _weaponBrain.LeftWeaponTrigger -= Shoot;
+            _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
+        }
     }
     
-    async void Shoot(InputAction.CallbackContext context)
+    
+    
+    async void Shoot()
     {
+        _isAutomatic = true;
         if (!_isReadyToFire) return;
         
         _isReadyToFire = false;
-        _isAutomatic = true;
         
         while (_isAutomatic)
         {
-            FireBullet();
-
+            FireBullet();    
             await Awaitable.WaitForSecondsAsync(_fireRate);
-            _isReadyToFire = true;
-
-            if (!_fireInput.action.inProgress) _isAutomatic = false;
         }
+        
+        _isReadyToFire = true;
     }
 
-    void CancelShoot(InputAction.CallbackContext context)
+    void CancelShoot()
     {
         _isReadyToFire = true;
         _isAutomatic = false;

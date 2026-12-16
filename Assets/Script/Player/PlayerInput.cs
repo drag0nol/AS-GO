@@ -23,6 +23,7 @@ public class PlayerInput : MonoBehaviour
         _moveAction.action.Enable();
         _LookAction.action.Enable();
         _goUpAction.action.Enable();
+        _goDownAction.action.Enable();
         _sprintAction.action.Enable();
 
         _moveAction.action.performed += HandleMove;

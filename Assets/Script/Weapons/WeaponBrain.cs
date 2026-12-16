@@ -33,13 +33,26 @@ public class WeaponBrain : MonoBehaviour
 
 
     public event Action LeftWeaponTrigger;
+    public event Action LeftWeaponTriggerEnd;
+    
     public event Action RightWeaponTrigger;
+    public event Action RightWeaponTriggerEnd;
 
+    void Awake()
+    {
+        DisableWeapons();
+    }
+    
     void Start()
     {
         if (_switchLeftWeapon)
         {
-            _switchLeftWeapon.action.performed += SwitchLeft;
+            _switchLeftWeapon.action.started += SwitchLeft;
+        }
+
+        if (_switchRightWeapon)
+        {
+            _switchRightWeapon.action.started += SwitchRight;
         }
 
         if (_switchAkimbo)
@@ -50,9 +63,15 @@ public class WeaponBrain : MonoBehaviour
             _switchHandSlash.action.performed += SetHANDSLASH;
         
         if (_leftAttackTrigger)
+        {
             _leftAttackTrigger.action.performed += FireLeft;
+            _leftAttackTrigger.action.canceled += StopFireLeft;
+        }
         if (_rightAttackTrigger)
+        {
             _rightAttackTrigger.action.performed += FireRight;
+            _rightAttackTrigger.action.canceled += StopFireRight;
+        }
 
     }
 
@@ -60,7 +79,11 @@ public class WeaponBrain : MonoBehaviour
     {
         if (_switchLeftWeapon)
         {
-            _switchLeftWeapon.action.performed -= SwitchLeft;
+            _switchLeftWeapon.action.started -= SwitchLeft;
+        }
+        if (_switchRightWeapon)
+        {
+            _switchRightWeapon.action.started -= SwitchRight;
         }
         if (_switchAkimbo)
             _switchAkimbo.action.performed -= SetAkimbo;
@@ -68,17 +91,39 @@ public class WeaponBrain : MonoBehaviour
             _switchJet.action.performed -= SetJet;
         if (_switchHandSlash)
             _switchHandSlash.action.performed -= SetHANDSLASH;
+        
+        if (_leftAttackTrigger)
+        {
+            _leftAttackTrigger.action.performed -= FireLeft;
+            _leftAttackTrigger.action.canceled -= StopFireLeft;
+        }
+        if (_rightAttackTrigger)
+        {
+            _rightAttackTrigger.action.performed -= FireRight;
+            _rightAttackTrigger.action.canceled -= StopFireRight;
+        }
     }
 
     void FireLeft(InputAction.CallbackContext context)
     {
-        LeftWeaponTrigger.Invoke();
+        LeftWeaponTrigger?.Invoke();
+    }
+    void StopFireLeft(InputAction.CallbackContext context)
+    {
+        LeftWeaponTriggerEnd?.Invoke();
     }
 
     void FireRight(InputAction.CallbackContext context)
     {
-        RightWeaponTrigger.Invoke();
+        RightWeaponTrigger?.Invoke();
     }
+    void StopFireRight(InputAction.CallbackContext context)
+    {
+        RightWeaponTriggerEnd?.Invoke();
+    }
+
+    
+    
 
     [ContextMenu("DisableAll")]
     void DisableWeapons()
@@ -92,27 +137,16 @@ public class WeaponBrain : MonoBehaviour
     void SwitchLeft(InputAction.CallbackContext context)
     {
         Debug.Log("Switch Left");
-        if (_currentWeaponIndex == WEAPON_TYPE.AKIMBO)
-            _currentWeaponIndex = WEAPON_TYPE.HANDSLASH;
-        else
-        {
-            _currentWeaponIndex -= 1;
-        }
-        SetActiveWeapon(_currentWeaponIndex);
+        int count = (int)WEAPON_TYPE.NONE;
+        SetActiveWeapon((WEAPON_TYPE)(((int)_currentWeaponIndex - 1 + count) % count));
     }
     
     void SwitchRight(InputAction.CallbackContext context)
     {
-        Debug.Log("Switch Left");
-        if (_currentWeaponIndex == WEAPON_TYPE.HANDSLASH)
-            _currentWeaponIndex = WEAPON_TYPE.AKIMBO;
-        else
-        {
-            _currentWeaponIndex += 1;
-        }
-        SetActiveWeapon(_currentWeaponIndex);
+        Debug.Log("Switch Right");
+        int count = (int)WEAPON_TYPE.NONE;
+        SetActiveWeapon((WEAPON_TYPE)(((int)_currentWeaponIndex + 1) % count));
     }
-    
     
     void SetActiveWeapon(WEAPON_TYPE index)
     {
@@ -122,9 +156,6 @@ public class WeaponBrain : MonoBehaviour
         _currentWeapon.SetActive(true);
     }
 
-    
-    
-    
     void SetAkimbo(InputAction.CallbackContext context)
     {
         SetActiveWeapon(WEAPON_TYPE.AKIMBO);
@@ -144,8 +175,4 @@ public class WeaponBrain : MonoBehaviour
     {
         SetActiveWeapon(WEAPON_TYPE.NONE);
     }
-    
-    
-    
-    
 }

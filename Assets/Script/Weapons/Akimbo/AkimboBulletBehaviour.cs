@@ -19,7 +19,6 @@ public class AkimboBulletBehaviour : MonoBehaviour
         _damage = 15;
     }
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _rb.AddForce(transform.forward * _speed);
