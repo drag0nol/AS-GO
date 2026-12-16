@@ -765,7 +765,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JetStreamLogic
   _fireRate: 20
-  _bulletPrefab: {fileID: 2985569178665049416, guid: 3bf8574ef7d2cd54ca272745ec90be25, type: 3}
+  _bulletPrefab: {fileID: 74890092221480798, guid: 65d3756da9521444399fb2edbb99f0c2, type: 3}
   _bulletSpawn: {fileID: 1086371043052951394}
   _rayDistance: 50
   _weaponBrain: {fileID: 9004692219510674588}

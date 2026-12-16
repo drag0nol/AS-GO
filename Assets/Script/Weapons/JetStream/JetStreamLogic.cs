@@ -95,14 +95,12 @@ public class JetStreamLogic : MonoBehaviour
     
     void FireBullet(Vector3 hitPos)
     {
-            Vector3 pos = Vector3.Lerp(_bulletSpawn.position,hitPos,(float)0.5);
+            Vector3 pos = Vector3.Lerp(_bulletSpawn.position,hitPos,(float)0);
             GameObject segObj = (GameObject)Instantiate(_bulletPrefab);
             segObj.transform.position = pos;
             segObj.transform.LookAt(hitPos);
-            
-            Vector3 newScale = segObj.transform.localScale;
-            newScale.z = Vector3.Distance(_bulletSpawn.position,hitPos);
-            segObj.transform.localScale = newScale;
+
+            segObj.GetComponent<PsybeamVfx>().Length = 10f;
 
     }
 }

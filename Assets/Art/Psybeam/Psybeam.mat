@@ -20,7 +20,7 @@ Material:
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
-  m_LockedProperties:
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -46,15 +46,15 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Glow: 1
+    - _Glow: 1.03
     - _QueueControl: 1
     - _QueueOffset: 0
-    - _Radius: 0.205
-    - _Speed: 1
-    - _Spread: 1
-    - _Twist: 0.38
+    - _Radius: 0.31
+    - _Speed: 0.65
+    - _Spread: 0.669
+    - _Twist: 0
     m_Colors:
-    - _BeamState: {r: 0, g: -1, b: 0, a: 6}
+    - _BeamState: {r: -1, g: -1, b: 0, a: 9.56}
     - _Crest: {r: 1.05, g: 0.1429319, b: 0.92144436, a: 1}
     - _Depth: {r: 0.7610062, g: 0.16033763, b: 0.6852209, a: 1}
     - _Glint: {r: 1.55, g: 0.65732986, b: 1.3163604, a: 1}
@@ -70,6 +70,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
   version: 10
