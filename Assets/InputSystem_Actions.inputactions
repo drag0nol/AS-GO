@@ -1166,16 +1166,6 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
-                },
-                {
-                    "name": "New action",
-                    "type": "Value",
-                    "id": "9a82afa7-4246-4820-8c4f-511ee550efa6",
-                    "expectedControlType": "Axis",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true,
-                    "priority": 0
                 }
             ],
             "bindings": [

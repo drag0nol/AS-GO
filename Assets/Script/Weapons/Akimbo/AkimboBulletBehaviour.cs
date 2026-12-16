@@ -30,9 +30,8 @@ public class AkimboBulletBehaviour : MonoBehaviour
         if (other.gameObject.GetComponent<PlayerTag>() || other.gameObject.GetComponent<BulletTag>())
             return;
         
-        if (other.gameObject.GetComponent<EnemyTag>())
-            //Debug.Log(other.gameObject.name);
-            other.gameObject.GetComponentInParent<Enemyreferences>().LifeSystem.TakeDamage(_damage);
+        if (other.gameObject.GetComponentInParent<EnemyTag>())
+            other.gameObject.GetComponent<EnemyReferences>().LifeSystem.TakeDamage(_damage);
             
         Destroy(gameObject);
     }

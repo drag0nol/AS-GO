@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Enemyreferences : MonoBehaviour
+public class EnemyReferences : MonoBehaviour
 {
     
     [SerializeField] private GameObject _enemyRoot;

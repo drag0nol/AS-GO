@@ -4,7 +4,7 @@ using Random = UnityEngine.Random;
 
 public class EnemyMotor : MonoBehaviour
 {
-    [SerializeField] private Enemyreferences _eReferences;
+    [SerializeField] private EnemyReferences _eReferences;
     
     [SerializeField] private float _moveSpeed;
     [SerializeField] private float _moveSpeedVariation;

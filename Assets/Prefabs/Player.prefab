@@ -103,6 +103,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3355797085998371759}
+  - component: {fileID: 4644666387555751398}
   m_Layer: 0
   m_Name: Physics
   m_TagString: Untagged
@@ -125,6 +126,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7913102137854991783}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &4644666387555751398
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804448284106456792}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.8287249
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: -0.41436243}
 --- !u!1 &1373941386904552814
 GameObject:
   m_ObjectHideFlags: 0
@@ -260,6 +284,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2640133149249241012}
+  - component: {fileID: 1143171304256902146}
+  - component: {fileID: 3296621919325031810}
   m_Layer: 0
   m_Name: Akimbo
   m_TagString: Untagged
@@ -284,6 +310,44 @@ Transform:
   - {fileID: 5987561555462635220}
   m_Father: {fileID: 6746115725173529632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1143171304256902146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4021781982009433277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaf870e9dda986943a875195ac669434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkimboLogicRight
+  _fireRate: 0.3
+  _bulletsPerShot: 1
+  _bulletPrefab: {fileID: 3982553719203745826, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+  _bulletSpawn: {fileID: 5987561555462635220}
+  _weaponBrain: {fileID: 9004692219510674588}
+  _isReadyToFire: 1
+  _isAutomatic: 0
+--- !u!114 &3296621919325031810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4021781982009433277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d2fb35972f9374d9e200182cfe359e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkimboLogicLeft
+  _fireRate: 0.3
+  _bulletsPerShot: 1
+  _bulletPrefab: {fileID: 3982553719203745826, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+  _bulletSpawn: {fileID: 2199331055346163146}
+  _weaponBrain: {fileID: 9004692219510674588}
+  _isReadyToFire: 1
+  _isAutomatic: 0
 --- !u!1 &4693187319490274554
 GameObject:
   m_ObjectHideFlags: 0
@@ -446,7 +510,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2199331055346163146}
-  - component: {fileID: 4709671066725630607}
   m_Layer: 0
   m_Name: LeftFirePoint
   m_TagString: Untagged
@@ -469,25 +532,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2640133149249241012}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4709671066725630607
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5635919314827049806}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f55ad4c1413ec2347978971e4edf3822, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AkimboLeftLogic
-  _fireRate: 0.5
-  _bulletsPerShot: 5
-  _bulletPrefab: {fileID: 3982553719203745826, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
-  _bulletSpawn: {fileID: 2199331055346163146}
-  _fireInput: {fileID: -2080307275912490235, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _isReadyToFire: 1
-  _isAutomatic: 0
 --- !u!1 &5923939838707674360
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,7 +640,6 @@ GameObject:
   - component: {fileID: 923686082134403981}
   - component: {fileID: 8753355015724821751}
   - component: {fileID: 8161736474874156594}
-  - component: {fileID: 8051062763550640441}
   m_Layer: 0
   m_Name: Axolot | Bras FPS
   m_TagString: Untagged
@@ -676,27 +719,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &8051062763550640441
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7093835581373633224}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.38415003
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7806259100951064451
 GameObject:
   m_ObjectHideFlags: 0
@@ -713,7 +735,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2439622203858053848
 Transform:
   m_ObjectHideFlags: 0
@@ -746,7 +768,7 @@ MonoBehaviour:
   _bulletPrefab: {fileID: 2985569178665049416, guid: 3bf8574ef7d2cd54ca272745ec90be25, type: 3}
   _bulletSpawn: {fileID: 1086371043052951394}
   _rayDistance: 50
-  _fireInput: {fileID: -2080307275912490235, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _weaponBrain: {fileID: 9004692219510674588}
   _playerMotor: {fileID: 8226497015070761044}
   _isReadyToFire: 1
 --- !u!1 &8040610621806523959
@@ -758,7 +780,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5987561555462635220}
-  - component: {fileID: 2346725043163464917}
   m_Layer: 0
   m_Name: RightFirePoint
   m_TagString: Untagged
@@ -781,22 +802,3 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2640133149249241012}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2346725043163464917
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8040610621806523959}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f55ad4c1413ec2347978971e4edf3822, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AkimboLogic
-  _fireRate: 0.5
-  _bulletsPerShot: 5
-  _bulletPrefab: {fileID: 3982553719203745826, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
-  _bulletSpawn: {fileID: 5987561555462635220}
-  _fireInput: {fileID: 984881506165407999, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _isReadyToFire: 1
-  _isAutomatic: 0
