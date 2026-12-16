@@ -25,11 +25,24 @@ public class EnemyMotor : MonoBehaviour
 
     private void Start()
     {
+        _eReferences.LifeSystem.OnDeath += DeathHandle;
+        
+        
         _moveSpeed *= 1 + Random.Range(-_moveSpeedVariation, _moveSpeedVariation);  
         _maxSpeed *= 1 + Random.Range(-_maxSpeedVariation, _maxSpeedVariation);  
         _eReferences.transform.localScale *= 1 + Random.Range(-scaleVariation, scaleVariation);
     }
 
+    private void OnDestroy()
+    {
+        _eReferences.LifeSystem.OnDeath -= DeathHandle;
+    }
+
+    private void DeathHandle()
+    {
+        Debug.Log("DeathHandle");
+        Destroy(gameObject, 1.5f);
+    }
 
     void FixedUpdate()
     {

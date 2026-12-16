@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7895103667511665744}
   - component: {fileID: -5266383431338096307}
   - component: {fileID: -7189455072017637080}
+  - component: {fileID: 4473779640483090549}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -157,3 +158,16 @@ MonoBehaviour:
   _collider: {fileID: 7895103667511665744}
   _lifeSpan: 5
   _speed: 350
+  _damage: 0
+--- !u!114 &4473779640483090549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4021111764421483265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f71b2d5ccf5fe064f973dff3fbcbc8d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletTag

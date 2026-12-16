@@ -84,7 +84,7 @@ public class JetStreamLogic : MonoBehaviour
             segObj.transform.LookAt(hitPos);
             
             Vector3 newScale = segObj.transform.localScale;
-            newScale.z = Vector3.Distance(_bulletSpawn.position,hitPos) * 5 + 0.5f;
+            newScale.z = Vector3.Distance(_bulletSpawn.position,hitPos);
             segObj.transform.localScale = newScale;
 
     }

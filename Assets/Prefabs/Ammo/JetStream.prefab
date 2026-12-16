@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 8211894832660133124}
   - component: {fileID: 3207270761470684191}
   - component: {fileID: 7955172962769901194}
+  - component: {fileID: 8238581100045624994}
   m_Layer: 0
   m_Name: JetStreamMesh
   m_TagString: Untagged
@@ -100,7 +101,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: e7593ab9fdb377444bf3f9c691a1bb00, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -162,3 +163,15 @@ MonoBehaviour:
   _collider: {fileID: 3207270761470684191}
   _lifeSpan: 5
   _speed: 2500
+--- !u!114 &8238581100045624994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6677960222655892617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f71b2d5ccf5fe064f973dff3fbcbc8d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletTag

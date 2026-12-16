@@ -34,10 +34,10 @@ Material:
     m_Ints: []
     m_Floats:
     - _Glow: 1
-    - _Radius: 0.205
+    - _Radius: 0.149
     - _Speed: 1
     - _Spread: 1
-    - _Twist: 0.38
+    - _Twist: 1.4
     m_Colors:
     - _BeamState: {r: 0, g: -1, b: 0, a: 6}
     - _Crest: {r: 1.05, g: 0.1429319, b: 0.92144436, a: 1}

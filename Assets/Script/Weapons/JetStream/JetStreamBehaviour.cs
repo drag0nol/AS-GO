@@ -23,5 +23,11 @@ public class JetStreamBehaviour : MonoBehaviour
         
         if (other.gameObject.GetComponent<EnemyTag>())
             other.gameObject.GetComponent<Rigidbody>().AddForce(gameObject.transform.up * _speed);
+
+        if (other.gameObject.GetComponent<BulletTag>())
+        {
+            other.gameObject.transform.forward = gameObject.transform.forward; 
+            other.gameObject.GetComponentInParent<Enemyreferences>().Rigidbody.AddForce(gameObject.transform.up * _speed);
+        }
     }
 }

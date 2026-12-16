@@ -6,12 +6,6 @@ public class testScript : MonoBehaviour
     [SerializeField] private WeaponBrain _weaponBrain;
 
 
-    private void Awake()
-    {
-        // if (_weaponBrain)
-            // _weaponBrain.LeftWeaponTrigger += Print;
-    }
-
     private void OnDestroy()
     {
         if (_weaponBrain)

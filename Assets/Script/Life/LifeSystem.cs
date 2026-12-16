@@ -24,13 +24,11 @@ public class LifeSystem : MonoBehaviour
 
             if (_health == 0)
             {
-                OnDeath?.Invoke();
+                Death();
             }
         }
     }
-
-
-
+    
     public int MaxHealth => _maxHealth;
     public bool IsDead => _health == 0;
 
@@ -47,9 +45,9 @@ public class LifeSystem : MonoBehaviour
     }
 #endif
 
-    public Action<int, int> OnHeal;
-    public Action<int, int> OnDamage;
-    public Action OnDeath;
+    public event Action<int, int> OnHeal;
+    public event Action<int, int> OnDamage;
+    public event Action OnDeath;
 
     private void Reset()
     {
@@ -63,7 +61,7 @@ public class LifeSystem : MonoBehaviour
     }
 
     public void Heal(int amount) {
-        if (IsDead) return;
+        if (IsDead) Death();
 
         int newHealth = Mathf.Min(Health + amount, _maxHealth);
 
@@ -73,24 +71,31 @@ public class LifeSystem : MonoBehaviour
     }
 
     public void TakeDamage(int amount) {
-        if (IsDead) return;
+        if (IsDead) Death();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         if (DebugInvincible) return;
-#endif
-
         Debug.Log($"{gameObject.name} took {amount} damage.");
+#endif
 
         int newHealth = Mathf.Max(Health - amount, 0);
 
         OnDamage?.Invoke(Health, newHealth);
 
         Health = newHealth;
-
+        
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         Debug.Log($"{gameObject.name} health is now {Health}.");
+#endif
     }
     public void Revive()
     {
         OnHeal?.Invoke(_health, _maxHealth);
         Health = _maxHealth;
+    }
+    
+    void Death()
+    {
+        Debug.Log($"{gameObject.name} is dead.");
+        OnDeath?.Invoke();
     }
 }

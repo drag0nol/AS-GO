@@ -4921,8 +4921,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _rb: {fileID: 8480180091924952850}
   _collider: {fileID: 6975206150573434787}
-  _lifeSpan: 5
+  _lifeSpan: 10
   _speed: 300
+  _damage: 15
 --- !u!1 &4864715711944924920
 GameObject:
   m_ObjectHideFlags: 0
@@ -5056,6 +5057,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4605706238723046014}
   - component: {fileID: 6975206150573434787}
+  - component: {fileID: 6335693291625144680}
   m_Layer: 0
   m_Name: Hitbox
   m_TagString: Untagged
@@ -5099,3 +5101,15 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.25
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6335693291625144680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8147537000235060169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f71b2d5ccf5fe064f973dff3fbcbc8d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletTag

@@ -46,7 +46,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3030653157319178385
 Transform:
   m_ObjectHideFlags: 0
@@ -139,6 +139,7 @@ GameObject:
   - component: {fileID: 6050256570675093627}
   - component: {fileID: 8910801054148119791}
   - component: {fileID: 944921658407337181}
+  - component: {fileID: 6174848762425555010}
   m_Layer: 0
   m_Name: Cylinder (1)
   m_TagString: Untagged
@@ -241,6 +242,18 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!114 &6174848762425555010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1576516995131581253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59764ac3450bcd46b3beb58a5f33951, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTag
 --- !u!1 &2827096444621090711
 GameObject:
   m_ObjectHideFlags: 0
@@ -250,6 +263,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5404272849666913753}
+  - component: {fileID: 5533943441684120633}
   m_Layer: 0
   m_Name: WeaponBrain
   m_TagString: Untagged
@@ -275,6 +289,32 @@ Transform:
   - {fileID: 3030653157319178385}
   m_Father: {fileID: 7913102137854991783}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5533943441684120633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2827096444621090711}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19991535d0fc8e449b585bfdd18f8197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponBrain
+  _leftAttackTrigger: {fileID: -2080307275912490235, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _rightAttackTrigger: {fileID: 984881506165407999, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchLeftWeapon: {fileID: 9147668890123783062, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchRightWeapon: {fileID: -5220492201783245248, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchAkimbo: {fileID: -8510407500330516848, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchJet: {fileID: -2862981276677890814, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchHandSlash: {fileID: 8115270337827046188, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchNone: {fileID: 0}
+  _weapons:
+  - {fileID: 1545941697405817199}
+  - {fileID: 5671684054262321412}
+  - {fileID: 991950817220033473}
+  _currentWeapon: {fileID: 0}
+  _currentWeaponIndex: 0
 --- !u!1 &3147690771388384928
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,7 +345,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3851356375386548905}
-  m_LocalEulerAnglesHint: {x: -18.209, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -1, y: 0, z: 0}
 --- !u!1 &3426197310489933352
 GameObject:
   m_ObjectHideFlags: 0
@@ -384,7 +424,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMotor
   _pRef: {fileID: 4865204245307058882}
   _moveSpeed: 5
-  _maxSpeed: 0
+  _maxSpeed: 10
   _sprintMultiplier: 2
   _lookSpeed: 2
   _FOV: 60
@@ -410,7 +450,7 @@ GameObject:
   - component: {fileID: 26818517994683941}
   m_Layer: 0
   m_Name: ZPlayer
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -451,7 +491,7 @@ MonoBehaviour:
   _playerRoot: {fileID: 5164295730581726811}
   _camera: {fileID: 0}
   _rigidbody: {fileID: 6777709563823568500}
-  _lifeSystem: {fileID: 0}
+  _lifeSystem: {fileID: 2584232542800875070}
 --- !u!54 &6777709563823568500
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -477,7 +517,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!114 &26818517994683941
 MonoBehaviour:
@@ -507,7 +547,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3851356375386548905
 Transform:
   m_ObjectHideFlags: 0
@@ -542,7 +582,7 @@ MonoBehaviour:
   _rayDistance: 50
   _fireInput: {fileID: -2080307275912490235, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _playerMotor: {fileID: 8226497015070761044}
-  _isReadyToFire: 0
+  _isReadyToFire: 1
 --- !u!1 &5923939838707674360
 GameObject:
   m_ObjectHideFlags: 0
@@ -572,7 +612,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1121730252337550995}
   m_Father: {fileID: 7913102137854991783}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8657997965654469685
@@ -605,6 +646,7 @@ GameObject:
   - component: {fileID: 1001968293160703550}
   - component: {fileID: 4689529604440033156}
   - component: {fileID: 874443457029193644}
+  - component: {fileID: 9125820817018088560}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -707,6 +749,18 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!114 &9125820817018088560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5994295620849271747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59764ac3450bcd46b3beb58a5f33951, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTag
 --- !u!1 &6547667050634446973
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,7 +807,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AkimboLeftLogic
   _fireRate: 0.5
   _bulletsPerShot: 5
-  _bulletPrefab: {fileID: 4021111764421483265, guid: 029092232cb2fdc448b10fe9f56d3787, type: 3}
+  _bulletPrefab: {fileID: 3982553719203745826, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
   _bulletSpawn: {fileID: 3542405679037473310}
   _fireInput: {fileID: -2080307275912490235, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _isReadyToFire: 1
@@ -804,7 +858,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AkimboLogic
   _fireRate: 0.5
   _bulletsPerShot: 5
-  _bulletPrefab: {fileID: 4021111764421483265, guid: 029092232cb2fdc448b10fe9f56d3787, type: 3}
+  _bulletPrefab: {fileID: 3982553719203745826, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
   _bulletSpawn: {fileID: 608791191818507615}
   _fireInput: {fileID: 984881506165407999, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _isReadyToFire: 1
@@ -821,6 +875,7 @@ GameObject:
   - component: {fileID: 7100689089555397659}
   - component: {fileID: 8738117718111860481}
   - component: {fileID: 1630301166910003370}
+  - component: {fileID: 4043105337205606017}
   m_Layer: 0
   m_Name: Body$
   m_TagString: Untagged
@@ -923,3 +978,61 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4043105337205606017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7985618001492143253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59764ac3450bcd46b3beb58a5f33951, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTag
+--- !u!1 &8777040058111644042
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1121730252337550995}
+  - component: {fileID: 2584232542800875070}
+  m_Layer: 0
+  m_Name: LifeSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1121730252337550995
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8777040058111644042}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8125567316284353339}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2584232542800875070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8777040058111644042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49a7865f82cded540966a71657d49f9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LifeSystem
+  _maxHealth: 100
+  _health: 100
