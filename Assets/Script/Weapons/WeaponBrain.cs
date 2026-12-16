@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
-internal enum WEAPON_TYPE
+public enum WEAPON_TYPE
 {
     AKIMBO,
     JETSTREAM,
@@ -31,6 +31,8 @@ public class WeaponBrain : MonoBehaviour
     [SerializeField] private GameObject _currentWeapon;
     [SerializeField] private WEAPON_TYPE _currentWeaponIndex;
 
+
+    public event Action<int> OnWeaponChanged;
 
     public event Action LeftWeaponTrigger;
     public event Action LeftWeaponTriggerEnd;
@@ -154,6 +156,7 @@ public class WeaponBrain : MonoBehaviour
         _currentWeaponIndex = index;
         _currentWeapon =  _weapons[(int)index];
         _currentWeapon.SetActive(true);
+        OnWeaponChanged?.Invoke((int)index);
     }
 
     void SetAkimbo(InputAction.CallbackContext context)

@@ -28,10 +28,14 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] private int _currentWave;
     [SerializeField] private float _timeBeforeNextWave;
 
+    private int _aliveEnemies;
+
     public int CurrentWave => _currentWave;
     public float TimeBeforeNextWave => _timeBeforeNextWave;
+    public int AliveEnemies => _aliveEnemies;
 
     public event Action<int, int, int> OnWaveStarted;
+    public event Action<int> OnAliveEnemiesChanged;
 
     private void Start()
     {
@@ -103,9 +107,29 @@ public class WaveSpawner : MonoBehaviour
 
         LifeSystem life = enemy.GetComponentInChildren<LifeSystem>();
         if (life)
+        {
             life.SetMaxHealth(health);
+            TrackEnemy(life);
+        }
         else
             Debug.LogWarning("WaveSpawner: enemy prefab has no LifeSystem.", enemy);
+    }
+
+    private void TrackEnemy(LifeSystem life)
+    {
+        bool isDead = false;
+
+        _aliveEnemies++;
+        OnAliveEnemiesChanged?.Invoke(_aliveEnemies);
+
+        life.OnDeath += () =>
+        {
+            if (isDead) return;
+            isDead = true;
+
+            _aliveEnemies--;
+            OnAliveEnemiesChanged?.Invoke(_aliveEnemies);
+        };
     }
 
     private GameObject GetRandomSpawnPoint()
