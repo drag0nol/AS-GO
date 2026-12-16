@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PsybeamVfx
   _render: {fileID: 211569674089467470}
-  _length: 6
+  _length: 4.03
   _chargeSeconds: 0.32
   _beamSeconds: 0.95
   _loop: 1
