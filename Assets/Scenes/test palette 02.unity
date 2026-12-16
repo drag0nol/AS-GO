@@ -700,6 +700,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 480996662618572237, guid: 640e5c55579cd9b4d87e43ffb9f1db2e, type: 3}
+      propertyPath: _staticArms
+      value: ''
+      objectReference: {fileID: 938862678}
     - target: {fileID: 874443457029193644, guid: 640e5c55579cd9b4d87e43ffb9f1db2e, type: 3}
       propertyPath: m_Enabled
       value: 0

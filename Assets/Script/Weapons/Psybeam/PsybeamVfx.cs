@@ -7,10 +7,10 @@ public sealed class PsybeamVfx : MonoBehaviour
     private static readonly int BeamState = Shader.PropertyToID("_BeamState");
     private const float ReleaseSeconds = 0.32f;
 
-    [SerializeField] private MeshRenderer _render;
+    [SerializeField] private MeshRenderer[] _renderers;
     [SerializeField, Min(0.1f)] private float _length = 6f;
-    [SerializeField, Min(0f)] private float _chargeSeconds = 0.32f;
-    [SerializeField, Min(0.1f)] private float _beamSeconds = 0.95f;
+    [SerializeField, Min(0f)] private float _chargeSeconds = 1.5f;
+    [SerializeField, Min(0.1f)] private float _beamSeconds = 3f;
     [SerializeField] private bool _loop = true;
     [SerializeField, Min(0f)] private float _repeatDelay = 0.25f;
 
@@ -19,6 +19,18 @@ public sealed class PsybeamVfx : MonoBehaviour
     private float _lastLength;
     private Vector3 _lastScale;
     private bool _playing;
+
+    public float ChargeSeconds => _chargeSeconds;
+    public float BeamSeconds => _beamSeconds;
+
+    // JetStream drives the effect and the hands from a single clock.
+    public void SampleFrame(float elapsed, float distance)
+    {
+        _playing = false;
+        _elapsed = elapsed;
+        _length = Mathf.Max(0.001f, distance);
+        ApplyFrame();
+    }
 
     public float Length
     {
@@ -34,9 +46,9 @@ public sealed class PsybeamVfx : MonoBehaviour
 
     public void Play()
     {
-        if (!_render)
+        if (_renderers == null || _renderers.Length == 0)
         {
-            Debug.LogError("PsybeamVfx needs its Render child assigned.", this);
+            Debug.LogError("PsybeamVfx needs its effect renderers assigned.", this);
             enabled = false;
             return;
         }
@@ -51,7 +63,7 @@ public sealed class PsybeamVfx : MonoBehaviour
     {
         if (!Application.IsPlaying(gameObject))
         {
-            if (_render && (_lastLength != _length || _lastScale != _render.transform.lossyScale))
+            if (_lastLength != _length || _lastScale != transform.lossyScale)
                 ApplyFrame();
             return;
         }
@@ -68,16 +80,16 @@ public sealed class PsybeamVfx : MonoBehaviour
     [ContextMenu("ApplyFrame")]
     private void ApplyFrame()
     {
-        if (!_render) return;
+        if (_renderers == null || _renderers.Length == 0) return;
 
-        Vector3 scale = _render.transform.lossyScale;
-        if (_properties == null || _lastLength != _length || _lastScale != scale)
+        Vector3 scale = transform.lossyScale;
+        if (_lastLength != _length || _lastScale != scale)
         {
-            _properties ??= new MaterialPropertyBlock();
-            _render.GetPropertyBlock(_properties);
-            _render.localBounds = new Bounds(Vector3.forward * (_length * 0.5f),
+            var bounds = new Bounds(Vector3.forward * (_length * 0.5f),
                 new Vector3(LocalPadding(3.6f, scale.x), LocalPadding(3.6f, scale.y),
                     _length + LocalPadding(3f, scale.z)));
+            foreach (var part in _renderers)
+                if (part) part.localBounds = bounds;
             _lastLength = _length;
             _lastScale = scale;
         }
@@ -85,8 +97,7 @@ public sealed class PsybeamVfx : MonoBehaviour
         if (!Application.IsPlaying(gameObject))
         {
             // Negative charge keeps the shader in its animated preview state.
-            _properties.SetVector(BeamState, new Vector4(0f, -1f, 0f, _length));
-            _render.SetPropertyBlock(_properties);
+            SetFrame(new Vector4(0f, -1f, 0f, _length));
             return;
         }
 
@@ -94,9 +105,10 @@ public sealed class PsybeamVfx : MonoBehaviour
         if (_loop && _elapsed >= duration + _repeatDelay)
             _elapsed %= duration + _repeatDelay;
 
-        _render.enabled = _elapsed < duration;
-        if (!_render.enabled)
+        if (_elapsed >= duration)
         {
+            foreach (var part in _renderers)
+                if (part) part.forceRenderingOff = true;
             _playing = _loop;
             return;
         }
@@ -104,20 +116,43 @@ public sealed class PsybeamVfx : MonoBehaviour
         float shotTime = _elapsed - _chargeSeconds;
         float charge = _chargeSeconds > 0f ? Mathf.Clamp01(_elapsed / _chargeSeconds) : 1f;
         float release = Mathf.Clamp01((shotTime - _beamSeconds) / ReleaseSeconds);
-        _properties.SetVector(BeamState, new Vector4(shotTime, charge, release, _length));
-        _render.SetPropertyBlock(_properties);
+        SetFrame(new Vector4(shotTime, charge, release, _length));
+    }
+
+    private void SetFrame(Vector4 state)
+    {
+        _properties ??= new MaterialPropertyBlock();
+        // Keep inactive parts in sync without changing their active or enabled state.
+        foreach (var part in _renderers)
+        {
+            if (!part) continue;
+            part.forceRenderingOff = false;
+            part.GetPropertyBlock(_properties);
+            // In first person the emitter is just in front of the camera.
+            if (!_playing && Application.IsPlaying(gameObject))
+            {
+                _properties.SetFloat("_Radius", 0.045f);
+                _properties.SetFloat("_Spread", 0.48f);
+                _properties.SetFloat("_Glow", 0.32f);
+            }
+            _properties.SetVector(BeamState, state);
+            part.SetPropertyBlock(_properties);
+        }
     }
 
     private void OnDisable()
     {
         _playing = false;
         _lastLength = 0f;
-        if (!_render) return;
-        if (Application.IsPlaying(gameObject)) _render.enabled = false;
-        else
+        if (_renderers == null) return;
+        bool playing = Application.IsPlaying(gameObject);
+        foreach (var part in _renderers)
         {
-            _render.ResetLocalBounds();
-            _render.SetPropertyBlock(null);
+            if (!part) continue;
+            part.forceRenderingOff = playing;
+            if (playing) continue;
+            part.ResetLocalBounds();
+            part.SetPropertyBlock(null);
         }
     }
 }

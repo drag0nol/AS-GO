@@ -164,6 +164,7 @@ GameObject:
   - component: {fileID: 4865204245307058882}
   - component: {fileID: 6777709563823568500}
   - component: {fileID: 2796757496441776382}
+  - component: {fileID: 3215273627556917952}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -206,6 +207,20 @@ MonoBehaviour:
   _playerRoot: {fileID: 5164295730581726811}
   _camera: {fileID: 0}
   _rigidbody: {fileID: 6777709563823568500}
+--- !u!114 &3215273627556917952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5164295730581726811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49a7865f82cded540966a71657d49f9d, type: 3}
+  m_Name: ''
+  m_EditorClassIdentifier: Assembly-CSharp::LifeSystem
+  _maxHealth: 100
+  _health: 100
 --- !u!54 &6777709563823568500
 Rigidbody:
   m_ObjectHideFlags: 0

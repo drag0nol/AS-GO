@@ -13,12 +13,14 @@ public class AkimboLogic : MonoBehaviour
     
     [Header("References")]
     [SerializeField] private InputActionReference _fireInput;
+    [SerializeField] private Animator _characterAnimator;
+    [SerializeField] private bool _leftHand;
     
     [Header("Booleans")]
     [SerializeField] private bool _isReadyToFire = true;
     [SerializeField] private bool _isAutomatic = false;
 
-    void Awake()
+    void OnEnable()
     {
         _fireInput.action.Enable();
 
@@ -42,8 +44,9 @@ public class AkimboLogic : MonoBehaviour
         _bulletsPerShot = 1;
     }
 
-    void OnDestroy()
+    void OnDisable()
     {
+        _isAutomatic = false;
         _fireInput.action.performed -= Shoot;
         _fireInput.action.canceled -= CancelShoot;
     }
@@ -73,7 +76,8 @@ public class AkimboLogic : MonoBehaviour
     
     void FireBullet()
     {
-        // Debug.Log("NTM RIDER");
+        if (_characterAnimator)
+            _characterAnimator.SetTrigger(_leftHand ? "shoot_G" : "shoot_D");
 
         for (int i = _bulletsPerShot; i > 0; i--)
         {
