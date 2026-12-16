@@ -5,7 +5,6 @@ using UnityEngine.Rendering.Universal;
 
 namespace FisherStrike.Jade
 {
-    // Camera scope keeps the shared URP renderer and the other labs unchanged.
     [ExecuteAlways, DisallowMultipleComponent, RequireComponent(typeof(Camera))]
     public sealed class JadeUnderwater : MonoBehaviour
     {
@@ -82,7 +81,6 @@ namespace FisherStrike.Jade
                         Blitter.BlitTexture(ctx.cmd, d.source, new Vector4(1, 1, 0, 0), d.material, 0);
                     });
                 }
-                // Transparent attacks and the existing Volume are drawn over the underwater scene.
                 resources.cameraColor = destination;
             }
         }
