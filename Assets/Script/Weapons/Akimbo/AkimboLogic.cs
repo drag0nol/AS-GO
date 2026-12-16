@@ -1,87 +1,77 @@
-using System.Threading.Tasks;
+using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class AkimboLogic : MonoBehaviour
 {
     [Header("Weapons Settings")]
-    [SerializeField] private int _damage;
-    [SerializeField] private float _fireRate, _spread;
-    [SerializeField] private int _bulletsPerShot;
+    [SerializeField, Min(0.01f)] private float _fireRate = 0.3f;
+    [SerializeField, Min(1)] private int _bulletsPerShot = 1;
     [SerializeField] private GameObject _bulletPrefab;
     [SerializeField] private Transform _bulletSpawn;
-    
+
     [Header("References")]
-    [SerializeField] private InputActionReference _fireInput;
+    [SerializeField] private WeaponBrain _weaponBrain;
     [SerializeField] private Animator _characterAnimator;
-    [SerializeField] private bool _leftHand;
-    
-    [Header("Booleans")]
-    [SerializeField] private bool _isReadyToFire = true;
-    [SerializeField] private bool _isAutomatic = false;
 
-    void OnEnable()
-    {
-        _fireInput.action.Enable();
+    protected virtual bool LeftHand => true;
+    private Coroutine _sequence;
 
-        _fireInput.action.performed += Shoot;
-        _fireInput.action.canceled += CancelShoot;
-    }
-    
-    void Reset()
+    protected void OnEnable()
     {
-        _damage = 15;
-        _fireRate = 0.3f;
-        _spread = 30f;
-        _bulletsPerShot = 1;
-    }
-
-    void Start()
-    {
-        _damage = 15;
-        _fireRate = 0.3f;
-        _spread = 30f;
-        _bulletsPerShot = 1;
-    }
-
-    void OnDisable()
-    {
-        _isAutomatic = false;
-        _fireInput.action.performed -= Shoot;
-        _fireInput.action.canceled -= CancelShoot;
-    }
-    
-    async void Shoot(InputAction.CallbackContext context)
-    {
-        if (!_isReadyToFire) return;
-        
-        _isReadyToFire = false;
-        _isAutomatic = true;
-        
-        while (_isAutomatic)
+        if (!_weaponBrain) return;
+        if (LeftHand)
         {
-            FireBullet();
-
-            await Awaitable.WaitForSecondsAsync(_fireRate);
-            _isReadyToFire = true;
-
-            if (!_fireInput.action.inProgress) _isAutomatic = false;
+            _weaponBrain.LeftWeaponTrigger += Shoot;
+            _weaponBrain.LeftWeaponTriggerEnd += CancelShoot;
+        }
+        else
+        {
+            _weaponBrain.RightWeaponTrigger += Shoot;
+            _weaponBrain.RightWeaponTriggerEnd += CancelShoot;
         }
     }
 
-    void CancelShoot(InputAction.CallbackContext context)
+    protected void OnDisable()
     {
-        _isAutomatic = false;
-    }
-    
-    void FireBullet()
-    {
-        if (_characterAnimator)
-            _characterAnimator.SetTrigger(_leftHand ? "shoot_G" : "shoot_D");
-
-        for (int i = _bulletsPerShot; i > 0; i--)
+        CancelShoot();
+        if (!_weaponBrain) return;
+        if (LeftHand)
         {
-            Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
+            _weaponBrain.LeftWeaponTrigger -= Shoot;
+            _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
+        }
+        else
+        {
+            _weaponBrain.RightWeaponTrigger -= Shoot;
+            _weaponBrain.RightWeaponTriggerEnd -= CancelShoot;
+        }
+    }
+
+    private void Shoot()
+    {
+        if (_sequence == null && Time.timeScale > 0f)
+            _sequence = StartCoroutine(FireWhileHeld());
+    }
+
+    private void CancelShoot()
+    {
+        if (_sequence == null) return;
+        StopCoroutine(_sequence);
+        _sequence = null;
+    }
+
+    private IEnumerator FireWhileHeld()
+    {
+        var delay = new WaitForSeconds(_fireRate);
+        while (true)
+        {
+            if (_characterAnimator)
+                _characterAnimator.SetTrigger(LeftHand ? "shoot_G" : "shoot_D");
+
+            for (int i = 0; i < _bulletsPerShot; i++)
+                Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
+
+            yield return delay;
         }
     }
 }

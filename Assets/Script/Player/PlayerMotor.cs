@@ -40,7 +40,6 @@ public class PlayerMotor : MonoBehaviour
     void Awake()
     {
         _moveDirection = Vector3.zero;
-        _sprintMultiplier = 1f;
         _isSprinting = false;
     }
 

@@ -7,25 +7,32 @@ public class AkimboBulletBehaviour : MonoBehaviour
     [SerializeField] private Collider _collider;
     
     [Header("Bullet Settings")]
-    [SerializeField] private float _lifeSpan = 5f;
-    [SerializeField] private float _speed = 75;
+    [SerializeField] private float _lifeSpan;
+    [SerializeField] private float _speed;
+    [SerializeField] private int _damage;
+
+
+    void Reset()
+    {
+        _lifeSpan = 10f;
+        _speed = 300f;
+        _damage = 15;
+    }
     
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _rb.AddForce(transform.forward * _speed);
         Destroy(gameObject, _lifeSpan);
     }
 
-    void OnCollisionEnter(Collision collision)
+    void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.GetComponent<PlayerTag>())
+        if (other.gameObject.GetComponent<PlayerTag>() || other.gameObject.GetComponent<BulletTag>())
             return;
         
-        
-        
-        Debug.Log(collision.gameObject.name);
+        if (other.gameObject.GetComponentInParent<EnemyTag>())
+            other.gameObject.GetComponent<EnemyReferences>().LifeSystem.TakeDamage(_damage);
+            
         Destroy(gameObject);
     }
 

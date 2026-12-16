@@ -1,51 +1,123 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
+
+internal enum WEAPON_TYPE
+{
+    AKIMBO,
+    JETSTREAM,
+    HANDSLASH,
+    NONE
+}
 
 public class WeaponBrain : MonoBehaviour
 {
+    [Header("Fire Trigger Input")]
     [SerializeField] private InputActionReference _leftAttackTrigger;
     [SerializeField] private InputActionReference _rightAttackTrigger;
+
+    [Header("Switch Weapon Input")]
     [SerializeField] private InputActionReference _switchLeftWeapon;
     [SerializeField] private InputActionReference _switchRightWeapon;
-    [SerializeField] private GameObject _akimbo;
-    [SerializeField] private GameObject _jetStream;
+
+    [SerializeField] private InputActionReference _switchAkimbo;
+    [SerializeField] private InputActionReference _switchJet;
+    [SerializeField] private InputActionReference _switchHandSlash;
+    [SerializeField] private InputActionReference _switchNone;
+
+    [Header("Brain Settings")]
+    [SerializeField] private List<GameObject> _weapons;
+    [SerializeField] private GameObject _currentWeapon;
+    [SerializeField] private WEAPON_TYPE _currentWeaponIndex;
+
 
     public event Action LeftWeaponTrigger;
-    public event Action RightWeaponTrigger;
+    public event Action LeftWeaponTriggerEnd;
 
-    private void FireLeft(InputAction.CallbackContext context) => LeftWeaponTrigger?.Invoke();
-    private void FireRight(InputAction.CallbackContext context) => RightWeaponTrigger?.Invoke();
+    public event Action RightWeaponTrigger;
+    public event Action RightWeaponTriggerEnd;
+
+    private void Awake()
+    {
+        if (_weapons == null || _weapons.Count == 0) return;
+        if (!_currentWeapon)
+            _currentWeapon = _weapons[(int)_currentWeaponIndex];
+
+        foreach (var item in _weapons)
+            if (item) item.SetActive(item == _currentWeapon);
+    }
 
     private void OnEnable()
     {
-        _leftAttackTrigger.action.Enable();
-        _rightAttackTrigger.action.Enable();
-        _leftAttackTrigger.action.performed += FireLeft;
-        _rightAttackTrigger.action.performed += FireRight;
-        _switchLeftWeapon.action.Enable();
-        _switchRightWeapon.action.Enable();
-        _switchLeftWeapon.action.performed += SelectAkimbo;
-        _switchRightWeapon.action.performed += SelectJetStream;
+        Bind(_switchLeftWeapon, SwitchLeft);
+        Bind(_switchRightWeapon, SwitchRight);
+        Bind(_switchAkimbo, SetAkimbo);
+        Bind(_switchJet, SetJet);
+        Bind(_switchHandSlash, SetHandSlash);
+        Bind(_switchNone, SetNone);
+        Bind(_leftAttackTrigger, FireLeft, StopFireLeft);
+        Bind(_rightAttackTrigger, FireRight, StopFireRight);
     }
 
     private void OnDisable()
     {
-        _leftAttackTrigger.action.performed -= FireLeft;
-        _rightAttackTrigger.action.performed -= FireRight;
-        _switchLeftWeapon.action.performed -= SelectAkimbo;
-        _switchRightWeapon.action.performed -= SelectJetStream;
+        Unbind(_switchLeftWeapon, SwitchLeft);
+        Unbind(_switchRightWeapon, SwitchRight);
+        Unbind(_switchAkimbo, SetAkimbo);
+        Unbind(_switchJet, SetJet);
+        Unbind(_switchHandSlash, SetHandSlash);
+        Unbind(_switchNone, SetNone);
+        Unbind(_leftAttackTrigger, FireLeft, StopFireLeft);
+        Unbind(_rightAttackTrigger, FireRight, StopFireRight);
+        LeftWeaponTriggerEnd?.Invoke();
+        RightWeaponTriggerEnd?.Invoke();
     }
 
-    private void SelectAkimbo(InputAction.CallbackContext context)
+    private static void Bind(InputActionReference input, Action<InputAction.CallbackContext> pressed,
+        Action<InputAction.CallbackContext> released = null)
     {
-        _jetStream.SetActive(false);
-        _akimbo.SetActive(true);
+        if (!input || input.action == null) return;
+        input.action.Enable();
+        input.action.performed += pressed;
+        if (released != null) input.action.canceled += released;
     }
 
-    private void SelectJetStream(InputAction.CallbackContext context)
+    private static void Unbind(InputActionReference input, Action<InputAction.CallbackContext> pressed,
+        Action<InputAction.CallbackContext> released = null)
     {
-        _akimbo.SetActive(false);
-        _jetStream.SetActive(true);
+        if (!input || input.action == null) return;
+        input.action.performed -= pressed;
+        if (released != null) input.action.canceled -= released;
+    }
+
+    private void FireLeft(InputAction.CallbackContext context) => LeftWeaponTrigger?.Invoke();
+    private void FireRight(InputAction.CallbackContext context) => RightWeaponTrigger?.Invoke();
+    private void StopFireLeft(InputAction.CallbackContext context) => LeftWeaponTriggerEnd?.Invoke();
+    private void StopFireRight(InputAction.CallbackContext context) => RightWeaponTriggerEnd?.Invoke();
+
+    private void SwitchLeft(InputAction.CallbackContext context) => Cycle(-1);
+    private void SwitchRight(InputAction.CallbackContext context) => Cycle(1);
+    private void SetAkimbo(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.AKIMBO);
+    private void SetJet(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.JETSTREAM);
+    private void SetHandSlash(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.HANDSLASH);
+    private void SetNone(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.NONE);
+
+    private void Cycle(int direction)
+    {
+        int count = (int)WEAPON_TYPE.NONE;
+        int next = ((int)_currentWeaponIndex + direction + count) % count;
+        SetActiveWeapon((WEAPON_TYPE)next);
+    }
+
+    private void SetActiveWeapon(WEAPON_TYPE index)
+    {
+        if (_weapons == null || (int)index >= _weapons.Count) return;
+        var next = _weapons[(int)index];
+        if (!next || next == _currentWeapon) return;
+        if (_currentWeapon) _currentWeapon.SetActive(false);
+        _currentWeaponIndex = index;
+        _currentWeapon = next;
+        _currentWeapon.SetActive(true);
     }
 }
