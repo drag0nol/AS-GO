@@ -208,7 +208,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.09808728, y: 0.88904375, z: 0.38589323, w: -0.22597933}
+  m_LocalRotation: {x: -0.09808737, y: -0.8890437, z: -0.3858932, w: 0.2259795}
   m_LocalPosition: {x: 28, y: -35, z: 39}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -946,7 +946,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5665681415351198548, guid: 059aa8eb97f14e9418dfe9768771b45e, type: 3}
       propertyPath: m_Name
-      value: Vegetation Jade
+      value: Vegetation
       objectReference: {fileID: 0}
     - target: {fileID: 6415723462582438453, guid: 059aa8eb97f14e9418dfe9768771b45e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1675,7 +1675,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 45c523a527160984ba147dd876205e6f, type: 2}
     - target: {fileID: -2198409873967134543, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
       propertyPath: m_Mesh
-      value:
+      value: 
       objectReference: {fileID: 4300000, guid: eaa40b1407c884140952e1c370ab70fe, type: 2}
     - target: {fileID: -2166556062946531210, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
       propertyPath: m_Enabled
@@ -2043,7 +2043,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 45c523a527160984ba147dd876205e6f, type: 2}
     - target: {fileID: 919132149155446097, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
       propertyPath: m_Name
-      value: Lac de jade
+      value: Lac
       objectReference: {fileID: 0}
     - target: {fileID: 923086322239030098, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
       propertyPath: m_Enabled
@@ -2311,7 +2311,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 45c523a527160984ba147dd876205e6f, type: 2}
     - target: {fileID: 3782828765771767081, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
       propertyPath: m_Mesh
-      value:
+      value: 
       objectReference: {fileID: 4300000, guid: 768afea6d08b5764a8db1b6168060fcb, type: 2}
     - target: {fileID: 3828525433763625131, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
       propertyPath: m_Enabled
@@ -2609,6 +2609,9 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 1191728439991758829, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
     - {fileID: -1180036368874650615, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
+    - {fileID: -1793461166496858908, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
+    - {fileID: -1104751823927148627, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
+    - {fileID: -1981176674353629320, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8416272007918961125, guid: 167395ce23ee3f84c81ce72aec03935e, type: 3}
@@ -2806,5 +2809,5 @@ SceneRoots:
   - {fileID: 2134691083}
   - {fileID: 1114123717}
   - {fileID: 2027041860}
-  - {fileID: 1554912992}
   - {fileID: 1919947944}
+  - {fileID: 1554912992}
