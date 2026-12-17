@@ -598,7 +598,7 @@ MonoBehaviour:
   _weapons:
   - {fileID: 1545941697405817199}
   - {fileID: 5671684054262321412}
-  - {fileID: 991950817220033473}
+  - {fileID: 5794709517301206035}
   - {fileID: 2807400156745219267}
   _currentWeapon: {fileID: 1545941697405817199}
   _currentWeaponIndex: 0
@@ -1127,6 +1127,8 @@ MonoBehaviour:
   _arms: {fileID: 6834257741675542836}
   _leftIndex: {fileID: 7817079660104334124}
   _rightIndex: {fileID: 3516571042955960102}
+  _leftThumb: {fileID: 3363062217345292756}
+  _rightThumb: {fileID: 4494792546138574033}
   _charge: {fileID: -8980642018984860121, guid: 2ca9f267560005a4fbe80f280dce3650, type: 3}
   _release: {fileID: -4877389376880189866, guid: 2ca9f267560005a4fbe80f280dce3650, type: 3}
   _staticArms: {fileID: 4865228218844571982}
@@ -1144,6 +1146,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8016122281384012510}
   - component: {fileID: 8016778281046672896}
+  - component: {fileID: 8671978301923062119}
   m_Layer: 0
   m_Name: HandSlash
   m_TagString: Untagged
@@ -1179,13 +1182,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06cf258e1c74cc44d9210edd0b622788, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HandLogic
-  _fireRate: 0.3
-  _bulletsPerShot: 1
-  _bulletPrefab: {fileID: 4021111764421483265, guid: 029092232cb2fdc448b10fe9f56d3787, type: 3}
-  _bulletSpawn: {fileID: 0}
-  _weaponBrain: {fileID: 0}
-  _isReadyToFire: 1
-  _isAutomatic: 0
+  _slashPrefab: {fileID: 3982553719203745826, guid: 5298721b1bf66e04a912e95d1693e248, type: 3}
+  _leftHand: {fileID: 8986360780147670728}
+  _rightHand: {fileID: 2306812465735244482}
+  _activeSeconds: 0.3
+--- !u!114 &8671978301923062119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5794709517301206035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 305858661b3fefe45a35ff6713f809ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandAttackAnimation
+  _weaponBrain: {fileID: 5533943441684120633}
+  _characterAnimator: {fileID: 1422568213165784080}
+  _slash: {fileID: 8016778281046672896}
+  _left: 1
+  _right: 1
 --- !u!1 &5923939838707674360
 GameObject:
   m_ObjectHideFlags: 0
@@ -2200,6 +2217,11 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: e116f974249add64ba65ec216f3600b4, type: 3}
   m_PrefabInstance: {fileID: 4816441374310302081}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &2306812465735244482 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7121350301513489219, guid: e116f974249add64ba65ec216f3600b4, type: 3}
+  m_PrefabInstance: {fileID: 4816441374310302081}
+  m_PrefabAsset: {fileID: 0}
 --- !u!137 &4865228218844571982 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 95609824496937167, guid: e116f974249add64ba65ec216f3600b4, type: 3}
@@ -2208,6 +2230,11 @@ SkinnedMeshRenderer:
 --- !u!4 &4998387093467031146 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e116f974249add64ba65ec216f3600b4, type: 3}
+  m_PrefabInstance: {fileID: 4816441374310302081}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8986360780147670728 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4728049061620957367, guid: e116f974249add64ba65ec216f3600b4, type: 3}
   m_PrefabInstance: {fileID: 4816441374310302081}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5915830937819907173
@@ -2279,9 +2306,19 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2ca9f267560005a4fbe80f280dce3650, type: 3}
+--- !u!4 &3363062217345292756 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8985454907828133297, guid: 2ca9f267560005a4fbe80f280dce3650, type: 3}
+  m_PrefabInstance: {fileID: 5915830937819907173}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3516571042955960102 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7121350301513489219, guid: 2ca9f267560005a4fbe80f280dce3650, type: 3}
+  m_PrefabInstance: {fileID: 5915830937819907173}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4494792546138574033 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7816550090002942132, guid: 2ca9f267560005a4fbe80f280dce3650, type: 3}
   m_PrefabInstance: {fileID: 5915830937819907173}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &6166546748156732302 stripped

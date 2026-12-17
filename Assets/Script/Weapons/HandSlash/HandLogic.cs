@@ -1,97 +1,38 @@
-using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class HandLogic : MonoBehaviour
+[DisallowMultipleComponent]
+public sealed class HandLogic : MonoBehaviour
 {
-    [Header("Weapons Settings")]
-    [SerializeField] private float _fireRate;
-    [SerializeField] private int _bulletsPerShot;
-    [SerializeField] private GameObject _bulletPrefab;
-    [SerializeField] private Transform _bulletSpawn;
-    
-    [Header("References")]
-    [SerializeField] private WeaponBrain _weaponBrain;
-    
-    [Header("Booleans")]
-    [SerializeField] private bool _isReadyToFire = true;
-    [SerializeField] private bool _isAutomatic = false;
-    
-    void Reset()
+    [SerializeField] private GameObject _slashPrefab;
+    [SerializeField] private Transform _leftHand, _rightHand;
+    [SerializeField, Min(0.01f)] private float _activeSeconds = 0.3f;
+
+    private GameObject _leftSlash, _rightSlash;
+
+    public void SlashLeft() => Swing(_leftHand, ref _leftSlash);
+    public void SlashRight() => Swing(_rightHand, ref _rightSlash);
+
+    private void Swing(Transform hand, ref GameObject current)
     {
-        _fireRate = 0.3f;
-        _bulletsPerShot = 1;
+        Clear(ref current);
+        current = Instantiate(_slashPrefab, hand, false);
+        // Follow the animated hand through the swing, including when both hands move.
+        if (current.TryGetComponent(out Rigidbody body))
+            body.isKinematic = true;
+        Destroy(current, _activeSeconds);
     }
 
-    void Start()
+    private void OnDisable()
     {
-        _fireRate = 0.3f;
-        _bulletsPerShot = 1;
-        
-        
+        Clear(ref _leftSlash);
+        Clear(ref _rightSlash);
     }
 
-    void OnEnable()
+    private static void Clear(ref GameObject slash)
     {
-        if (_weaponBrain)
-        {
-            _weaponBrain.LeftWeaponTrigger += Shoot;
-            _weaponBrain.LeftWeaponTriggerEnd += CancelShoot;
-        }
-        
-    }
-
-    void OnDisable()
-    {
-        if (_weaponBrain)
-        {
-            _weaponBrain.LeftWeaponTrigger -= Shoot;
-            _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
-        }
-        
-    }
-    
-
-    void OnDestroy()
-    {
-        if (_weaponBrain)
-        {
-            _weaponBrain.LeftWeaponTrigger -= Shoot;
-            _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
-        }
-    }
-    
-    
-    
-    async void Shoot()
-    {
-        _isAutomatic = true;
-        if (!_isReadyToFire) return;
-        
-        _isReadyToFire = false;
-        
-        while (_isAutomatic)
-        {
-            FireBullet();    
-            await Awaitable.WaitForSecondsAsync(_fireRate);
-        }
-        
-        _isReadyToFire = true;
-    }
-
-    void CancelShoot()
-    {
-        _isReadyToFire = true;
-        _isAutomatic = false;
-    }
-    
-    void FireBullet()
-    {
-        // Debug.Log("NTM RIDER");
-
-        for (int i = _bulletsPerShot; i > 0; i--)
-        {
-            Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
-        }
+        if (!slash) return;
+        slash.SetActive(false);
+        Destroy(slash);
+        slash = null;
     }
 }

@@ -40,6 +40,7 @@ namespace FisherStrike.Jade
         {
             public static readonly int SurfaceHeight = Shader.PropertyToID("_SurfaceHeight");
             static readonly int FogDensity = Shader.PropertyToID("_JadeFogDensity");
+            static readonly int AxisY = Shader.PropertyToID("_JadeAxisY");
             public Material Water;
 
             public WaterPass()
@@ -54,6 +55,7 @@ namespace FisherStrike.Jade
                 public TextureHandle source;
                 public Material material;
                 public float density;
+                public float axisY;
             }
 
             public override void RecordRenderGraph(RenderGraph graph, ContextContainer frameData)
@@ -69,6 +71,7 @@ namespace FisherStrike.Jade
                 using (var builder = graph.AddRasterRenderPass<Data>("Jade | Water and fog", out var data))
                 {
                     data.source = source;
+                    data.axisY = SystemInfo.graphicsUVStartsAtTop ? -1f : 1f;
                     data.material = Water;
                     data.density = RenderSettings.fog ? RenderSettings.fogDensity : 0f;
                     builder.UseTexture(source);
@@ -78,6 +81,7 @@ namespace FisherStrike.Jade
                     builder.SetRenderFunc(static (Data d, RasterGraphContext ctx) =>
                     {
                         ctx.cmd.SetGlobalFloat(FogDensity, d.density);
+                        ctx.cmd.SetGlobalFloat(AxisY, d.axisY);
                         Blitter.BlitTexture(ctx.cmd, d.source, new Vector4(1, 1, 0, 0), d.material, 0);
                     });
                 }

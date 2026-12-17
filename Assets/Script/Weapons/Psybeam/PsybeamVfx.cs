@@ -8,6 +8,7 @@ public sealed class PsybeamVfx : MonoBehaviour
     private const float ReleaseSeconds = 0.32f;
 
     [SerializeField] private MeshRenderer[] _renderers;
+    [SerializeField] private MeshRenderer[] _fpsChargeOnly = System.Array.Empty<MeshRenderer>();
     [SerializeField, Min(0.1f)] private float _length = 6f;
     [SerializeField, Min(0f)] private float _chargeSeconds = 1.5f;
     [SerializeField, Min(0.1f)] private float _beamSeconds = 3f;
@@ -132,8 +133,10 @@ public sealed class PsybeamVfx : MonoBehaviour
             if (!_playing && Application.IsPlaying(gameObject))
             {
                 _properties.SetFloat("_Radius", 0.045f);
-                _properties.SetFloat("_Spread", 0.48f);
-                _properties.SetFloat("_Glow", 0.32f);
+                _properties.SetFloat("_Spread", 0.19f);
+                _properties.SetFloat("_Glow", 0.22f);
+                // Large effects at the source obscure the beam when seen along its axis.
+                part.forceRenderingOff = state.x >= 0f && System.Array.IndexOf(_fpsChargeOnly, part) >= 0;
             }
             _properties.SetVector(BeamState, state);
             part.SetPropertyBlock(_properties);

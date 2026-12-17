@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BrasGauche
+  m_Mask: 00000000000000000000000000000000000000000100000000000000010000000000000000000000000000000100000000000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 0
+  - m_Path: Antenne_Basse.L
+    m_Weight: 0
+  - m_Path: Antenne_Basse.R
+    m_Weight: 0
+  - m_Path: Antenne_Haute.L
+    m_Weight: 0
+  - m_Path: Antenne_Haute.R
+    m_Weight: 0
+  - m_Path: Antenne_Milieu.L
+    m_Weight: 0
+  - m_Path: Antenne_Milieu.R
+    m_Weight: 0
+  - m_Path: Axolot
+    m_Weight: 0
+  - m_Path: Bras_FPS
+    m_Weight: 0
+  - m_Path: RIG_Axolot
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/index_1.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/index_1.L/index_2.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/index_1.L/index_2.L/index_3.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/index_1.L/index_2.L/index_3.L/FX_Index.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/middle_1.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/middle_1.L/middle_2.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/middle_1.L/middle_2.L/middle_3.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/outer_1.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/outer_1.L/outer_2.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/outer_1.L/outer_2.L/outer_3.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/thumb_1.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.L/upper_arm.L/forearm.L/hand.L/thumb_1.L/thumb_2.L
+    m_Weight: 1
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/index_1.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/index_1.R/index_2.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/index_1.R/index_2.R/index_3.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/index_1.R/index_2.R/index_3.R/FX_Index.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/middle_1.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/middle_1.R/middle_2.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/middle_1.R/middle_2.R/middle_3.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/outer_1.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/outer_1.R/outer_2.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/outer_1.R/outer_2.R/outer_3.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/thumb_1.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/clavicle.R/upper_arm.R/forearm.R/hand.R/thumb_1.R/thumb_2.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/eye.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/eye.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_low_1.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_low_1.L/gill_low_2.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_low_1.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_low_1.R/gill_low_2.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_mid_1.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_mid_1.L/gill_mid_2.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_mid_1.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_mid_1.R/gill_mid_2.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_upper_1.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_upper_1.L/gill_upper_2.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_upper_1.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/spine/chest/neck/head/gill_upper_1.R/gill_upper_2.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/tail_01
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/tail_01/tail_02
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/tail_01/tail_02/tail_03
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/tail_01/tail_02/tail_03/tail_04
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/thigh.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/thigh.L/shin.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/thigh.L/shin.L/foot.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/thigh.L/shin.L/foot.L/toes.L
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/thigh.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/thigh.R/shin.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/thigh.R/shin.R/foot.R
+    m_Weight: 0
+  - m_Path: RIG_Axolot/root/hips/thigh.R/shin.R/foot.R/toes.R
+    m_Weight: 0
+  - m_Path: Tete
+    m_Weight: 0

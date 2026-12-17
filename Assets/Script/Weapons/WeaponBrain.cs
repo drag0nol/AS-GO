@@ -31,7 +31,6 @@ public class WeaponBrain : MonoBehaviour
     [SerializeField] private GameObject _currentWeapon;
     [SerializeField] private WEAPON_TYPE _currentWeaponIndex;
 
-
     public event Action LeftWeaponTrigger;
     public event Action LeftWeaponTriggerEnd;
 
@@ -41,8 +40,11 @@ public class WeaponBrain : MonoBehaviour
     private void Awake()
     {
         if (_weapons == null || _weapons.Count == 0) return;
-        if (!_currentWeapon)
-            _currentWeapon = _weapons[(int)_currentWeaponIndex];
+        int selected = _weapons.IndexOf(_currentWeapon);
+        if (_currentWeapon && selected >= 0)
+            _currentWeaponIndex = (WEAPON_TYPE)selected;
+        else
+            _currentWeapon = _weapons[Mathf.Clamp((int)_currentWeaponIndex, 0, _weapons.Count - 1)];
 
         foreach (var item in _weapons)
             if (item) item.SetActive(item == _currentWeapon);
@@ -106,7 +108,8 @@ public class WeaponBrain : MonoBehaviour
     private void Cycle(int direction)
     {
         int count = (int)WEAPON_TYPE.NONE;
-        int next = ((int)_currentWeaponIndex + direction + count) % count;
+        int current = _currentWeaponIndex == WEAPON_TYPE.NONE && direction > 0 ? -1 : (int)_currentWeaponIndex;
+        int next = (current + direction + count) % count;
         SetActiveWeapon((WEAPON_TYPE)next);
     }
 

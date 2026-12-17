@@ -9,6 +9,7 @@ public sealed class JetStreamLogic : MonoBehaviour
     [SerializeField] private PsybeamVfx _beam;
     [SerializeField] private GameObject _arms;
     [SerializeField] private Transform _leftIndex, _rightIndex;
+    [SerializeField] private Transform _leftThumb, _rightThumb;
     [SerializeField] private AnimationClip _charge, _release;
     [SerializeField] private Renderer _staticArms;
     [SerializeField] private Renderer[] _placeholderArms = System.Array.Empty<Renderer>();
@@ -22,6 +23,8 @@ public sealed class JetStreamLogic : MonoBehaviour
     private bool _firing;
     private double _started;
     private readonly List<Renderer> _hiddenArms = new();
+    private Transform View => _player.Camera ? _player.Camera.transform : _player.transform;
+    private Vector3 Fingertips => (_leftIndex.position + _rightIndex.position) * 0.5f;
 
     private void HideArms(Renderer part)
     {
@@ -35,12 +38,15 @@ public sealed class JetStreamLogic : MonoBehaviour
         HideArms(_staticArms);
         foreach (var part in _placeholderArms) HideArms(part);
         _charge.SampleAnimation(_arms, 0f);
+        AlignFingertips();
         _weaponBrain.LeftWeaponTrigger += Shoot;
+        _weaponBrain.RightWeaponTrigger += Shoot;
     }
 
     private void OnDisable()
     {
         _weaponBrain.LeftWeaponTrigger -= Shoot;
+        _weaponBrain.RightWeaponTrigger -= Shoot;
         foreach (var part in _hiddenArms)
             if (part) part.enabled = true;
         _hiddenArms.Clear();
@@ -60,6 +66,7 @@ public sealed class JetStreamLogic : MonoBehaviour
         _nextDamage.Clear();
         _beam.gameObject.SetActive(false);
         _charge.SampleAnimation(_arms, 0f);
+        if (isActiveAndEnabled) AlignFingertips();
     }
 
     private void FixedUpdate()
@@ -95,7 +102,11 @@ public sealed class JetStreamLogic : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!_firing) return;
+        if (!_firing)
+        {
+            AlignFingertips();
+            return;
+        }
         float elapsed = (float)(Time.timeAsDouble - _started);
         if (elapsed >= _beam.ChargeSeconds + _beam.BeamSeconds)
         {
@@ -107,8 +118,10 @@ public sealed class JetStreamLogic : MonoBehaviour
         float distance = Trace(out Ray ray, out _);
         if (_beam.gameObject.activeSelf != (distance > 0f)) _beam.gameObject.SetActive(distance > 0f);
         if (distance <= 0f) return;
-        _beam.transform.SetPositionAndRotation(ray.origin, Quaternion.LookRotation(ray.direction, transform.up));
-        _beam.SampleFrame(elapsed, distance);
+        // Keep the glow just beyond the hands so the beam can be seen rising from the palms.
+        float offset = Mathf.Min(0.05f, distance * 0.5f);
+        _beam.transform.SetPositionAndRotation(ray.GetPoint(offset), Quaternion.LookRotation(ray.direction, transform.up));
+        _beam.SampleFrame(elapsed, distance - offset);
     }
 
     private void SampleHands(float elapsed)
@@ -118,14 +131,23 @@ public sealed class JetStreamLogic : MonoBehaviour
             _charge.SampleAnimation(_arms, _charge.length * elapsed / _beam.ChargeSeconds);
         else
             _release.SampleAnimation(_arms, _release.length * shotTime / _beam.BeamSeconds);
+        AlignFingertips();
+    }
+
+    private void AlignFingertips()
+    {
+        // Lock the tip of the triangle to the sight line while preserving the motion in depth.
+        Transform view = View;
+        _arms.transform.position += Vector3.ProjectOnPlane(view.position - Fingertips, view.forward);
     }
 
     private float Trace(out Ray ray, out RaycastHit hit)
     {
         // The camera selects the aim point. Only the ray between the hands can deal damage.
-        Transform view = _player.Camera ? _player.Camera.transform : _player.transform;
+        Transform view = View;
         Ray aim = new Ray(view.position, view.forward);
-        Vector3 origin = (_leftIndex.position + _rightIndex.position) * 0.5f;
+        // Start near the bottom of the triangle and rise towards the point indicated by the fingers.
+        Vector3 origin = (_leftThumb.position + _rightThumb.position) * 0.5f;
         Vector3 target = FirstHit(aim, _rayDistance, out RaycastHit aimed) ? aimed.point : aim.GetPoint(_rayDistance);
         Vector3 direction = target - origin;
         ray = new Ray(origin, direction);
