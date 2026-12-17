@@ -1,8 +1,4 @@
-using System.Threading.Tasks;
-using UnityEngine;
-using UnityEngine.InputSystem;
-
-public class AkimboLogicRight : MonoBehaviour
+public sealed class AkimboLogicRight : AkimboLogic
 {
     [Header("Weapons Settings")]
     [SerializeField] private float _fireRate;
@@ -16,6 +12,8 @@ public class AkimboLogicRight : MonoBehaviour
     [Header("Booleans")]
     [SerializeField] private bool _isReadyToFire = true;
     [SerializeField] private bool _isAutomatic = false;
+    
+    protected override bool LeftHand => false;
     
     void Reset()
     {

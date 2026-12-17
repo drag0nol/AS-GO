@@ -889,7 +889,7 @@
     },
     "m_SourceType": 0,
     "m_FunctionName": "WaterPulseShape",
-    "m_FunctionSource": "fa3ed72c031a3c1a248ad74bfa8e4f37",
+    "m_FunctionSource": "47a5f2bac4415df49bacc41dd4e8ebf3",
     "m_FunctionSourceUsePragmas": false,
     "m_FunctionBody": "Enter function body here..."
 }
@@ -1539,7 +1539,7 @@
     },
     "m_SourceType": 0,
     "m_FunctionName": "WaterPulseLight",
-    "m_FunctionSource": "fa3ed72c031a3c1a248ad74bfa8e4f37",
+    "m_FunctionSource": "47a5f2bac4415df49bacc41dd4e8ebf3",
     "m_FunctionSourceUsePragmas": false,
     "m_FunctionBody": "Enter function body here..."
 }

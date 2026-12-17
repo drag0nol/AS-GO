@@ -28,10 +28,6 @@ Material:
         m_Texture: {fileID: 2800000, guid: cb0eab1177b89364a8bb33e97596ca64, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _Star:
-        m_Texture: {fileID: 2800000, guid: 081073d8f2209c949819e1e5872845b3, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -46,18 +42,16 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Glow: 1.03
     - _QueueControl: 1
     - _QueueOffset: 0
     - _Radius: 0.31
     - _Speed: 0.65
-    - _Spread: 0.669
     - _Twist: 0
     m_Colors:
     - _BeamState: {r: -1, g: -1, b: 0, a: 9.56}
-    - _Crest: {r: 1.05, g: 0.1429319, b: 0.92144436, a: 1}
-    - _Depth: {r: 0.7610062, g: 0.16033763, b: 0.6852209, a: 1}
-    - _Glint: {r: 1.55, g: 0.65732986, b: 1.3163604, a: 1}
+    - _Crest: {r: 0.8713672, g: 0.1221388, b: 0.2874409, a: 1}
+    - _Depth: {r: 0.4072403, g: 0.06301003, b: 0.5028866, a: 1}
+    - _Glint: {r: 0.9734455, g: 0.77582234, b: 0.8387991, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &4192540870969169284

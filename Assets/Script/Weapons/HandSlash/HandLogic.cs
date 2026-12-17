@@ -1,22 +1,17 @@
-using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class HandLogic : MonoBehaviour
+[DisallowMultipleComponent]
+public sealed class HandLogic : MonoBehaviour
 {
-    [Header("Weapons Settings")]
-    [SerializeField] private float _fireRate;
-    [SerializeField] private int _bulletsPerShot;
-    [SerializeField] private GameObject _bulletPrefab;
-    [SerializeField] private Transform _bulletSpawn;
-    
-    [Header("References")]
-    [SerializeField] private WeaponBrain _weaponBrain;
-    
-    [Header("Booleans")]
-    [SerializeField] private bool _isReadyToFire = true;
-    [SerializeField] private bool _isAutomatic = false;
-    
+    [SerializeField] private GameObject _slashPrefab;
+    [SerializeField] private Transform _leftHand, _rightHand;
+    [SerializeField, Min(0.01f)] private float _activeSeconds = 0.3f;
+
+    private GameObject _leftSlash, _rightSlash;
+
+    public void SlashLeft() => Swing(_leftHand, ref _leftSlash);
+    public void SlashRight() => Swing(_rightHand, ref _rightSlash);
+
     void Reset()
     {
         _fireRate = 0.5f;
@@ -27,8 +22,26 @@ public class HandLogic : MonoBehaviour
     {
         _fireRate = 0.5f;
         _bulletsPerShot = 1;
-        
-        
+    }
+
+    private void Swing(Transform hand, ref GameObject current)
+    {
+        _fireRate = 0.5f;
+        _bulletsPerShot = 1;
+        Clear(ref current);
+        current = Instantiate(_slashPrefab, hand, false);
+        // Follow the animated hand through the swing, including when both hands move.
+        if (current.TryGetComponent(out Rigidbody body))
+            body.isKinematic = true;
+        Destroy(current, _activeSeconds);
+    }
+
+    private static void Clear(ref GameObject slash)
+    {
+        if (!slash) return;
+        slash.SetActive(false);
+        Destroy(slash);
+        slash = null;
     }
 
     void OnEnable()
@@ -49,6 +62,8 @@ public class HandLogic : MonoBehaviour
             _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
         }
         
+        Clear(ref _leftSlash);
+        Clear(ref _rightSlash);
     }
     
 
@@ -65,23 +80,19 @@ public class HandLogic : MonoBehaviour
     
     async void Shoot()
     {
-        _isAutomatic = true;
         if (!_isReadyToFire) return;
         
         _isReadyToFire = false;
         
-        while (_isAutomatic)
-        {
-            FireBullet();    
-            await Awaitable.WaitForSecondsAsync(_fireRate);
-        }
+        FireBullet();    
+        await Awaitable.WaitForSecondsAsync(_fireRate);
         
         _isReadyToFire = true;
     }
 
     void CancelShoot()
     {
-        _isAutomatic = false;
+        _isReadyToFire = true;
     }
     
     void FireBullet()
@@ -93,4 +104,5 @@ public class HandLogic : MonoBehaviour
             Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
         }
     }
+        
 }

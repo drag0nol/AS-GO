@@ -1,106 +1,181 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class JetStreamLogic : MonoBehaviour
+[DisallowMultipleComponent]
+public sealed class JetStreamLogic : MonoBehaviour
 {
-    [Header("Weapons Settings")]
-    [SerializeField] private float _fireRate;
-    [SerializeField] private GameObject _bulletPrefab;
-    [SerializeField] private Transform _bulletSpawn;
-    [SerializeField] private float _rayDistance;
-
-    [Header("References")] 
     [SerializeField] private WeaponBrain _weaponBrain;
-    [SerializeField] private PlayerMotor _playerMotor;
-    
-    [Header("Booleans")]
-    [SerializeField] private bool _isReadyToFire = false;
+    [SerializeField] private PlayerReferences _player;
+    [SerializeField] private PsybeamVfx _beam;
+    [SerializeField] private GameObject _arms;
+    [SerializeField] private Transform _leftIndex, _rightIndex;
+    [SerializeField] private Transform _leftThumb, _rightThumb;
+    [SerializeField] private AnimationClip _charge, _release;
+    [SerializeField] private Renderer _staticArms;
+    [SerializeField] private Renderer[] _placeholderArms = System.Array.Empty<Renderer>();
 
-    
-    void Reset()
+    [SerializeField, Min(1f)] private float _rayDistance = 50f;
+    [SerializeField, Min(1)] private int _damage = 15;
+    [SerializeField, Min(0f)] private float _pushAcceleration = 35f;
+
+    private readonly Dictionary<LifeSystem, double> _nextDamage = new();
+    private RaycastHit[] _hits = new RaycastHit[8];
+    private bool _firing;
+    private double _started;
+    private readonly List<Renderer> _hiddenArms = new();
+    private Transform View => _player.Camera ? _player.Camera.transform : _player.transform;
+    private Vector3 Fingertips => (_leftIndex.position + _rightIndex.position) * 0.5f;
+
+    private void HideArms(Renderer part)
     {
-        _fireRate = 20f;
-        _rayDistance = 50f;
+        if (!part || !part.enabled) return;
+        _hiddenArms.Add(part);
+        part.enabled = false;
     }
 
-    void Start()
+    private void OnEnable()
     {
-        _fireRate = 20f;
-        _rayDistance = 50f;
+        HideArms(_staticArms);
+        foreach (var part in _placeholderArms) HideArms(part);
+        _charge.SampleAnimation(_arms, 0f);
+        AlignFingertips();
+        _weaponBrain.LeftWeaponTrigger += Shoot;
+        _weaponBrain.RightWeaponTrigger += Shoot;
     }
 
-    void OnEnable()
+    private void OnDisable()
     {
-        if (_weaponBrain)
+        _weaponBrain.LeftWeaponTrigger -= Shoot;
+        _weaponBrain.RightWeaponTrigger -= Shoot;
+        foreach (var part in _hiddenArms)
+            if (part) part.enabled = true;
+        _hiddenArms.Clear();
+        StopShot();
+    }
+
+    private void Shoot()
+    {
+        if (_firing || Time.timeScale == 0f) return;
+        _started = Time.timeAsDouble;
+        _firing = true;
+    }
+
+    private void StopShot()
+    {
+        _firing = false;
+        _nextDamage.Clear();
+        _beam.gameObject.SetActive(false);
+        _charge.SampleAnimation(_arms, 0f);
+        if (isActiveAndEnabled) AlignFingertips();
+    }
+
+    private void FixedUpdate()
+    {
+        if (!_firing) return;
+        double now = Time.fixedTimeAsDouble;
+        float elapsed = (float)(now - _started);
+        if (elapsed < _beam.ChargeSeconds) return;
+        if (elapsed >= _beam.ChargeSeconds + _beam.BeamSeconds)
         {
-            _weaponBrain.LeftWeaponTrigger += Shoot;
-            _weaponBrain.LeftWeaponTriggerEnd += CancelShoot;
+            StopShot();
+            return;
         }
-        
+
+        // Sample the same hand pose for physics even when several steps run per frame.
+        SampleHands(elapsed);
+        Trace(out Ray ray, out RaycastHit hit);
+        if (!hit.collider) return;
+
+        Rigidbody body = hit.rigidbody;
+        LifeSystem life = hit.collider.GetComponentInParent<LifeSystem>();
+        if (!life && body) life = body.GetComponentInChildren<LifeSystem>();
+        if (!life || life.IsDead) return;
+
+        if (body && !body.isKinematic)
+            body.AddForce(ray.direction * _pushAcceleration, ForceMode.Acceleration);
+
+        // A brief miss or a second hitbox must not reset a target's cooldown.
+        if (_nextDamage.TryGetValue(life, out double next) && now + 0.000001 < next) return;
+        _nextDamage[life] = now + 1.0;
+        life.TakeDamage(_damage);
     }
 
-    void OnDisable()
+    private void LateUpdate()
     {
-        if (_weaponBrain)
+        if (!_firing)
         {
-            _weaponBrain.LeftWeaponTrigger -= Shoot;
-            _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
+            AlignFingertips();
+            return;
         }
-        
-    }
-    
-
-    void OnDestroy()
-    {
-        if (_weaponBrain)
+        float elapsed = (float)(Time.timeAsDouble - _started);
+        if (elapsed >= _beam.ChargeSeconds + _beam.BeamSeconds)
         {
-            _weaponBrain.LeftWeaponTrigger -= Shoot;
-            _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
+            StopShot();
+            return;
         }
+
+        SampleHands(elapsed);
+        float distance = Trace(out Ray ray, out _);
+        if (_beam.gameObject.activeSelf != (distance > 0f)) _beam.gameObject.SetActive(distance > 0f);
+        if (distance <= 0f) return;
+        // Keep the glow just beyond the hands so the beam can be seen rising from the palms.
+        float offset = Mathf.Min(0.05f, distance * 0.5f);
+        _beam.transform.SetPositionAndRotation(ray.GetPoint(offset), Quaternion.LookRotation(ray.direction, transform.up));
+        _beam.SampleFrame(elapsed, distance - offset);
     }
 
-    private void Update()
+    private void SampleHands(float elapsed)
     {
-        RaycastHit hit;
+        float shotTime = elapsed - _beam.ChargeSeconds;
+        if (shotTime < 0f)
+            _charge.SampleAnimation(_arms, _charge.length * elapsed / _beam.ChargeSeconds);
+        else
+            _release.SampleAnimation(_arms, _release.length * shotTime / _beam.BeamSeconds);
+        AlignFingertips();
+    }
 
-        if (Physics.Raycast(_bulletSpawn.position, transform.forward, out hit, _rayDistance))
+    private void AlignFingertips()
+    {
+        // Lock the tip of the triangle to the sight line while preserving the motion in depth.
+        Transform view = View;
+        _arms.transform.position += Vector3.ProjectOnPlane(view.position - Fingertips, view.forward);
+    }
+
+    private float Trace(out Ray ray, out RaycastHit hit)
+    {
+        // The camera selects the aim point. Only the ray between the hands can deal damage.
+        Transform view = View;
+        Ray aim = new Ray(view.position, view.forward);
+        // Start near the bottom of the triangle and rise towards the point indicated by the fingers.
+        Vector3 origin = (_leftThumb.position + _rightThumb.position) * 0.5f;
+        Vector3 target = FirstHit(aim, _rayDistance, out RaycastHit aimed) ? aimed.point : aim.GetPoint(_rayDistance);
+        Vector3 direction = target - origin;
+        ray = new Ray(origin, direction);
+        // Keep the hands from firing backwards or through cover when pressed against a wall.
+        Vector3 toHands = origin - view.position;
+        if (Vector3.Dot(direction, view.forward) <= 0f ||
+            FirstHit(new Ray(view.position, toHands), toHands.magnitude, out _))
         {
-            Debug.DrawRay(_bulletSpawn.position, transform.forward * hit.distance, Color.lightSlateBlue);
-            Debug.DrawRay(_bulletSpawn.position, _bulletSpawn.forward * hit.distance, Color.lawnGreen);
-            
-            //scan depuis moi quand hit start from hands TO hitPoint
+            hit = default;
+            return 0f;
         }
+        return FirstHit(ray, _rayDistance, out hit) ? hit.distance : _rayDistance;
     }
 
-    async void Shoot()
+    private bool FirstHit(Ray ray, float range, out RaycastHit nearest)
     {
-        if (!_isReadyToFire) return;
-        _isReadyToFire = false;
+        int count;
+        while ((count = Physics.RaycastNonAlloc(ray, _hits, range,
+                   Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) == _hits.Length)
+            System.Array.Resize(ref _hits, _hits.Length * 2);
 
-        RaycastHit hit;
-        
-        if (Physics.Raycast(_bulletSpawn.position, transform.forward, out hit, _rayDistance))
-            if (hit.collider.gameObject.GetComponent<EnemyTag>())
-                FireBullet(hit.point);
-
-        await Awaitable.WaitForSecondsAsync(_fireRate);
-        _isReadyToFire = true;
-    }
-
-    void CancelShoot()
-    {
-        _isReadyToFire = true;
-    }
-    
-    void FireBullet(Vector3 hitPos)
-    {
-            Vector3 pos = Vector3.Lerp(_bulletSpawn.position,hitPos,(float)0);
-            GameObject segObj = (GameObject)Instantiate(_bulletPrefab);
-            segObj.transform.position = pos;
-            segObj.transform.LookAt(hitPos);
-
-            segObj.GetComponent<PsybeamVfx>().Length = 10f;
-
+        nearest = default;
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit candidate = _hits[i];
+            if (candidate.collider.transform.IsChildOf(_player.transform)) continue;
+            if (!nearest.collider || candidate.distance < nearest.distance) nearest = candidate;
+        }
+        return nearest.collider != null;
     }
 }

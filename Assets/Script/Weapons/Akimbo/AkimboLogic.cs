@@ -1,97 +1,77 @@
-using System.Threading.Tasks;
+using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class AkimboLogic : MonoBehaviour
 {
     [Header("Weapons Settings")]
-    [SerializeField] private float _fireRate;
-    [SerializeField] private int _bulletsPerShot;
+    [SerializeField, Min(0.01f)] private float _fireRate = 0.3f;
+    [SerializeField, Min(1)] private int _bulletsPerShot = 1;
     [SerializeField] private GameObject _bulletPrefab;
     [SerializeField] private Transform _bulletSpawn;
-    
+
     [Header("References")]
     [SerializeField] private WeaponBrain _weaponBrain;
-    
-    [Header("Booleans")]
-    [SerializeField] private bool _isReadyToFire = true;
-    [SerializeField] private bool _isAutomatic = false;
-    
-    void Reset()
-    {
-        _fireRate = 0.3f;
-        _bulletsPerShot = 1;
-    }
+    [SerializeField] private Animator _characterAnimator;
 
-    void Start()
-    {
-        _fireRate = 0.3f;
-        _bulletsPerShot = 1;
-        
-        
-    }
+    protected virtual bool LeftHand => true;
+    private Coroutine _sequence;
 
-    void OnEnable()
+    protected void OnEnable()
     {
-        if (_weaponBrain)
+        if (!_weaponBrain) return;
+        if (LeftHand)
         {
             _weaponBrain.LeftWeaponTrigger += Shoot;
             _weaponBrain.LeftWeaponTriggerEnd += CancelShoot;
         }
-        
+        else
+        {
+            _weaponBrain.RightWeaponTrigger += Shoot;
+            _weaponBrain.RightWeaponTriggerEnd += CancelShoot;
+        }
     }
 
-    void OnDisable()
+    protected void OnDisable()
     {
-        if (_weaponBrain)
+        CancelShoot();
+        if (!_weaponBrain) return;
+        if (LeftHand)
         {
             _weaponBrain.LeftWeaponTrigger -= Shoot;
             _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
         }
-        
-    }
-    
-
-    void OnDestroy()
-    {
-        if (_weaponBrain)
+        else
         {
-            _weaponBrain.LeftWeaponTrigger -= Shoot;
-            _weaponBrain.LeftWeaponTriggerEnd -= CancelShoot;
+            _weaponBrain.RightWeaponTrigger -= Shoot;
+            _weaponBrain.RightWeaponTriggerEnd -= CancelShoot;
         }
     }
-    
-    
-    
-    async void Shoot()
+
+    private void Shoot()
     {
-        _isAutomatic = true;
-        if (!_isReadyToFire) return;
-        
-        _isReadyToFire = false;
-        
-        while (_isAutomatic)
-        {
-            FireBullet();    
-            await Awaitable.WaitForSecondsAsync(_fireRate);
-        }
-        
-        _isReadyToFire = true;
+        if (_sequence == null && Time.timeScale > 0f)
+            _sequence = StartCoroutine(FireWhileHeld());
     }
 
-    void CancelShoot()
+    private void CancelShoot()
     {
-        _isReadyToFire = true;
-        _isAutomatic = false;
+        if (_sequence == null) return;
+        StopCoroutine(_sequence);
+        _sequence = null;
     }
-    
-    void FireBullet()
-    {
-        // Debug.Log("NTM RIDER");
 
-        for (int i = _bulletsPerShot; i > 0; i--)
+    private IEnumerator FireWhileHeld()
+    {
+        var delay = new WaitForSeconds(_fireRate);
+        while (true)
         {
-            Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
+            if (_characterAnimator)
+                _characterAnimator.SetTrigger(LeftHand ? "shoot_G" : "shoot_D");
+
+            for (int i = 0; i < _bulletsPerShot; i++)
+                Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
+
+            yield return delay;
         }
     }
 }
