@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
@@ -59,7 +58,7 @@ public class WaveSpawner : MonoBehaviour
             if (_aliveEnemies == 0 && !finished)
             {
                 finished = true;
-                SceneManager.LoadScene(5); //win scene
+                SceneManager.LoadScene("MenuVictory"); //win scene
             }
         }
     }

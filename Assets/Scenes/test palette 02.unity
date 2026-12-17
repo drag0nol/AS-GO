@@ -154,13 +154,13 @@ MonoBehaviour:
   - {fileID: 1421586679}
   _spawnRadius: 5
   _waveInterval: 120
-  _firstWaveDelay: 10
+  _firstWaveDelay: 30
   _delayBetweenSpawns: 0.15
   _baseEnemyCount: 5
   _enemyCountIncreasePerWave: 3
   _baseEnemyHealth: 100
   _healthIncreasePerWave: 0.2
-  _winningWave: 1
+  _winningWave: 50
   _currentWave: 0
   _timeBeforeNextWave: 0
 --- !u!4 &26616004
