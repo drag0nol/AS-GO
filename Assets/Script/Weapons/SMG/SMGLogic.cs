@@ -1,110 +1,116 @@
-using System.Threading.Tasks;
+using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class SMGLogic : MonoBehaviour
 {
+    private const int MagazineSize = 35;
+    private const float DefaultReloadTime = 2.5f;
+
     [Header("Weapons Settings")]
-    [SerializeField] private float _fireRate;
-    [SerializeField] private float _reloadTime;
-    [SerializeField] private int _bulletsPerShot;
+    [SerializeField, Min(0.01f)] private float _fireRate = 0.05f;
+    [SerializeField, Min(0f)] private float _reloadTime = DefaultReloadTime;
+    [SerializeField, Min(1)] private int _bulletsPerShot = 1;
     [SerializeField] private GameObject _bulletPrefab;
     [SerializeField] private Transform _bulletSpawn;
-    
+
     [Header("References")]
     [SerializeField] private WeaponBrain _weaponBrain;
-    
-    [Header("Booleans")]
-    [SerializeField] private bool _isReadyToFire = true;
-    [SerializeField] private bool _isAutomatic = false;
-    
-    void Reset()
+
+    private Animator _characterAnimator;
+    private Coroutine _burst;
+    private bool _leftHeld, _rightHeld;
+
+    private void Awake()
     {
-        _fireRate = 0.05f;
-        _bulletsPerShot = 1;
-        _reloadTime = 3f;
+        var player = GetComponentInParent<PlayerReferences>();
+        if (player) _characterAnimator = player.GetComponentInChildren<Animator>(true);
     }
 
-    void Start()
-    {
-        _fireRate = 0.05f;
-        _bulletsPerShot = 1;
-        _reloadTime = 2.5f;
-
-    }
-
-    void OnEnable()
+    private void OnEnable()
     {
         if (_weaponBrain)
         {
-            _weaponBrain.RightWeaponTrigger += Shoot;
-            _weaponBrain.RightWeaponTriggerEnd += CancelShoot;
+            _weaponBrain.LeftWeaponTrigger += PressLeft;
+            _weaponBrain.LeftWeaponTriggerEnd += ReleaseLeft;
+            _weaponBrain.RightWeaponTrigger += PressRight;
+            _weaponBrain.RightWeaponTriggerEnd += ReleaseRight;
         }
-        
+
+        if (!_characterAnimator) return;
+        _characterAnimator.ResetTrigger("shoot_G");
+        _characterAnimator.ResetTrigger("shoot_D");
+        PlayHands("Pose Rafale");
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
         if (_weaponBrain)
         {
-            _weaponBrain.RightWeaponTrigger -= Shoot;
-            _weaponBrain.RightWeaponTriggerEnd -= CancelShoot;
+            _weaponBrain.LeftWeaponTrigger -= PressLeft;
+            _weaponBrain.LeftWeaponTriggerEnd -= ReleaseLeft;
+            _weaponBrain.RightWeaponTrigger -= PressRight;
+            _weaponBrain.RightWeaponTriggerEnd -= ReleaseRight;
         }
-        
-    }
-    
 
-    void OnDestroy()
+        _leftHeld = _rightHeld = false;
+        StopBurst();
+        PlayHands("Pose Shot");
+    }
+
+    private void PressLeft() => SetTrigger(ref _leftHeld, true);
+    private void PressRight() => SetTrigger(ref _rightHeld, true);
+    private void ReleaseLeft() => SetTrigger(ref _leftHeld, false);
+    private void ReleaseRight() => SetTrigger(ref _rightHeld, false);
+
+    private void SetTrigger(ref bool held, bool pressed)
     {
-        if (_weaponBrain)
+        held = pressed && Time.timeScale > 0f;
+        if (_leftHeld || _rightHeld)
         {
-            _weaponBrain.RightWeaponTrigger -= Shoot;
-            _weaponBrain.RightWeaponTriggerEnd -= CancelShoot;
+            if (_burst == null)
+                _burst = StartCoroutine(FireWhileHeld());
+        }
+        else if (_burst != null)
+        {
+            StopBurst();
+            PlayHands("Pose Rafale");
         }
     }
-    
-    
-    
-    async void Shoot()
-    {
-        if (!_isReadyToFire) return;
 
-        Debug.Log("fireStart");
-        
-        int bullets = 35;
-        
-        _isReadyToFire = false;
-        _isAutomatic = true;
-        
-        while (_isAutomatic && bullets >= 0)
+    private void StopBurst()
+    {
+        if (_burst == null) return;
+        StopCoroutine(_burst);
+        _burst = null;
+    }
+
+    private IEnumerator FireWhileHeld()
+    {
+        var reload = new WaitForSeconds(_reloadTime > 0f ? _reloadTime : DefaultReloadTime);
+        while (true)
         {
-            FireBullet();    
-            await Awaitable.WaitForSecondsAsync(_fireRate);
-            
-            bullets--;
-            
-            if (bullets == 0 && _isAutomatic)
+            // Let the full two-hand recoil loop play across consecutive shots.
+            PlayHands("rafale");
+            double nextShot = Time.timeAsDouble;
+            for (int round = 0; round < MagazineSize; round++)
             {
-                await Awaitable.WaitForSecondsAsync(_reloadTime);
-                bullets = 35;
+                for (int i = 0; i < _bulletsPerShot; i++)
+                    Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
+
+                // Schedule from the start of the magazine so frame rounding doesn't accumulate.
+                nextShot += _fireRate;
+                do { yield return null; } while (Time.timeAsDouble + 0.000001 < nextShot);
             }
+
+            PlayHands("Pose Rafale");
+            yield return reload;
         }
-        
-        _isReadyToFire = true;
     }
 
-    void CancelShoot()
+    private void PlayHands(string state)
     {
-        _isReadyToFire = true;
-        _isAutomatic = false;
-    }
-    
-    void FireBullet()
-    {
-
-        for (int i = _bulletsPerShot; i > 0; i--)
-        {
-            Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
-        }
+        if (!_characterAnimator || !_characterAnimator.isActiveAndEnabled) return;
+        _characterAnimator.Play("Bras gauche." + state, _characterAnimator.GetLayerIndex("Bras gauche"), 0f);
+        _characterAnimator.Play("Bras droit." + state, _characterAnimator.GetLayerIndex("Bras droit"), 0f);
     }
 }

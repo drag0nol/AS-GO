@@ -431,11 +431,24 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9004692219510674588, guid: 0c984aee5f621bf48bf4cf944dd07837, type: 3}
+      propertyPath: _currentWeapon
+      value:
+      objectReference: {fileID: 1685032431}
+    - target: {fileID: 9004692219510674588, guid: 0c984aee5f621bf48bf4cf944dd07837, type: 3}
+      propertyPath: _currentWeaponIndex
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0c984aee5f621bf48bf4cf944dd07837, type: 3}
+--- !u!1 &1685032431 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4021781982009433277, guid: 0c984aee5f621bf48bf4cf944dd07837, type: 3}
+  m_PrefabInstance: {fileID: 338309963}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0

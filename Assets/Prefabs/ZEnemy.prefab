@@ -234,7 +234,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 15d5dee5242d7c94c818899847259c14, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemyreferences
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyReferences
   _enemyRoot: {fileID: 7949851793952147581}
   _lifeSystem: {fileID: 1860782850441797288}
-  _rigidbody: {fileID: 2916526163332425493}
+  rigidBody: {fileID: 2916526163332425493}

@@ -71,7 +71,7 @@ public class GameHud : MonoBehaviour
         if (!player || !_activeWeapon) return;
 
         _weaponBrain = player.GetComponentInChildren<WeaponBrain>();
-        SetActiveWeapon(-1);
+        SetActiveWeapon(_weaponBrain ? _weaponBrain.CurrentWeaponIndex : -1);
 
         if (_weaponBrain)
             _weaponBrain.OnWeaponChanged += SetActiveWeapon;
