@@ -4,14 +4,14 @@ using UnityEngine;
 public class AkimboLogic : MonoBehaviour
 {
     [Header("Weapons Settings")]
-    [SerializeField, Min(0.01f)] private float _fireRate = 0.3f;
-    [SerializeField, Min(1)] private int _bulletsPerShot = 1;
-    [SerializeField] private GameObject _bulletPrefab;
-    [SerializeField] private Transform _bulletSpawn;
+    [SerializeField, Min(0.01f)] protected float _fireRate = 0.3f;
+    [SerializeField, Min(1)] protected int _bulletsPerShot = 1;
+    [SerializeField] protected GameObject _bulletPrefab;
+    [SerializeField] protected Transform _bulletSpawn;
 
     [Header("References")]
-    [SerializeField] private WeaponBrain _weaponBrain;
-    [SerializeField] private Animator _characterAnimator;
+    [SerializeField] protected WeaponBrain _weaponBrain;
+    [SerializeField] protected Animator _characterAnimator;
 
     protected virtual bool LeftHand => true;
     private Coroutine _sequence;

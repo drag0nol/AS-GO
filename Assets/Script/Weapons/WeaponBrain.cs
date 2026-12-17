@@ -3,10 +3,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
-internal enum WEAPON_TYPE
+public enum WEAPON_TYPE
 {
     AKIMBO,
     JETSTREAM,
+    SMG,
     HANDSLASH,
     NONE
 }
@@ -23,6 +24,7 @@ public class WeaponBrain : MonoBehaviour
 
     [SerializeField] private InputActionReference _switchAkimbo;
     [SerializeField] private InputActionReference _switchJet;
+    [SerializeField] private InputActionReference _switchSMG;
     [SerializeField] private InputActionReference _switchHandSlash;
     [SerializeField] private InputActionReference _switchNone;
 
@@ -30,6 +32,9 @@ public class WeaponBrain : MonoBehaviour
     [SerializeField] private List<GameObject> _weapons;
     [SerializeField] private GameObject _currentWeapon;
     [SerializeField] private WEAPON_TYPE _currentWeaponIndex;
+
+
+    public event Action<int> OnWeaponChanged;
 
     public event Action LeftWeaponTrigger;
     public event Action LeftWeaponTriggerEnd;
@@ -39,6 +44,8 @@ public class WeaponBrain : MonoBehaviour
 
     private void Awake()
     {
+        DisableWeapons();
+
         if (_weapons == null || _weapons.Count == 0) return;
         int selected = _weapons.IndexOf(_currentWeapon);
         if (_currentWeapon && selected >= 0)
@@ -48,6 +55,70 @@ public class WeaponBrain : MonoBehaviour
 
         foreach (var item in _weapons)
             if (item) item.SetActive(item == _currentWeapon);
+    }
+    
+    void Start()
+    {
+        if (_switchLeftWeapon)
+        {
+            _switchLeftWeapon.action.started += SwitchLeft;
+        }
+
+        if (_switchRightWeapon)
+        {
+            _switchRightWeapon.action.started += SwitchRight;
+        }
+
+        if (_switchAkimbo)
+            _switchAkimbo.action.performed += SetAkimbo;
+        if (_switchJet)
+            _switchJet.action.performed += SetJet;
+        if (_switchSMG)
+            _switchSMG.action.performed += SetSMG;
+        if (_switchHandSlash)
+            _switchHandSlash.action.performed += SetHandSlash;
+        
+        if (_leftAttackTrigger)
+        {
+            _leftAttackTrigger.action.performed += FireLeft;
+            _leftAttackTrigger.action.canceled += StopFireLeft;
+        }
+        if (_rightAttackTrigger)
+        {
+            _rightAttackTrigger.action.performed += FireRight;
+            _rightAttackTrigger.action.canceled += StopFireRight;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (_switchLeftWeapon)
+        {
+            _switchLeftWeapon.action.started -= SwitchLeft;
+        }
+        if (_switchRightWeapon)
+        {
+            _switchRightWeapon.action.started -= SwitchRight;
+        }
+        if (_switchAkimbo)
+            _switchAkimbo.action.performed -= SetAkimbo;
+        if (_switchJet)
+            _switchJet.action.performed -= SetJet;
+        if (_switchSMG)
+            _switchSMG.action.performed -= SetSMG;
+        if (_switchHandSlash)
+            _switchHandSlash.action.performed -= SetHandSlash;
+        
+        if (_leftAttackTrigger)
+        {
+            _leftAttackTrigger.action.performed -= FireLeft;
+            _leftAttackTrigger.action.canceled -= StopFireLeft;
+        }
+        if (_rightAttackTrigger)
+        {
+            _rightAttackTrigger.action.performed -= FireRight;
+            _rightAttackTrigger.action.canceled -= StopFireRight;
+        }
     }
 
     private void OnEnable()
@@ -98,10 +169,9 @@ public class WeaponBrain : MonoBehaviour
     private void StopFireLeft(InputAction.CallbackContext context) => LeftWeaponTriggerEnd?.Invoke();
     private void StopFireRight(InputAction.CallbackContext context) => RightWeaponTriggerEnd?.Invoke();
 
-    private void SwitchLeft(InputAction.CallbackContext context) => Cycle(-1);
-    private void SwitchRight(InputAction.CallbackContext context) => Cycle(1);
     private void SetAkimbo(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.AKIMBO);
     private void SetJet(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.JETSTREAM);
+    private void SetSMG(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.SMG);
     private void SetHandSlash(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.HANDSLASH);
     private void SetNone(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.NONE);
 
@@ -113,6 +183,26 @@ public class WeaponBrain : MonoBehaviour
         SetActiveWeapon((WEAPON_TYPE)next);
     }
 
+    void DisableWeapons()
+    {
+        foreach (GameObject weapon in _weapons)
+        {
+            weapon.SetActive(false);
+        }
+    }
+
+    void SwitchLeft(InputAction.CallbackContext context)
+    {
+        Cycle(-1);
+        Debug.Log("Switch Left");
+    }
+    
+    void SwitchRight(InputAction.CallbackContext context)
+    {
+        Cycle(1);
+        Debug.Log("Switch Right");
+    }
+
     private void SetActiveWeapon(WEAPON_TYPE index)
     {
         if (_weapons == null || (int)index >= _weapons.Count) return;
@@ -122,5 +212,6 @@ public class WeaponBrain : MonoBehaviour
         _currentWeaponIndex = index;
         _currentWeapon = next;
         _currentWeapon.SetActive(true);
+        OnWeaponChanged?.Invoke((int)index);
     }
 }

@@ -18,7 +18,7 @@ public class JetStreamBehaviour : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.GetComponent<PlayerTag>())
+        if (other.gameObject.GetComponentInParent<PlayerTag>())
             return;
         
         if (other.gameObject.GetComponentInParent<EnemyTag>())
@@ -27,7 +27,7 @@ public class JetStreamBehaviour : MonoBehaviour
         if (other.gameObject.GetComponent<BulletTag>())
         {
             other.gameObject.transform.forward = gameObject.transform.forward; 
-            other.gameObject.GetComponentInParent<EnemyReferences>().Rigidbody.AddForce(gameObject.transform.up * _speed);
+            other.gameObject.GetComponentInParent<EnemyReferences>().RigidBody.AddForce(gameObject.transform.up * _speed);
         }
     }
 }

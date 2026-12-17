@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
 public class WaveSpawner : MonoBehaviour
@@ -23,23 +25,49 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField, Min(0)] private int _enemyCountIncreasePerWave = 3;
     [SerializeField, Min(1)] private int _baseEnemyHealth = 100;
     [SerializeField, Min(0f)] private float _healthIncreasePerWave = 0.2f;
+    [SerializeField, Min(1)] private int _winningWave = 50;
 
     [Header("Debug")]
     [SerializeField] private int _currentWave;
     [SerializeField] private float _timeBeforeNextWave;
 
+    private int _aliveEnemies;
+
     public int CurrentWave => _currentWave;
     public float TimeBeforeNextWave => _timeBeforeNextWave;
+    public int AliveEnemies => _aliveEnemies;
 
     public event Action<int, int, int> OnWaveStarted;
+    public event Action<int> OnAliveEnemiesChanged;
+
+    public event Action Victory;
+
+    private bool finished = false;
+    private Coroutine waveLoopCoroutine;
 
     private void Start()
     {
-        StartCoroutine(WaveLoop());
+        waveLoopCoroutine = StartCoroutine(WaveLoop());
+    }
+
+    private void Update()
+    {
+        if (_currentWave == _winningWave)
+        {
+            StopCoroutine(waveLoopCoroutine);
+            _timeBeforeNextWave = 0;
+            if (_aliveEnemies == 0 && !finished)
+            {
+                finished = true;
+                SceneManager.LoadScene(5); //win scene
+            }
+        }
     }
 
     private IEnumerator WaveLoop()
     {
+        
+        
         _timeBeforeNextWave = _firstWaveDelay;
         while (_timeBeforeNextWave > 0f)
         {
@@ -49,6 +77,7 @@ public class WaveSpawner : MonoBehaviour
 
         while (true)
         {
+            
             _currentWave++;
             StartCoroutine(SpawnWave(_currentWave));
 
@@ -103,9 +132,29 @@ public class WaveSpawner : MonoBehaviour
 
         LifeSystem life = enemy.GetComponentInChildren<LifeSystem>();
         if (life)
+        {
             life.SetMaxHealth(health);
+            TrackEnemy(life);
+        }
         else
             Debug.LogWarning("WaveSpawner: enemy prefab has no LifeSystem.", enemy);
+    }
+
+    private void TrackEnemy(LifeSystem life)
+    {
+        bool isDead = false;
+
+        _aliveEnemies++;
+        OnAliveEnemiesChanged?.Invoke(_aliveEnemies);
+
+        life.OnDeath += () =>
+        {
+            if (isDead) return;
+            isDead = true;
+
+            _aliveEnemies--;
+            OnAliveEnemiesChanged?.Invoke(_aliveEnemies);
+        };
     }
 
     private GameObject GetRandomSpawnPoint()

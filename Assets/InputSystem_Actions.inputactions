@@ -1158,6 +1158,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "SetSMG",
+                    "type": "Button",
+                    "id": "e257f4fc-30ec-40b4-a7ae-33200c5ecfd7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "SetHandSlash",
                     "type": "Button",
                     "id": "aa7d3988-eb3d-4cea-bad4-5885340d06a1",
@@ -1304,7 +1314,7 @@
                 {
                     "name": "",
                     "id": "540f2424-539f-4243-85ec-90acb071daa2",
-                    "path": "<Keyboard>/3",
+                    "path": "<Keyboard>/4",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -1320,6 +1330,28 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "SetHandSlash",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ecea4719-5dcf-486e-9085-2410f3238c1e",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "SetSMG",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4b55cfce-efa9-4e66-b9d5-40305b1e2cc6",
+                    "path": "<Gamepad>/dpad/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "SetSMG",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

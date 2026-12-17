@@ -40,13 +40,16 @@ public class EnemyMotor : MonoBehaviour
 
     private void DeathHandle()
     {
-        Debug.Log("DeathHandle");
-        Destroy(gameObject, 1.5f);
+        if (!enabled) return;
+        enabled = false;
+
+        EnemyShooter shooter = _eReferences.EnemyRoot.GetComponentInChildren<EnemyShooter>();
+        if (shooter) shooter.enabled = false;
     }
 
     void FixedUpdate()
     {
-        Rigidbody rb = _eReferences.Rigidbody;
+        Rigidbody rb = _eReferences.RigidBody;
         Vector3 toPlayer = _playerPosition.position - rb.position;
 
         if (toPlayer.sqrMagnitude > 0.001f)
