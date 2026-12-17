@@ -9,6 +9,7 @@ public sealed class JetStreamLogic : MonoBehaviour
     [SerializeField] private PsybeamVfx _beam;
     [SerializeField] private GameObject _arms;
     [SerializeField] private Transform _leftIndex, _rightIndex;
+    [SerializeField, Range(0f, 0.5f)] private float _fingertipHeight = 0.36f;
     [SerializeField] private Transform _leftThumb, _rightThumb;
     [SerializeField] private AnimationClip _charge, _release;
     [SerializeField] private Renderer _staticArms;
@@ -136,17 +137,22 @@ public sealed class JetStreamLogic : MonoBehaviour
 
     private void AlignFingertips()
     {
-        // Lock the tip of the triangle to the sight line while preserving the motion in depth.
+        // Keep the triangle low in the frame without cancelling the reach of the animation.
         Transform view = View;
-        _arms.transform.position += Vector3.ProjectOnPlane(view.position - Fingertips, view.forward);
+        Vector3 tips = Fingertips;
+        float depth = Vector3.Dot(tips - view.position, view.forward);
+        Vector3 anchor = _player.Camera
+            ? _player.Camera.ViewportToWorldPoint(new Vector3(0.5f, _fingertipHeight, depth))
+            : view.position + view.forward * depth;
+        _arms.transform.position += anchor - tips;
     }
 
     private float Trace(out Ray ray, out RaycastHit hit)
     {
-        // The camera selects the aim point. Only the ray between the hands can deal damage.
+        // Aim straight ahead independently of the hands' screen position.
         Transform view = View;
         Ray aim = new Ray(view.position, view.forward);
-        // Start near the bottom of the triangle and rise towards the point indicated by the fingers.
+        // Both the visible beam and the damage ray start between the hands.
         Vector3 origin = (_leftThumb.position + _rightThumb.position) * 0.5f;
         Vector3 target = FirstHit(aim, _rayDistance, out RaycastHit aimed) ? aimed.point : aim.GetPoint(_rayDistance);
         Vector3 direction = target - origin;

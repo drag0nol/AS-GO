@@ -57,6 +57,7 @@ MonoBehaviour:
   - {fileID: 3108804729614801597}
   - {fileID: 6070184079890607300}
   - {fileID: 7383714595310152099}
+  _fpsBeamRadius: 0.135
   _length: 9.56
   _chargeSeconds: 1.5
   _beamSeconds: 3

@@ -1127,6 +1127,7 @@ MonoBehaviour:
   _arms: {fileID: 6834257741675542836}
   _leftIndex: {fileID: 7817079660104334124}
   _rightIndex: {fileID: 3516571042955960102}
+  _fingertipHeight: 0.36
   _leftThumb: {fileID: 3363062217345292756}
   _rightThumb: {fileID: 4494792546138574033}
   _charge: {fileID: -8980642018984860121, guid: 2ca9f267560005a4fbe80f280dce3650, type: 3}
@@ -2255,7 +2256,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ca9f267560005a4fbe80f280dce3650, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ca9f267560005a4fbe80f280dce3650, type: 3}
       propertyPath: m_LocalRotation.w

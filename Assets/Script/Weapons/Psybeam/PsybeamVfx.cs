@@ -9,6 +9,7 @@ public sealed class PsybeamVfx : MonoBehaviour
 
     [SerializeField] private MeshRenderer[] _renderers;
     [SerializeField] private MeshRenderer[] _fpsChargeOnly = System.Array.Empty<MeshRenderer>();
+    [SerializeField, Min(0.01f)] private float _fpsBeamRadius = 0.135f;
     [SerializeField, Min(0.1f)] private float _length = 6f;
     [SerializeField, Min(0f)] private float _chargeSeconds = 1.5f;
     [SerializeField, Min(0.1f)] private float _beamSeconds = 3f;
@@ -132,7 +133,7 @@ public sealed class PsybeamVfx : MonoBehaviour
             // In first person the emitter is just in front of the camera.
             if (!_playing && Application.IsPlaying(gameObject))
             {
-                _properties.SetFloat("_Radius", 0.045f);
+                _properties.SetFloat("_Radius", state.x < 0f ? 0.045f : _fpsBeamRadius);
                 _properties.SetFloat("_Spread", 0.19f);
                 _properties.SetFloat("_Glow", 0.22f);
                 // Large effects at the source obscure the beam when seen along its axis.
