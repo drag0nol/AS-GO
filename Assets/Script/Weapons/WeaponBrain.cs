@@ -63,6 +63,7 @@ public class WeaponBrain : MonoBehaviour
         Bind(_switchRightWeapon, SwitchRight);
         Bind(_switchAkimbo, SetAkimbo);
         Bind(_switchJet, SetJet);
+        Bind(_switchSMG, SetSMG);
         Bind(_switchHandSlash, SetHandSlash);
         Bind(_switchNone, SetNone);
         Bind(_leftAttackTrigger, FireLeft, StopFireLeft);
@@ -75,6 +76,7 @@ public class WeaponBrain : MonoBehaviour
         Unbind(_switchRightWeapon, SwitchRight);
         Unbind(_switchAkimbo, SetAkimbo);
         Unbind(_switchJet, SetJet);
+        Unbind(_switchSMG, SetSMG);
         Unbind(_switchHandSlash, SetHandSlash);
         Unbind(_switchNone, SetNone);
         Unbind(_leftAttackTrigger, FireLeft, StopFireLeft);
