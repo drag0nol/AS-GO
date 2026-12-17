@@ -19,13 +19,13 @@ public class HandLogic : MonoBehaviour
     
     void Reset()
     {
-        _fireRate = 0.3f;
+        _fireRate = 0.5f;
         _bulletsPerShot = 1;
     }
 
     void Start()
     {
-        _fireRate = 0.3f;
+        _fireRate = 0.5f;
         _bulletsPerShot = 1;
         
         
@@ -81,7 +81,6 @@ public class HandLogic : MonoBehaviour
 
     void CancelShoot()
     {
-        _isReadyToFire = true;
         _isAutomatic = false;
     }
     

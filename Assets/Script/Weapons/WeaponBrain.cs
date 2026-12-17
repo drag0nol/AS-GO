@@ -7,6 +7,7 @@ internal enum WEAPON_TYPE
 {
     AKIMBO,
     JETSTREAM,
+    SMG,
     HANDSLASH,
     NONE
 }
@@ -23,6 +24,7 @@ public class WeaponBrain : MonoBehaviour
     
     [SerializeField] private InputActionReference _switchAkimbo;
     [SerializeField] private InputActionReference _switchJet;
+    [SerializeField] private InputActionReference _switchSMG;
     [SerializeField] private InputActionReference _switchHandSlash;
     [SerializeField] private InputActionReference _switchNone;
 
@@ -59,6 +61,8 @@ public class WeaponBrain : MonoBehaviour
             _switchAkimbo.action.performed += SetAkimbo;
         if (_switchJet)
             _switchJet.action.performed += SetJet;
+        if (_switchSMG)
+            _switchSMG.action.performed += SetSMG;
         if (_switchHandSlash)
             _switchHandSlash.action.performed += SetHANDSLASH;
         
@@ -89,6 +93,8 @@ public class WeaponBrain : MonoBehaviour
             _switchAkimbo.action.performed -= SetAkimbo;
         if (_switchJet)
             _switchJet.action.performed -= SetJet;
+        if (_switchSMG)
+            _switchSMG.action.performed -= SetSMG;
         if (_switchHandSlash)
             _switchHandSlash.action.performed -= SetHANDSLASH;
         
@@ -164,6 +170,11 @@ public class WeaponBrain : MonoBehaviour
     void SetJet(InputAction.CallbackContext context)
     {
         SetActiveWeapon(WEAPON_TYPE.JETSTREAM);
+    }
+
+    void SetSMG(InputAction.CallbackContext context)
+    {
+        SetActiveWeapon(WEAPON_TYPE.SMG);
     }
 
     void SetHANDSLASH(InputAction.CallbackContext context)

@@ -13,7 +13,7 @@ public class HandBehaviour : MonoBehaviour
     void Reset()
     {
         _lifeSpan = 3f;
-        _damage = 15;
+        _damage = 2;
     }
     
     void Start()
@@ -21,7 +21,7 @@ public class HandBehaviour : MonoBehaviour
         Destroy(gameObject, _lifeSpan);
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnTriggerStay(Collider other)
     {
         if (other.gameObject.GetComponent<PlayerTag>() || other.gameObject.GetComponent<BulletTag>())
             return;
@@ -29,7 +29,6 @@ public class HandBehaviour : MonoBehaviour
         if (other.gameObject.GetComponentInParent<EnemyTag>())
             other.gameObject.GetComponent<EnemyReferences>().LifeSystem.TakeDamage(_damage);
             
-        Destroy(gameObject);
     }
 
 }

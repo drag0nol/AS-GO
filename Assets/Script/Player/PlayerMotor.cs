@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerMotor : MonoBehaviour
 {
@@ -48,12 +49,19 @@ public class PlayerMotor : MonoBehaviour
         _pRef.PlayerInput.OnMove += HandleMove;
         _pRef.PlayerInput.OnLook += HandleLook;
         _pRef.PlayerInput.OnSprint += handleSprint;
+
+        _pRef.LifeSystem.OnDeath += HandleDeath;
         
         _cameraPitch = Mathf.DeltaAngle(0f, _pRef.Camera.transform.eulerAngles.x);
         _cameraYawOffset = Mathf.DeltaAngle(
             _pRef.PlayerRoot.transform.eulerAngles.y,
             _pRef.Camera.transform.eulerAngles.y
         );
+    }
+
+    private void HandleDeath()
+    {
+        SceneManager.LoadScene(4); // Game Over
     }
 
     void OnDestroy()

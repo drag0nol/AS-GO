@@ -70,11 +70,8 @@ public class AkimboLogicLeft : MonoBehaviour
         
         _isReadyToFire = false;
         
-        while (_isAutomatic)
-        {
-            FireBullet();    
-            await Awaitable.WaitForSecondsAsync(_fireRate);
-        }
+        FireBullet();    
+        await Awaitable.WaitForSecondsAsync(_fireRate);
         
         _isReadyToFire = true;
     }
@@ -82,7 +79,6 @@ public class AkimboLogicLeft : MonoBehaviour
     void CancelShoot()
     {
         _isReadyToFire = true;
-        _isAutomatic = false;
     }
     
     void FireBullet()

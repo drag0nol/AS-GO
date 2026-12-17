@@ -562,14 +562,16 @@ MonoBehaviour:
   _switchRightWeapon: {fileID: -5220492201783245248, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _switchAkimbo: {fileID: -8510407500330516848, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _switchJet: {fileID: -2862981276677890814, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _switchSMG: {fileID: 5905709631121663801, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _switchHandSlash: {fileID: 8115270337827046188, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _switchNone: {fileID: 0}
   _weapons:
   - {fileID: 1545941697405817199}
   - {fileID: 5671684054262321412}
   - {fileID: 991950817220033473}
+  - {fileID: 5794709517301206035}
   - {fileID: 2807400156745219267}
-  _currentWeapon: {fileID: 0}
+  _currentWeapon: {fileID: 2807400156745219267}
   _currentWeaponIndex: 3
 --- !u!1 &3147690771388384928
 GameObject:
@@ -1111,7 +1113,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8016122281384012510
 Transform:
   m_ObjectHideFlags: 0
@@ -1142,9 +1144,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HandLogic
   _fireRate: 0.3
   _bulletsPerShot: 1
-  _bulletPrefab: {fileID: 4021111764421483265, guid: 029092232cb2fdc448b10fe9f56d3787, type: 3}
-  _bulletSpawn: {fileID: 0}
-  _weaponBrain: {fileID: 0}
+  _bulletPrefab: {fileID: 3982553719203745826, guid: 5298721b1bf66e04a912e95d1693e248, type: 3}
+  _bulletSpawn: {fileID: 2357725488747445700}
+  _weaponBrain: {fileID: 5533943441684120633}
   _isReadyToFire: 1
   _isAutomatic: 0
 --- !u!1 &5923939838707674360
