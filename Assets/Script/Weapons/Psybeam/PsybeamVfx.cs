@@ -6,10 +6,13 @@ public sealed class PsybeamVfx : MonoBehaviour
 {
     private static readonly int BeamState = Shader.PropertyToID("_BeamState");
     private const float ReleaseSeconds = 0.32f;
+    // PsybeamRays extends the tip from the emitter to the hit point over 90 ms.
+    private const float BeamTravelSeconds = 0.09f;
 
     [SerializeField] private MeshRenderer[] _renderers;
+    [SerializeField] private MeshRenderer _impactRays;
     [SerializeField] private MeshRenderer[] _fpsChargeOnly = System.Array.Empty<MeshRenderer>();
-    [SerializeField, Min(0.01f)] private float _fpsBeamRadius = 0.135f;
+    [SerializeField, Min(0.01f)] private float _fpsBeamRadius = 0.405f;
     [SerializeField, Min(0.1f)] private float _length = 6f;
     [SerializeField, Min(0f)] private float _chargeSeconds = 1.5f;
     [SerializeField, Min(0.1f)] private float _beamSeconds = 3f;
@@ -25,7 +28,6 @@ public sealed class PsybeamVfx : MonoBehaviour
     public float ChargeSeconds => _chargeSeconds;
     public float BeamSeconds => _beamSeconds;
 
-    // JetStream drives the effect and the hands from a single clock.
     public void SampleFrame(float elapsed, float distance)
     {
         _playing = false;
@@ -128,7 +130,7 @@ public sealed class PsybeamVfx : MonoBehaviour
         foreach (var part in _renderers)
         {
             if (!part) continue;
-            part.forceRenderingOff = false;
+            bool hide = part == _impactRays && state.y >= 0f && state.x < BeamTravelSeconds;
             part.GetPropertyBlock(_properties);
             // In first person the emitter is just in front of the camera.
             if (!_playing && Application.IsPlaying(gameObject))
@@ -137,8 +139,9 @@ public sealed class PsybeamVfx : MonoBehaviour
                 _properties.SetFloat("_Spread", 0.19f);
                 _properties.SetFloat("_Glow", 0.22f);
                 // Large effects at the source obscure the beam when seen along its axis.
-                part.forceRenderingOff = state.x >= 0f && System.Array.IndexOf(_fpsChargeOnly, part) >= 0;
+                hide |= state.x >= 0f && System.Array.IndexOf(_fpsChargeOnly, part) >= 0;
             }
+            part.forceRenderingOff = hide;
             _properties.SetVector(BeamState, state);
             part.SetPropertyBlock(_properties);
         }
