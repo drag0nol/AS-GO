@@ -424,6 +424,7 @@ MonoBehaviour:
   _bulletsPerShot: 1
   _bulletPrefab: {fileID: 3982553719203745826, guid: f7b7117bf30021b4785cf81826f6a4c9, type: 3}
   _bulletSpawn: {fileID: 6240759593304255691}
+  _shootTrigger: shoot_G
   _sightRange: 30
 --- !u!114 &9201711220965235401
 MonoBehaviour:
@@ -441,6 +442,7 @@ MonoBehaviour:
   _bulletsPerShot: 1
   _bulletPrefab: {fileID: 3982553719203745826, guid: f7b7117bf30021b4785cf81826f6a4c9, type: 3}
   _bulletSpawn: {fileID: 4572289500859679176}
+  _shootTrigger: shoot_D
   _sightRange: 30
 --- !u!1001 &8191656131389002527
 PrefabInstance:

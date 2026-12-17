@@ -8,15 +8,22 @@ public class EnemyShooter : MonoBehaviour
     [SerializeField] private GameObject _bulletPrefab;
     [SerializeField] private Transform _bulletSpawn;
 
+    [Header("Animation")]
+    [SerializeField] private string _shootTrigger;
+
     [Header("Sight")]
     [SerializeField] private float _sightRange = 30f;
 
     private Transform _player;
+    private Animator _animator;
     private float _nextShotTime;
 
     void Start()
     {
         _player = GameObject.FindGameObjectWithTag("Player").transform;
+        EnemyReferences refs = GetComponentInParent<EnemyReferences>();
+        Transform root = refs ? refs.EnemyRoot.transform : transform;
+        _animator = root.GetComponentInChildren<Animator>();
     }
 
     void Update()
@@ -55,6 +62,9 @@ public class EnemyShooter : MonoBehaviour
 
     void FireBullet()
     {
+        if (_animator && _animator.enabled && !string.IsNullOrEmpty(_shootTrigger))
+            _animator.SetTrigger(_shootTrigger);
+
         for (int i = _bulletsPerShot; i > 0; i--)
         {
             Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
