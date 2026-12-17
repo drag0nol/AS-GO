@@ -37,7 +37,6 @@ public class EnemyShooter : MonoBehaviour
 
         if (distance > _sightRange)
         {
-            Debug.Log("Sight: trop loin " + distance, this);
             return false;
         }
         if (distance < 0.01f) return true;
@@ -48,17 +47,14 @@ public class EnemyShooter : MonoBehaviour
         {
             if (hit.collider.GetComponentInParent<EnemyTag>()) continue;
             if (hit.collider.GetComponentInParent<PlayerReferences>()) continue;
-            Debug.Log("Sight: bloque par " + hit.collider.name + " layer " + hit.collider.gameObject.layer, hit.collider);
             return false;
         }
 
-        Debug.Log("Player un sight");
         return true;
     }
 
     void FireBullet()
     {
-        Debug.Log("FireBullet");
         for (int i = _bulletsPerShot; i > 0; i--)
         {
             Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
