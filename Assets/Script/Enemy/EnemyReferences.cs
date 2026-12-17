@@ -7,12 +7,12 @@ public class EnemyReferences : MonoBehaviour
     
     [SerializeField] private LifeSystem _lifeSystem;
     
-    [SerializeField] private Rigidbody _rigidbody;
+    [SerializeField] private Rigidbody rigidBody;
     
     public GameObject EnemyRoot => _enemyRoot;
     
     public LifeSystem LifeSystem => _lifeSystem;
     
-    public Rigidbody Rigidbody => _rigidbody;
+    public Rigidbody RigidBody => rigidBody;
     
 }
