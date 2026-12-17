@@ -1325,7 +1325,7 @@
                 {
                     "name": "",
                     "id": "4c45428f-c59a-4601-8ae0-bb82a6258aad",
-                    "path": "<Gamepad>/dpad/right",
+                    "path": "<Gamepad>/dpad/down",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",

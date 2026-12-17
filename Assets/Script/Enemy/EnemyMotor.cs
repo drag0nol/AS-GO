@@ -43,8 +43,11 @@ public class EnemyMotor : MonoBehaviour
         if (!enabled) return;
         enabled = false;
 
-        EnemyShooter shooter = _eReferences.EnemyRoot.GetComponentInChildren<EnemyShooter>();
-        if (shooter) shooter.enabled = false;
+        foreach (EnemyShooter shooter in _eReferences.EnemyRoot.GetComponentsInChildren<EnemyShooter>())
+            shooter.enabled = false;
+
+        Animator animator = _eReferences.EnemyRoot.GetComponentInChildren<Animator>();
+        if (animator) animator.enabled = false;
     }
 
     void FixedUpdate()
