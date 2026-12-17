@@ -18,7 +18,7 @@ public class JetStreamBehaviour : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.GetComponent<PlayerTag>())
+        if (other.gameObject.GetComponentInParent<PlayerTag>())
             return;
         
         if (other.gameObject.GetComponentInParent<EnemyTag>())

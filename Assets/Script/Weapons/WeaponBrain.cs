@@ -73,7 +73,7 @@ public class WeaponBrain : MonoBehaviour
         if (_switchSMG)
             _switchSMG.action.performed += SetSMG;
         if (_switchHandSlash)
-            _switchHandSlash.action.performed += SetHANDSLASH;
+            _switchHandSlash.action.performed += SetHandSlash;
         
         if (_leftAttackTrigger)
         {
@@ -104,7 +104,7 @@ public class WeaponBrain : MonoBehaviour
         if (_switchSMG)
             _switchSMG.action.performed -= SetSMG;
         if (_switchHandSlash)
-            _switchHandSlash.action.performed -= SetHANDSLASH;
+            _switchHandSlash.action.performed -= SetHandSlash;
         
         if (_leftAttackTrigger)
         {
@@ -166,10 +166,9 @@ public class WeaponBrain : MonoBehaviour
     private void StopFireLeft(InputAction.CallbackContext context) => LeftWeaponTriggerEnd?.Invoke();
     private void StopFireRight(InputAction.CallbackContext context) => RightWeaponTriggerEnd?.Invoke();
 
-    private void SwitchLeft(InputAction.CallbackContext context) => Cycle(-1);
-    private void SwitchRight(InputAction.CallbackContext context) => Cycle(1);
     private void SetAkimbo(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.AKIMBO);
     private void SetJet(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.JETSTREAM);
+    private void SetSMG(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.SMG);
     private void SetHandSlash(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.HANDSLASH);
     private void SetNone(InputAction.CallbackContext context) => SetActiveWeapon(WEAPON_TYPE.NONE);
 
@@ -191,16 +190,14 @@ public class WeaponBrain : MonoBehaviour
 
     void SwitchLeft(InputAction.CallbackContext context)
     {
+        Cycle(-1);
         Debug.Log("Switch Left");
-        int count = (int)WEAPON_TYPE.NONE;
-        SetActiveWeapon((WEAPON_TYPE)(((int)_currentWeaponIndex - 1 + count) % count));
     }
     
     void SwitchRight(InputAction.CallbackContext context)
     {
+        Cycle(1);
         Debug.Log("Switch Right");
-        int count = (int)WEAPON_TYPE.NONE;
-        SetActiveWeapon((WEAPON_TYPE)(((int)_currentWeaponIndex + 1) % count));
     }
 
     private void SetActiveWeapon(WEAPON_TYPE index)
@@ -212,30 +209,5 @@ public class WeaponBrain : MonoBehaviour
         _currentWeaponIndex = index;
         _currentWeapon = next;
         _currentWeapon.SetActive(true);
-    }
-
-    void SetAkimbo(InputAction.CallbackContext context)
-    {
-        SetActiveWeapon(WEAPON_TYPE.AKIMBO);
-    }
-    
-    void SetJet(InputAction.CallbackContext context)
-    {
-        SetActiveWeapon(WEAPON_TYPE.JETSTREAM);
-    }
-
-    void SetSMG(InputAction.CallbackContext context)
-    {
-        SetActiveWeapon(WEAPON_TYPE.SMG);
-    }
-
-    void SetHANDSLASH(InputAction.CallbackContext context)
-    {
-        SetActiveWeapon(WEAPON_TYPE.HANDSLASH);
-    }
-
-    void SetNONE()
-    {
-        SetActiveWeapon(WEAPON_TYPE.NONE);
     }
 }

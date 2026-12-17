@@ -23,7 +23,7 @@ public class HandBehaviour : MonoBehaviour
 
     void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.GetComponent<PlayerTag>() || other.gameObject.GetComponent<BulletTag>())
+        if (other.gameObject.GetComponentInParent<PlayerTag>() || other.gameObject.GetComponent<BulletTag>())
             return;
         
         if (other.gameObject.GetComponentInParent<EnemyTag>())

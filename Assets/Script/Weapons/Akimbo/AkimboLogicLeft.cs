@@ -1,17 +1,10 @@
+using System.Collections;
+using UnityEngine;
+
 public sealed class AkimboLogicLeft : AkimboLogic
 {
-    [Header("Weapons Settings")]
-    [SerializeField] private float _fireRate;
-    [SerializeField] private int _bulletsPerShot;
-    [SerializeField] private GameObject _bulletPrefab;
-    [SerializeField] private Transform _bulletSpawn;
-    
-    [Header("References")]
-    [SerializeField] private WeaponBrain _weaponBrain;
-    
     [Header("Booleans")]
     [SerializeField] private bool _isReadyToFire = true;
-    [SerializeField] private bool _isAutomatic = false;
     
     protected override bool LeftHand => true;
     
@@ -25,8 +18,6 @@ public sealed class AkimboLogicLeft : AkimboLogic
     {
         _fireRate = 0.3f;
         _bulletsPerShot = 1;
-        
-        
     }
 
     void OnEnable()
@@ -63,7 +54,6 @@ public sealed class AkimboLogicLeft : AkimboLogic
     
     async void Shoot()
     {
-        _isAutomatic = true;
         if (!_isReadyToFire) return;
         
         _isReadyToFire = false;
