@@ -61,7 +61,7 @@ public class PlayerMotor : MonoBehaviour
 
     private void HandleDeath()
     {
-        SceneManager.LoadScene(4); // Game Over
+        SceneManager.LoadScene("MenuGameOver"); // Game Over
     }
 
     void OnDestroy()
