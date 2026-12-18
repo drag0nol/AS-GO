@@ -18,6 +18,7 @@ public class HandBehaviour : MonoBehaviour
     
     void Start()
     {
+        if (AxolotlPalette.Current) AxolotlPalette.Current.Player.ApplyEffects(gameObject);
         Destroy(gameObject, _lifeSpan);
     }
 

@@ -2768,6 +2768,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   _menuPanel: {fileID: 3863909873526495186}
   _actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _portrait: {fileID: 0}
+  _weapons: {fileID: 0}
+  _hud: []
 --- !u!114 &2734665091965073380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2780,8 +2783,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 293496b20e97b3f48b0bc77081587ddb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Menu
-  _playScene: test palette 02
-  _menuScene: Menu
+  _session: {fileID: 0}
   _loadingScreen: {fileID: 5849778648674723595}
   _progressBar: {fileID: 8354230185271923434}
 --- !u!1 &9055554859679967491

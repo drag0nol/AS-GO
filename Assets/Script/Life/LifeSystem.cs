@@ -60,7 +60,6 @@ public class LifeSystem : MonoBehaviour
         _health = _maxHealth;
     }
 
-    /// <summary>Sets max health and refills health (used by the wave spawner).</summary>
     public void SetMaxHealth(int maxHealth)
     {
         _maxHealth = Mathf.Max(1, maxHealth);

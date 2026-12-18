@@ -57,7 +57,7 @@ Material:
     - _Speed: 1
     m_Colors:
     - _BeamState: {r: 0.04, g: -1, b: 0, a: 9.56}
-    - _Crest: {r: 0.8713672, g: 0.1221388, b: 0.2874409, a: 1}
-    - _Glint: {r: 0.9734455, g: 0.77582234, b: 0.8387991, a: 1}
+    - _Crest: {r: 1, g: 0.18447499, b: 0.21223073, a: 1}
+    - _Glint: {r: 1, g: 0.7529423, b: 0.7304609, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

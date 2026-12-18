@@ -47,7 +47,7 @@ Material:
     - _Speed: 1
     m_Colors:
     - _BeamState: {r: 0, g: -1, b: 0, a: 6}
-    - _Glint: {r: 0.9734455, g: 0.77582234, b: 0.8387991, a: 1}
+    - _Glint: {r: 1, g: 0.7529423, b: 0.7304609, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &162769809891224670

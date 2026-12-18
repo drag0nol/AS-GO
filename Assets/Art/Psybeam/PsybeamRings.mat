@@ -45,7 +45,7 @@ Material:
     - _Spread: 1
     m_Colors:
     - _BeamState: {r: 0, g: -1, b: 0, a: 6}
-    - _Crest: {r: 0.8713672, g: 0.1221388, b: 0.2874409, a: 1}
+    - _Crest: {r: 1, g: 0.18447499, b: 0.21223073, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &7805280458604553345

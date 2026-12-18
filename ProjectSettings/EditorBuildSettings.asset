@@ -6,23 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/_DemoScene.unity
-    guid: bdc23e3ea97e7cb428093b0458717735
-  - enabled: 1
-    path: Assets/Scenes/Menu/Menu.unity
-    guid: ca56d41265f48e04db75f2db9861def1
-  - enabled: 1
-    path: Assets/Scenes/Lab Test Z.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
-    path: Assets/Scenes/test palette 02.unity
-    guid: 383262656b52cf745859e077a643eed3
-  - enabled: 1
-    path: Assets/Scenes/Menu/MenuGameOver.unity
-    guid: e95e2e841bfcc8b46bc5199912e4cdb0
-  - enabled: 1
-    path: Assets/Scenes/Menu/MenuVictory.unity
-    guid: 0782ca54f3397e146aa3ab0fc9a9358d
+    path: Assets/Scenes/Game.unity
+    guid: 213e95ceb9f6d6b418e2e19c04f14d8b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

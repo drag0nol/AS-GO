@@ -576,8 +576,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 293496b20e97b3f48b0bc77081587ddb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  _playScene: test palette 02
-  _menuScene: Menu
+  _session: {fileID: 0}
   _loadingScreen: {fileID: 557207811116499858}
   _progressBar: {fileID: 6079273700366954492}
 --- !u!1 &5158225540548142045

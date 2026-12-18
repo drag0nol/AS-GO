@@ -13,7 +13,6 @@ public class PlayerInput : MonoBehaviour
 
     [SerializeField] private PlayerMotor _playerMotor;
     
-    // Events for input actions
     public event Action<Vector2> OnMove;
     public event Action<Vector2, bool> OnLook;
     public event Action<bool> OnSprint;
@@ -91,32 +90,23 @@ public class PlayerInput : MonoBehaviour
         OnLook?.Invoke(Vector2.zero, context.control.device is Gamepad);
     }
 
-    /*private void HandleGoUp(InputAction.CallbackContext context)
-    {
-        OnGoUp?.Invoke();
-    }*/
-
     private void EnableGoingUp(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingUp = true;
-        // Debug.Log("Going up start");
     }
     
     private void DisableGoingUp(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingUp = false;
-        // Debug.Log("Going up stop");
     }
     
     private void EnableGoingDown(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingDown = true;
-        // Debug.Log("Going down start");
     }
     
     private void DisableGoingDown(InputAction.CallbackContext context)
     {
         _playerMotor.IsGoingDown = false;
-        // Debug.Log("Going down stop");
     }
 }

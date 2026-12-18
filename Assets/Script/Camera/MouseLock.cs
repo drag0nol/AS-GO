@@ -34,16 +34,12 @@ public class MouseLock : MonoBehaviour
 
     private void LockCursor(InputAction.CallbackContext obj)
     {
-        // Debug.Log("mousedown");
-        
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
     }
 
     private void UnlockCursor(InputAction.CallbackContext obj)
     {
-        // Debug.Log("UnlockCursor");
-        
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }

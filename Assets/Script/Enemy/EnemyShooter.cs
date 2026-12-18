@@ -7,6 +7,7 @@ public class EnemyShooter : MonoBehaviour
     [SerializeField] private int _bulletsPerShot = 1;
     [SerializeField] private GameObject _bulletPrefab;
     [SerializeField] private Transform _bulletSpawn;
+    [SerializeField, Min(0.01f)] private float _projectileScale = 2f;
 
     [Header("Animation")]
     [SerializeField] private string _shootTrigger;
@@ -16,10 +17,12 @@ public class EnemyShooter : MonoBehaviour
 
     private Transform _player;
     private Animator _animator;
+    private AxolotlColor _appearance;
     private float _nextShotTime;
 
     void Start()
     {
+        _appearance = GetComponentInParent<AxolotlColor>();
         _player = GameObject.FindGameObjectWithTag("Player").transform;
         EnemyReferences refs = GetComponentInParent<EnemyReferences>();
         Transform root = refs ? refs.EnemyRoot.transform : transform;
@@ -28,18 +31,20 @@ public class EnemyShooter : MonoBehaviour
 
     void Update()
     {
-        if (Time.time < _nextShotTime) return;
-        if (!HasPlayerInSight()) return;
+        if (Time.timeScale == 0f || Time.time < _nextShotTime) return;
+        Vector3 origin = _bulletSpawn.position;
+        Vector3 toPlayer = _player.position - origin;
+        if (!HasPlayerInSight(origin, toPlayer)) return;
 
-        FireBullet();
+        Quaternion aim = toPlayer.sqrMagnitude > 0.0001f
+            ? Quaternion.LookRotation(toPlayer)
+            : _bulletSpawn.rotation;
+        FireBullet(origin, aim);
         _nextShotTime = Time.time + _fireRate;
     }
 
-    bool HasPlayerInSight()
+    bool HasPlayerInSight(Vector3 origin, Vector3 toTarget)
     {
-        Vector3 origin = _bulletSpawn.position;
-        Vector3 target = _player.position;
-        Vector3 toTarget = target - origin;
         float distance = toTarget.magnitude;
 
         if (distance > _sightRange)
@@ -60,14 +65,16 @@ public class EnemyShooter : MonoBehaviour
         return true;
     }
 
-    void FireBullet()
+    void FireBullet(Vector3 origin, Quaternion aim)
     {
         if (_animator && _animator.enabled && !string.IsNullOrEmpty(_shootTrigger))
             _animator.SetTrigger(_shootTrigger);
 
         for (int i = _bulletsPerShot; i > 0; i--)
         {
-            Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
+            var shot = Instantiate(_bulletPrefab, origin, aim);
+            shot.transform.localScale *= _projectileScale;
+            if (_appearance) _appearance.Skin?.ApplyEffects(shot);
         }
     }
 }

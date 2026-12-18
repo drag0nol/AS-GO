@@ -179,3 +179,7 @@ x86/
 # Unity project package dependencies
 !/Packages/manifest.json
 !/Packages/packages-lock.json
+
+# Blender backup files
+*.blend[0-9]*
+*.blend[0-9]*.meta

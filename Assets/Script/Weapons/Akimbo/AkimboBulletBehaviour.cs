@@ -21,6 +21,7 @@ public class AkimboBulletBehaviour : MonoBehaviour
     
     void Start()
     {
+        if (AxolotlPalette.Current) AxolotlPalette.Current.Player.ApplyEffects(gameObject);
         _rb.AddForce(transform.forward * _speed);
         Destroy(gameObject, _lifeSpan);
     }

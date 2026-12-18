@@ -42,7 +42,6 @@ public sealed class HandLogic : MonoBehaviour
         _bulletsPerShot = 1;
         Clear(ref current);
         current = Instantiate(_bulletPrefab, hand, false);
-        // Follow the animated hand through the swing, including when both hands move.
         if (current.TryGetComponent(out Rigidbody body))
             body.isKinematic = true;
         Destroy(current, _activeSeconds);
@@ -54,7 +53,6 @@ public sealed class HandLogic : MonoBehaviour
         _bulletsPerShot = 1;
         Clear(ref current);
         current = Instantiate(_bulletPrefab, hand, false);
-        // Follow the animated hand through the swing, including when both hands move.
         if (current.TryGetComponent(out Rigidbody body))
             body.isKinematic = true;
         Destroy(current, _activeSeconds);
@@ -138,8 +136,6 @@ public sealed class HandLogic : MonoBehaviour
     
     void FireBulletLeft()
     {
-        // Debug.Log("NTM RIDER");
-
         for (int i = _bulletsPerShot; i > 0; i--)
         {
             Instantiate(_bulletPrefab, _bulletSpawnLeft.position, _bulletSpawnLeft.rotation);
@@ -147,8 +143,6 @@ public sealed class HandLogic : MonoBehaviour
     }
     void FireBulletRight()
     {
-        // Debug.Log("NTM RIDER");
-
         for (int i = _bulletsPerShot; i > 0; i--)
         {
             Instantiate(_bulletPrefab, _bulletSpawnRight.position, _bulletSpawnRight.rotation);

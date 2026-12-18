@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5048269051299530462
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780119655649897120, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3982553719203745826, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: m_Name
+      value: Violet Akimbo
+      objectReference: {fileID: 0}
+    - target: {fileID: 6006518192054285700, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7da04a8debd520b4fb9cbe5c2fa223f8, type: 2}
+    - target: {fileID: 6795287223593152512, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5887aee1844e9fd46b88785765e7e50c, type: 2}
+    - target: {fileID: 7800892247912398061, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a3fb08d34c2b694478cac0173784ed29, type: 2}
+    - target: {fileID: 7899339696887318632, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: InitialModule.startColor.minColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899339696887318632, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: InitialModule.startColor.minColor.g
+      value: 0.6647059
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899339696887318632, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: InitialModule.startColor.minColor.r
+      value: 0.8088235
+      objectReference: {fileID: 0}
+    - target: {fileID: 8875375783381889298, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 900b51e66f658074c9dc40e5cecd121e, type: 2}
+    - target: {fileID: 9044122361898031366, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dcf6bd82ca24a54408ba4d1a448abc9d, type: 2}
+    m_RemovedComponents:
+    - {fileID: 161436847822169765, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3982553719203745826, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 161436847822169765}
+  m_SourcePrefab: {fileID: 100100000, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+--- !u!54 &3720161487336518092 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 8480180091924952850, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+  m_PrefabInstance: {fileID: 5048269051299530462}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8163850150989682428 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3982553719203745826, guid: 3ac8aeaca0cbcd445907b995aba53fab, type: 3}
+  m_PrefabInstance: {fileID: 5048269051299530462}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &161436847822169765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8163850150989682428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 279e7cea447edb741b21a63e2384d247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletBehaviour
+  _rb: {fileID: 3720161487336518092}
+  _lifeSpan: 10
+  _speed: 300
+  _damage: 15

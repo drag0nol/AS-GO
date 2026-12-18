@@ -1,9 +1,10 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using Unity.Cinemachine;
 
 public class PlayerMotor : MonoBehaviour
 {
     [SerializeField] private PlayerReferences _pRef;
+    [SerializeField] private CinemachineCamera _fpsCamera;
     
     [Header("Settings")]
     [SerializeField] private float _moveSpeed;
@@ -29,7 +30,7 @@ public class PlayerMotor : MonoBehaviour
     
     
     float _cameraPitch;
-    float _cameraYawOffset;
+    float _cameraYaw;
     bool _isSprinting;
     
     
@@ -50,18 +51,9 @@ public class PlayerMotor : MonoBehaviour
         _pRef.PlayerInput.OnLook += HandleLook;
         _pRef.PlayerInput.OnSprint += handleSprint;
 
-        _pRef.LifeSystem.OnDeath += HandleDeath;
-        
-        _cameraPitch = Mathf.DeltaAngle(0f, _pRef.Camera.transform.eulerAngles.x);
-        _cameraYawOffset = Mathf.DeltaAngle(
-            _pRef.PlayerRoot.transform.eulerAngles.y,
-            _pRef.Camera.transform.eulerAngles.y
-        );
-    }
-
-    private void HandleDeath()
-    {
-        SceneManager.LoadScene(4); // Game Over
+        Vector3 view = _pRef.Rigidbody.rotation.eulerAngles;
+        _cameraPitch = Mathf.DeltaAngle(0f, view.x);
+        _cameraYaw = view.y;
     }
 
     void OnDestroy()
@@ -97,12 +89,10 @@ public class PlayerMotor : MonoBehaviour
         if (_isGoingUp)
         {
             _pRef.Rigidbody.AddForce(Vector3.up * _moveSpeed, ForceMode.Acceleration);
-            // Debug.Log("Going Up");
         }
         if (_isGoingDown)
         {
             _pRef.Rigidbody.AddForce(Vector3.down * _moveSpeed, ForceMode.Acceleration);
-            // Debug.Log("Going Down");
         }
         
         Vector2 lookDelta;
@@ -116,31 +106,16 @@ public class PlayerMotor : MonoBehaviour
             _lookDirection = Vector2.zero;
         }
 
-        _pRef.PlayerRoot.transform.Rotate(Vector3.up, lookDelta.x, Space.World);
-
+        _cameraYaw = Mathf.Repeat(_cameraYaw + lookDelta.x, 360f);
         _cameraPitch = Mathf.Clamp(_cameraPitch - lookDelta.y, -90f, 90f);
-        
-        _pRef.transform.rotation = Quaternion.Euler(
-            _cameraPitch,
-            _pRef.PlayerRoot.transform.eulerAngles.y + _cameraYawOffset,
-            0f
-        );
-        
-        
-        // change FOV if sprinting
-        if (_isSprinting)
-        {
-            _pRef.Camera.fieldOfView = _FOV + _FOVAdder;
-        }
-        else
-        {
-            _pRef.Camera.fieldOfView = _FOV;
-        }
-        
-        
-        Debug.DrawRay(transform.position, Vector3.down * 1.1f, Color.red);  
-    }
+        _pRef.Rigidbody.MoveRotation(Quaternion.Euler(_cameraPitch, _cameraYaw, 0f));
 
+        float fov = _FOV + (_isSprinting ? _FOVAdder : 0f);
+        if (_fpsCamera)
+            _fpsCamera.Lens.FieldOfView = fov;
+        else
+            _pRef.Camera.fieldOfView = fov;
+    }
 
     void handleSprint(bool sprint)
     {
@@ -163,6 +138,11 @@ public class PlayerMotor : MonoBehaviour
 
     void HandleLook(Vector2 ctx, bool isGamepad)
     {
+        if (Time.timeScale == 0f && !isGamepad)
+        {
+            _lookDirection = Vector2.zero;
+            return;
+        }
         _lookIsGamepad = isGamepad;
         if (isGamepad)
             _lookDirection = ctx;

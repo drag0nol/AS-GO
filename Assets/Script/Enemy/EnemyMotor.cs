@@ -1,4 +1,5 @@
-using System;
+using System.Collections;
+using FisherStrike.Jade;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -18,16 +19,22 @@ public class EnemyMotor : MonoBehaviour
     
     [SerializeField] private Transform _playerPosition;
 
+    [Header("Death")]
+    [SerializeField, Min(0.01f)] private float _rollDuration = 0.65f;
+    [SerializeField, Min(0.1f)] private float _riseSpeed = 4f;
+
+    private Animator _animator;
+
     private void Awake()
     {
         _playerPosition = GameObject.FindGameObjectWithTag("Player").transform;
+        _eReferences.LifeSystem.OnDeath += DeathHandle;
+        _animator = _eReferences.EnemyRoot.GetComponentInChildren<Animator>();
+        if (_animator) _animator.updateMode = AnimatorUpdateMode.UnscaledTime;
     }
 
     private void Start()
     {
-        _eReferences.LifeSystem.OnDeath += DeathHandle;
-        
-        
         _moveSpeed *= 1 + Random.Range(-_moveSpeedVariation, _moveSpeedVariation);  
         _maxSpeed *= 1 + Random.Range(-_maxSpeedVariation, _maxSpeedVariation);  
         _eReferences.transform.localScale *= 1 + Random.Range(-scaleVariation, scaleVariation);
@@ -46,8 +53,48 @@ public class EnemyMotor : MonoBehaviour
         foreach (EnemyShooter shooter in _eReferences.EnemyRoot.GetComponentsInChildren<EnemyShooter>())
             shooter.enabled = false;
 
-        Animator animator = _eReferences.EnemyRoot.GetComponentInChildren<Animator>();
-        if (animator) animator.enabled = false;
+        if (_animator) _animator.enabled = false;
+
+        Rigidbody body = _eReferences.RigidBody;
+        body.detectCollisions = false;
+        body.isKinematic = true;
+
+        Camera camera = Camera.main;
+        float surface = camera && camera.TryGetComponent(out JadeUnderwater lake) ? lake.SurfaceHeight : 0f;
+        StartCoroutine(FloatToSurface(body.transform, surface));
+    }
+
+    private IEnumerator FloatToSurface(Transform body, float surface)
+    {
+        Quaternion start = body.rotation;
+        Vector3 heading = Vector3.ProjectOnPlane(body.forward, Vector3.up);
+        if (heading.sqrMagnitude < 0.001f)
+            heading = Vector3.Cross(body.right, Vector3.up);
+
+        Quaternion bellyUp = Quaternion.LookRotation(heading, Vector3.down);
+        for (float t = 0f; t < _rollDuration; t += Time.deltaTime)
+        {
+            body.rotation = Quaternion.Slerp(start, bellyUp, Mathf.SmoothStep(0f, 1f, t / _rollDuration));
+            yield return null;
+        }
+        body.rotation = bellyUp;
+
+        Vector3 position = body.position;
+        float waterline = surface - 0.15f * body.lossyScale.y;
+        float velocity = 0f;
+        while (Mathf.Abs(waterline - position.y) > 0.01f)
+        {
+            position.y = Mathf.SmoothDamp(position.y, waterline, ref velocity, 0.45f, _riseSpeed);
+            body.position = position;
+            yield return null;
+        }
+
+        for (float t = 0f; ; t += Time.deltaTime)
+        {
+            position.y = waterline + 0.06f * Mathf.Sin(t * 2f);
+            body.SetPositionAndRotation(position, bellyUp * Quaternion.AngleAxis(3f * Mathf.Sin(t * 1.5f), Vector3.forward));
+            yield return null;
+        }
     }
 
     void FixedUpdate()

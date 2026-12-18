@@ -89,7 +89,6 @@ public class SMGLogic : MonoBehaviour
         var reload = new WaitForSeconds(_reloadTime > 0f ? _reloadTime : DefaultReloadTime);
         while (true)
         {
-            // Let the full two-hand recoil loop play across consecutive shots.
             PlayHands("rafale");
             double nextShot = Time.timeAsDouble;
             for (int round = 0; round < MagazineSize; round++)
@@ -97,7 +96,6 @@ public class SMGLogic : MonoBehaviour
                 for (int i = 0; i < _bulletsPerShot; i++)
                     Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
 
-                // Schedule from the start of the magazine so frame rounding doesn't accumulate.
                 nextShot += _fireRate;
                 do { yield return null; } while (Time.timeAsDouble + 0.000001 < nextShot);
             }
