@@ -78,6 +78,12 @@ public class Menu : MonoBehaviour
     private void Reload(bool replay)
     {
         if (_isLoading) return;
+        // Leaving an online game goes back to the home menu, where a new one can be hosted or joined.
+        if (NetSession.Active)
+        {
+            replay = false;
+            NetSession.Instance.Shutdown();
+        }
         _replaying = replay;
         StartCoroutine(LoadRoutine());
     }
@@ -89,6 +95,7 @@ public class Menu : MonoBehaviour
         _loadingScreen.SetActive(true);
 
         yield return null;
+        if (NetSession.Instance) yield return NetSession.Instance.Close();
 
         AsyncOperation operation = SceneManager.LoadSceneAsync(gameObject.scene.buildIndex);
 

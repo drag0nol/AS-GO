@@ -17,17 +17,15 @@ public class EnemyMotor : MonoBehaviour
 
     [SerializeField] private float scaleVariation;
     
-    [SerializeField] private Transform _playerPosition;
-
     [Header("Death")]
     [SerializeField, Min(0.01f)] private float _rollDuration = 0.65f;
     [SerializeField, Min(0.1f)] private float _riseSpeed = 4f;
 
     private Animator _animator;
+    private bool _dead;
 
     private void Awake()
     {
-        _playerPosition = GameObject.FindGameObjectWithTag("Player").transform;
         _eReferences.LifeSystem.OnDeath += DeathHandle;
         _animator = _eReferences.EnemyRoot.GetComponentInChildren<Animator>();
         if (_animator) _animator.updateMode = AnimatorUpdateMode.UnscaledTime;
@@ -47,7 +45,8 @@ public class EnemyMotor : MonoBehaviour
 
     private void DeathHandle()
     {
-        if (!enabled) return;
+        if (_dead) return;
+        _dead = true;
         enabled = false;
 
         foreach (EnemyShooter shooter in _eReferences.EnemyRoot.GetComponentsInChildren<EnemyShooter>())
@@ -58,6 +57,9 @@ public class EnemyMotor : MonoBehaviour
         Rigidbody body = _eReferences.RigidBody;
         body.detectCollisions = false;
         body.isKinematic = true;
+
+        // Multiplayer copies only stop here: the host moves the corpse for them.
+        if (NetSession.IsReplica) return;
 
         Camera camera = Camera.main;
         float surface = camera && camera.TryGetComponent(out JadeUnderwater lake) ? lake.SurfaceHeight : 0f;
@@ -100,7 +102,8 @@ public class EnemyMotor : MonoBehaviour
     void FixedUpdate()
     {
         Rigidbody rb = _eReferences.RigidBody;
-        Vector3 toPlayer = _playerPosition.position - rb.position;
+        Transform target = NetworkPlayer.NearestTarget(rb.position);
+        Vector3 toPlayer = target ? target.position - rb.position : Vector3.zero;
 
         if (toPlayer.sqrMagnitude > 0.001f)
         {

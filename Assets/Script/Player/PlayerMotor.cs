@@ -27,6 +27,7 @@ public class PlayerMotor : MonoBehaviour
     
     public bool IsGoingUp { get => _isGoingUp; set => _isGoingUp = value; }
     public bool IsGoingDown { get => _isGoingDown; set => _isGoingDown = value; }
+    public bool InputLocked { get; set; }
     
     
     float _cameraPitch;
@@ -65,6 +66,12 @@ public class PlayerMotor : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (InputLocked)
+        {
+            _lookDirection = Vector2.zero;
+            return;
+        }
+
         Vector3 dir = _moveDirection;
         dir.x *= _strafeMultiplier;
         if (dir.z < 0f) dir.z *= _backwardMultiplier;

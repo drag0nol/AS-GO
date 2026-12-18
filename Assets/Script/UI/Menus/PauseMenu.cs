@@ -82,21 +82,30 @@ public class PauseMenu : MonoBehaviour
         MenuFocus.SelectFirst(_menuPanel);
     }
 
-    public void ShowDefeat(GameObject results)
+    public bool IsOpen => _menuPanel.activeSelf;
+    public bool IsResuming => _resuming;
+
+    public void ShowDefeat(GameObject results) => ShowResults(results, true);
+
+    public void ShowResults(GameObject results, bool defeated)
     {
         if (_defeated) return;
         _defeated = true;
         MenuFocus.ClearSelection();
         _menuPanel.SetActive(false);
-        Freeze(true);
+        Freeze(defeated);
         results.SetActive(true);
         MenuFocus.SelectFirst(results);
     }
 
     private void Freeze(bool defeated)
     {
-        Time.timeScale = 0f;
-        AudioListener.pause = true;
+        // Online the world keeps running: only this player's controls are cut.
+        if (!NetSession.Active)
+        {
+            Time.timeScale = 0f;
+            AudioListener.pause = true;
+        }
         if (_mouseLock) _mouseLock.enabled = false;
         if (_weapons) _weapons.enabled = false;
         foreach (var panel in _hud) panel.SetActive(false);

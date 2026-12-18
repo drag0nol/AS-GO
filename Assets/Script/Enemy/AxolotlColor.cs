@@ -19,8 +19,20 @@ public sealed class AxolotlColor : MonoBehaviour
         _life.OnDeath += TurnGray;
 
         if (!AxolotlPalette.Current) return;
-        Skin = AxolotlPalette.Current.PickEnemy();
-        ApplyMaterials(Skin.Body, Skin.Gills);
+        Apply(AxolotlPalette.Current.PickEnemy());
+    }
+
+    public int Row => Skin != null && AxolotlPalette.Current ? AxolotlPalette.Current.RowOf(Skin) : 0;
+
+    public void SetRow(int row)
+    {
+        if (AxolotlPalette.Current) Apply(AxolotlPalette.Current.GetSkin(row));
+    }
+
+    private void Apply(AxolotlSkin skin)
+    {
+        Skin = skin;
+        ApplyMaterials(skin.Body, skin.Gills);
     }
 
     private void OnDestroy()

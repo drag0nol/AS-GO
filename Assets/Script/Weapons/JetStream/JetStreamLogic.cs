@@ -58,10 +58,12 @@ public sealed class JetStreamLogic : MonoBehaviour
         _started = Time.timeAsDouble;
         _firing = true;
         PlayHands("JetStream Charge");
+        if (NetworkPlayer.Local) NetworkPlayer.Local.ReportBeam(true);
     }
 
     private void StopShot()
     {
+        if (_firing && NetworkPlayer.Local) NetworkPlayer.Local.ReportBeam(false);
         _firing = false;
         _nextDamage.Clear();
         _beam.gameObject.SetActive(false);
@@ -137,6 +139,7 @@ public sealed class JetStreamLogic : MonoBehaviour
         {
             RaycastHit candidate = _hits[i];
             if (candidate.collider.transform.IsChildOf(_player.transform)) continue;
+            if (candidate.collider.GetComponentInParent<PlayerTag>()) continue; // no friendly fire
             if (!nearest.collider || candidate.distance < nearest.distance) nearest = candidate;
         }
         return nearest.collider != null;

@@ -55,9 +55,23 @@ public class LifeSystem : MonoBehaviour
         _health = _maxHealth;
     }
 
-    private void Start()
+    // Awake and not Start: network health received at spawn must not be reset afterwards.
+    private void Awake()
     {
         _health = _maxHealth;
+    }
+
+    // Set on multiplayer copies of an enemy: hits are sent to the host, which owns the health.
+    public Action<int> DamageRedirect { get; set; }
+
+    public void Replicate(int health, int maxHealth)
+    {
+        _maxHealth = Mathf.Max(1, maxHealth);
+        health = Mathf.Clamp(health, 0, _maxHealth);
+        if (health == _health) return;
+        if (health > _health) OnHeal?.Invoke(_health, health);
+        else OnDamage?.Invoke(_health, health);
+        Health = health;
     }
 
     public void SetMaxHealth(int maxHealth)
@@ -67,7 +81,7 @@ public class LifeSystem : MonoBehaviour
     }
 
     public void Heal(int amount) {
-        if (IsDead) Death();
+        if (IsDead) return;
 
         int newHealth = Mathf.Min(Health + amount, _maxHealth);
 
@@ -77,7 +91,12 @@ public class LifeSystem : MonoBehaviour
     }
 
     public void TakeDamage(int amount) {
-        if (IsDead) Death();
+        if (IsDead) return;
+        if (DamageRedirect != null)
+        {
+            DamageRedirect(amount);
+            return;
+        }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         if (DebugInvincible) return;
         Debug.Log($"{gameObject.name} took {amount} damage.");

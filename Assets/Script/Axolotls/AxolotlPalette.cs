@@ -70,6 +70,8 @@ public sealed class AxolotlPalette : MonoBehaviour
     public static AxolotlPalette Current { get; private set; }
     public AxolotlSkin Player => _skins[_selection];
     public AxolotlSkin GetSkin(int row) => _skins[row];
+    public int PlayerRow => _selection;
+    public int RowOf(AxolotlSkin skin) => System.Array.IndexOf(_skins, skin);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetSelection()

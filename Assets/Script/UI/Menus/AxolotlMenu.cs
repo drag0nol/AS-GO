@@ -7,7 +7,7 @@ public sealed class AxolotlMenu : MonoBehaviour
     [System.Serializable]
     private struct ThemedButton
     {
-        public Button button;
+        public Selectable button;
         public Image border;
         public TMP_Text label;
         public int row;
@@ -48,7 +48,7 @@ public sealed class AxolotlMenu : MonoBehaviour
         foreach (var view in _buttons)
         {
             int row = view.row;
-            if (row >= 0) view.button.onClick.AddListener(() => Choose(row));
+            if (row >= 0 && view.button is Button choice) choice.onClick.AddListener(() => Choose(row));
         }
         ApplySkin();
     }

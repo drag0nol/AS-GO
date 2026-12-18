@@ -110,6 +110,7 @@ public sealed class HandLogic : MonoBehaviour
         
         _isReadyToFire = false;
         
+        if (NetworkPlayer.Local) NetworkPlayer.Local.ReportSwing(false);
         FireBulletRight();    
         await Awaitable.WaitForSecondsAsync(_fireRate);
         
@@ -123,6 +124,7 @@ public sealed class HandLogic : MonoBehaviour
         
         _isReadyToFire = false;
         
+        if (NetworkPlayer.Local) NetworkPlayer.Local.ReportSwing(true);
         FireBulletLeft();
         await Awaitable.WaitForSecondsAsync(_fireRate);
         

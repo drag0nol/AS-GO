@@ -12,6 +12,9 @@ public class SMGBulletBehaviour : MonoBehaviour
     [SerializeField] private int _damage;
 
 
+    // Copy of another player's shot: visible, but the damage is dealt on their side.
+    public bool Cosmetic { get; set; }
+
     void Reset()
     {
         _lifeSpan = 10f;
@@ -21,7 +24,7 @@ public class SMGBulletBehaviour : MonoBehaviour
     
     void Start()
     {
-        if (AxolotlPalette.Current) AxolotlPalette.Current.Player.ApplyEffects(gameObject);
+        if (!Cosmetic && AxolotlPalette.Current) AxolotlPalette.Current.Player.ApplyEffects(gameObject);
         _rb.AddForce(transform.forward * _speed);
         Destroy(gameObject, _lifeSpan);
     }
@@ -31,7 +34,7 @@ public class SMGBulletBehaviour : MonoBehaviour
         if (other.gameObject.GetComponentInParent<PlayerTag>() || other.gameObject.GetComponent<BulletTag>())
             return;
         
-        if (other.gameObject.GetComponentInParent<EnemyTag>())
+        if (!Cosmetic && other.gameObject.GetComponentInParent<EnemyTag>())
             other.gameObject.GetComponent<EnemyReferences>().LifeSystem.TakeDamage(_damage);
             
         Destroy(gameObject);

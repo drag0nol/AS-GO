@@ -56,8 +56,22 @@ public sealed class GameSession : MonoBehaviour
         MenuFocus.ClearSelection();
         _home.SetActive(false);
 
-        _player.transform.SetPositionAndRotation(_startView.position, _startView.rotation);
+        PlaceAtStart();
         _menuCamera.Priority = _fpsCamera.Priority.Value - 1;
+    }
+
+    // Online players start side by side instead of inside each other.
+    public void PlaceAtStart()
+    {
+        int slot = NetSession.Active ? (int)(Unity.Netcode.NetworkManager.Singleton.LocalClientId % NetSession.MaxPlayers) : 0;
+        Vector3 position = _startView.position + _startView.right * (slot * 2.5f);
+        _player.transform.SetPositionAndRotation(position, _startView.rotation);
+        _player.Rigidbody.position = position;
+    }
+
+    public void ShowNetworkResult(bool victory)
+    {
+        _pause.ShowResults(victory ? _victory : _defeat, !victory);
     }
 
     private void OnIntroCameraUpdated(CinemachineBrain brain)
@@ -80,13 +94,14 @@ public sealed class GameSession : MonoBehaviour
 
     private void ShowDefeat()
     {
-        if (!_gameplay.activeSelf) return;
+        // Online, the game is only lost when everyone is down (see NetworkGameState).
+        if (!_gameplay.activeSelf || NetSession.Active) return;
         _pause.ShowDefeat(_defeat);
     }
 
     private void ShowVictory()
     {
-        if (!_gameplay.activeSelf) return;
+        if (!_gameplay.activeSelf || NetSession.Active) return;
         if (_player.LifeSystem.IsDead) return;
         _gameplay.SetActive(false);
         Time.timeScale = 0f;

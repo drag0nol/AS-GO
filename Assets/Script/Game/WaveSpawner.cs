@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -48,8 +49,22 @@ public class WaveSpawner : MonoBehaviour
         _timeBeforeNextWave = Mathf.Max(0f, _timeBeforeNextWave - Time.deltaTime);
     }
 
+    public void RegisterReplica(GameObject enemy, LifeSystem life) => OnEnemySpawned?.Invoke(enemy, life);
+
+    public void Replicate(int wave, int seconds, int alive)
+    {
+        _currentWave = wave;
+        if (Mathf.CeilToInt(_timeBeforeNextWave) != seconds) _timeBeforeNextWave = seconds;
+        if (_aliveEnemies == alive) return;
+        _aliveEnemies = alive;
+        OnAliveEnemiesChanged?.Invoke(alive);
+    }
+
     private IEnumerator Start()
     {
+        // In multiplayer only the host runs the waves.
+        if (NetSession.IsReplica) yield break;
+
         _timeBeforeNextWave = _firstWaveDelay;
         while (_timeBeforeNextWave > 0f)
             yield return null;
@@ -121,6 +136,7 @@ public class WaveSpawner : MonoBehaviour
         }
 
         life.SetMaxHealth(health);
+        if (NetSession.Active) enemy.GetComponent<NetworkObject>().Spawn(true);
         TrackEnemy(enemy, life);
         return true;
     }

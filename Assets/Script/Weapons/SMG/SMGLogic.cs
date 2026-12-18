@@ -94,7 +94,10 @@ public class SMGLogic : MonoBehaviour
             for (int round = 0; round < MagazineSize; round++)
             {
                 for (int i = 0; i < _bulletsPerShot; i++)
+                {
                     Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
+                    if (NetworkPlayer.Local) NetworkPlayer.Local.ReportShot(SHOT_TYPE.SMG, _bulletSpawn, _leftHeld);
+                }
 
                 nextShot += _fireRate;
                 do { yield return null; } while (Time.timeAsDouble + 0.000001 < nextShot);

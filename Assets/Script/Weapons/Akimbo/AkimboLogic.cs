@@ -69,7 +69,10 @@ public class AkimboLogic : MonoBehaviour
                 _characterAnimator.SetTrigger(LeftHand ? "shoot_G" : "shoot_D");
 
             for (int i = 0; i < _bulletsPerShot; i++)
+            {
                 Instantiate(_bulletPrefab, _bulletSpawn.position, _bulletSpawn.rotation);
+                if (NetworkPlayer.Local) NetworkPlayer.Local.ReportShot(SHOT_TYPE.AKIMBO, _bulletSpawn, LeftHand);
+            }
 
             yield return delay;
         }

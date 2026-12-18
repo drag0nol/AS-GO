@@ -15,15 +15,15 @@ public class EnemyShooter : MonoBehaviour
     [Header("Sight")]
     [SerializeField] private float _sightRange = 30f;
 
-    private Transform _player;
+    private NetworkEnemy _network;
     private Animator _animator;
     private AxolotlColor _appearance;
     private float _nextShotTime;
 
-    void Start()
+    void Awake()
     {
         _appearance = GetComponentInParent<AxolotlColor>();
-        _player = GameObject.FindGameObjectWithTag("Player").transform;
+        _network = GetComponentInParent<NetworkEnemy>();
         EnemyReferences refs = GetComponentInParent<EnemyReferences>();
         Transform root = refs ? refs.EnemyRoot.transform : transform;
         _animator = root.GetComponentInChildren<Animator>();
@@ -33,13 +33,16 @@ public class EnemyShooter : MonoBehaviour
     {
         if (Time.timeScale == 0f || Time.time < _nextShotTime) return;
         Vector3 origin = _bulletSpawn.position;
-        Vector3 toPlayer = _player.position - origin;
+        Transform target = NetworkPlayer.NearestTarget(origin);
+        if (!target) return;
+        Vector3 toPlayer = target.position - origin;
         if (!HasPlayerInSight(origin, toPlayer)) return;
 
         Quaternion aim = toPlayer.sqrMagnitude > 0.0001f
             ? Quaternion.LookRotation(toPlayer)
             : _bulletSpawn.rotation;
-        FireBullet(origin, aim);
+        PlayShot(origin, aim);
+        if (_network) _network.BroadcastShot(this, origin, aim);
         _nextShotTime = Time.time + _fireRate;
     }
 
@@ -58,14 +61,14 @@ public class EnemyShooter : MonoBehaviour
         foreach (RaycastHit hit in hits)
         {
             if (hit.collider.GetComponentInParent<EnemyTag>()) continue;
-            if (hit.collider.GetComponentInParent<PlayerReferences>()) continue;
+            if (hit.collider.GetComponentInParent<PlayerTag>()) continue;
             return false;
         }
 
         return true;
     }
 
-    void FireBullet(Vector3 origin, Quaternion aim)
+    public void PlayShot(Vector3 origin, Quaternion aim)
     {
         if (_animator && _animator.enabled && !string.IsNullOrEmpty(_shootTrigger))
             _animator.SetTrigger(_shootTrigger);
