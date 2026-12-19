@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 // "Multi" panel of the home menu. The PLAY button stays a pure solo game.
@@ -11,14 +12,19 @@ public sealed class MultiplayerMenu : MonoBehaviour
     [SerializeField] private Button _openButton;
     [SerializeField] private Button _hostButton;
     [SerializeField] private Button _joinButton;
-    [SerializeField] private TMP_InputField _address;
+    [FormerlySerializedAs("_address")]
+    [SerializeField] private TMP_InputField _code;
     [SerializeField] private TMP_Text _status;
 
-    private const string AddressKey = "multiplayer.address";
+    private TMP_Text _hostLabel;
+    private string _hostText;
+    private bool _inLobby;
 
     private void Start()
     {
-        _address.text = PlayerPrefs.GetString(AddressKey, "127.0.0.1");
+        _code.text = string.Empty;
+        _hostLabel = _hostButton.GetComponentInChildren<TMP_Text>(true);
+        _hostText = _hostLabel.text;
         _network.StatusChanged += Refresh;
         Refresh();
         // Show why we were sent back to the menu.
@@ -39,7 +45,7 @@ public sealed class MultiplayerMenu : MonoBehaviour
 
     public void Close()
     {
-        _network.CancelJoin();
+        _network.Leave();
         _panel.SetActive(false);
         _main.SetActive(true);
         _openButton.Select();
@@ -47,14 +53,37 @@ public sealed class MultiplayerMenu : MonoBehaviour
 
     public void Host()
     {
-        if (!_network.Connecting) _network.Host();
+        // The same button hosts, then starts the game from the lobby.
+        if (_network.InLobby) _network.StartGame();
+        else if (!_network.Connecting) _network.Host();
     }
 
     public void Join()
     {
-        if (_network.Connecting) return;
-        PlayerPrefs.SetString(AddressKey, _address.text);
-        _network.Join(_address.text);
+        if (_network.Connecting || _network.InLobby) return;
+        _network.Join(_code.text);
+    }
+
+    private void Update()
+    {
+        bool lobby = _network.InLobby;
+        if (lobby != _inLobby) ShowLobby(lobby);
+        if (!lobby) return;
+
+        string wait = _network.IsHost ? "(code copié)" : "- en attente de l'hôte";
+        string text = $"Code : {_network.Code}\nJoueurs {NetworkPlayer.All.Count}/{NetSession.MaxPlayers} {wait}";
+        if (_status.text != text) _status.text = text;
+    }
+
+    private void ShowLobby(bool lobby)
+    {
+        _inLobby = lobby;
+        _code.gameObject.SetActive(!lobby);
+        _joinButton.gameObject.SetActive(!lobby);
+        _hostButton.gameObject.SetActive(!lobby || _network.IsHost);
+        _hostLabel.text = lobby ? "LANCER" : _hostText;
+        if (!lobby) Refresh();
+        if (_panel.activeInHierarchy) MenuFocus.SelectFirst(_panel);
     }
 
     private void Refresh()

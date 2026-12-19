@@ -6,15 +6,24 @@ public sealed class NetworkGameState : NetworkBehaviour
 {
     private enum Outcome : byte { Running, Victory, Defeat }
 
+    private readonly NetworkVariable<bool> _started = new();
     private readonly NetworkVariable<int> _wave = new();
     private readonly NetworkVariable<int> _seconds = new();
     private readonly NetworkVariable<int> _alive = new();
     private readonly NetworkVariable<Outcome> _outcome = new();
 
     public static NetworkGameState Current { get; private set; }
+    public bool Started => _started.Value;
     public bool IsOver => _outcome.Value != Outcome.Running;
 
+    private bool _entered;
     private bool _shown;
+
+    // Host only: sends everyone from the lobby into the game.
+    public void Begin()
+    {
+        if (IsServer) _started.Value = true;
+    }
 
     public override void OnNetworkSpawn()
     {
@@ -38,6 +47,12 @@ public sealed class NetworkGameState : NetworkBehaviour
         if (!IsSpawned) return;
         var session = NetSession.Instance;
         var waves = session.Waves;
+
+        if (Started && !_entered)
+        {
+            _entered = true;
+            session.Session.Play();
+        }
 
         if (IsServer)
         {

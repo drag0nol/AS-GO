@@ -105,11 +105,11 @@ public class PlayerMotor : MonoBehaviour
         Vector2 lookDelta;
         if (_lookIsGamepad)
         {
-            lookDelta = _lookDirection * _gamepadLookSpeed * Time.fixedDeltaTime;
+            lookDelta = _lookDirection * _gamepadLookSpeed * GameSettings.GamepadSensitivity * Time.fixedDeltaTime;
         }
         else
         {
-            lookDelta = _lookDirection * 0.1f * _lookSpeed;
+            lookDelta = _lookDirection * 0.1f * _lookSpeed * GameSettings.MouseSensitivity;
             _lookDirection = Vector2.zero;
         }
 

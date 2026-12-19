@@ -1,21 +1,24 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Net;
-using System.Net.NetworkInformation;
-using System.Net.Sockets;
+using System.Threading.Tasks;
 using TMPro;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
+using Unity.Services.Authentication;
+using Unity.Services.Core;
+using Unity.Services.Relay;
+using Unity.Services.Relay.Models;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Peer-to-peer session: one player hosts (server + client), the others connect straight to their IP.
+// One player hosts (server + client), the others join with the host's code. Traffic goes through
+// Unity Relay, so nobody has to open a port or use a VPN.
 // Solo play never starts the NetworkManager, so none of this runs.
 public sealed class NetSession : MonoBehaviour
 {
-    public const ushort Port = 7777;
     public const int MaxPlayers = 4;
     private const string FullReason = "La partie est complète";
+    private const string StartedReason = "La partie a déjà commencé";
+    private const string ConnectionType = "dtls";
 
     [Header("Network")]
     [SerializeField] private NetworkManager _manager;
@@ -42,12 +45,18 @@ public sealed class NetSession : MonoBehaviour
     public WaveSpawner Waves => _waves;
     public PauseMenu Pause => _pause;
 
+    public bool IsHost => Active && _manager.IsServer;
+    public bool InLobby => Active && !Connecting && !Started;
+    public string Code => _code;
+    private static bool Started => NetworkGameState.Current && NetworkGameState.Current.Started;
+
     public string Status { get; private set; } = string.Empty;
     public bool Connecting { get; private set; }
     public event System.Action StatusChanged;
 
     private static string _pendingStatus = string.Empty;
-    private string _address;
+    private string _code;
+    private int _attempt;
     private bool _leaving;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -85,49 +94,107 @@ public sealed class NetSession : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    public void Host()
+    public async void Host()
     {
-        if (_manager.IsListening) return;
-        _transport.SetConnectionData("127.0.0.1", Port, "0.0.0.0");
-        _manager.ConnectionApprovalCallback = Approve;
-        if (!_manager.StartHost())
+        if (_manager.IsListening || Connecting) return;
+        int attempt = Begin("Création de la partie...");
+        try
         {
-            SetStatus($"Impossible d'héberger : le port {Port} est-il déjà utilisé ?");
-            return;
-        }
+            await SignIn();
+            // The host does not count as a relay connection.
+            var allocation = await RelayService.Instance.CreateAllocationAsync(MaxPlayers - 1);
+            string code = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
+            if (Abandoned(attempt)) return;
 
-        _address = LocalAddress();
-        Instantiate(_statePrefab).GetComponent<NetworkObject>().Spawn();
-        SetStatus(string.Empty);
-        _session.Play();
+            _transport.SetRelayServerData(AllocationUtils.ToRelayServerData(allocation, ConnectionType));
+            _manager.ConnectionApprovalCallback = Approve;
+            if (!_manager.StartHost())
+            {
+                Fail("Impossible d'héberger la partie");
+                return;
+            }
+
+            _code = code;
+            GUIUtility.systemCopyBuffer = code;
+            Connecting = false;
+            Instantiate(_statePrefab).GetComponent<NetworkObject>().Spawn();
+            SetStatus(string.Empty);
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogException(exception);
+            if (!Abandoned(attempt)) Fail("Impossible de créer la partie : vérifiez la connexion Internet");
+        }
     }
 
-    public void Join(string address)
+    public async void Join(string code)
     {
-        if (_manager.IsListening) return;
-        address = string.IsNullOrWhiteSpace(address) ? "127.0.0.1" : address.Trim();
-        if (!IPAddress.TryParse(address, out _))
+        if (_manager.IsListening || Connecting) return;
+        code = string.IsNullOrWhiteSpace(code) ? string.Empty : code.Trim().ToUpperInvariant();
+        if (code.Length == 0)
         {
-            SetStatus("Adresse IP invalide");
+            SetStatus("Entrez le code de la partie");
             return;
         }
 
-        _transport.SetConnectionData(address, Port);
-        _transport.MaxConnectAttempts = 8;
-        _address = address;
+        int attempt = Begin("Connexion...");
+        try
+        {
+            await SignIn();
+            var allocation = await RelayService.Instance.JoinAllocationAsync(code);
+            if (Abandoned(attempt)) return;
+
+            _transport.SetRelayServerData(AllocationUtils.ToRelayServerData(allocation, ConnectionType));
+            _code = code;
+            if (!_manager.StartClient()) Fail("Impossible de lancer la connexion");
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogException(exception);
+            if (!Abandoned(attempt)) Fail("Aucune partie trouvée : vérifiez le code et la connexion Internet");
+        }
+    }
+
+    // Only the host can start, once everyone it was waiting for is in the lobby.
+    public void StartGame()
+    {
+        if (InLobby && IsHost && NetworkGameState.Current) NetworkGameState.Current.Begin();
+    }
+
+    // Cancels a connection in progress, or leaves the lobby.
+    public void Leave()
+    {
+        if (!Connecting && !InLobby) return;
+        _attempt++;
+        Connecting = false;
+        SetStatus(string.Empty);
+        if (!_manager.IsListening) return;
+        Shutdown();
+        StartCoroutine(Reload());
+    }
+
+    private int Begin(string status)
+    {
         Connecting = true;
-        SetStatus("Connexion...");
-        if (_manager.StartClient()) return;
-        Connecting = false;
-        SetStatus("Impossible de lancer la connexion");
+        SetStatus(status);
+        return ++_attempt;
     }
 
-    public void CancelJoin()
+    // True when the player cancelled or the scene was reloaded while we were waiting for Unity.
+    private bool Abandoned(int attempt) => !this || attempt != _attempt;
+
+    private void Fail(string status)
     {
-        if (!Connecting) return;
         Connecting = false;
-        _manager.Shutdown();
-        SetStatus(string.Empty);
+        SetStatus(status);
+    }
+
+    private static async Task SignIn()
+    {
+        if (UnityServices.State != ServicesInitializationState.Initialized)
+            await UnityServices.InitializeAsync();
+        if (!AuthenticationService.Instance.IsSignedIn)
+            await AuthenticationService.Instance.SignInAnonymouslyAsync();
     }
 
     public void Shutdown()
@@ -157,17 +224,19 @@ public sealed class NetSession : MonoBehaviour
         string info = string.Empty;
         if (Active && !Connecting && _player.gameObject.activeInHierarchy)
         {
-            string role = _manager.IsServer ? "Hôte" : "Connecté à";
-            info = $"{role} {_address}   Joueurs {NetworkPlayer.All.Count}/{MaxPlayers}";
+            info = $"Code : {_code}   Joueurs {NetworkPlayer.All.Count}/{MaxPlayers}";
         }
         if (_info.text != info) _info.text = info;
     }
 
     private void Approve(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
     {
-        response.Approved = _manager.ConnectedClientsIds.Count < MaxPlayers;
+        string refusal = Started ? StartedReason
+            : _manager.ConnectedClientsIds.Count >= MaxPlayers ? FullReason
+            : string.Empty;
+        response.Approved = refusal.Length == 0;
         response.CreatePlayerObject = response.Approved;
-        response.Reason = response.Approved ? string.Empty : FullReason;
+        response.Reason = refusal;
     }
 
     private void OnClientConnected(ulong id)
@@ -175,7 +244,6 @@ public sealed class NetSession : MonoBehaviour
         if (_manager.IsServer || id != _manager.LocalClientId) return;
         Connecting = false;
         SetStatus(string.Empty);
-        _session.Play();
     }
 
     private void OnClientDisconnected(ulong id)
@@ -184,10 +252,11 @@ public sealed class NetSession : MonoBehaviour
 
         if (Connecting)
         {
-            bool full = _manager.DisconnectReason == FullReason;
+            string reason = _manager.DisconnectReason;
+            bool refused = reason == FullReason || reason == StartedReason;
             Connecting = false;
             _manager.Shutdown();
-            SetStatus(full ? FullReason : "Aucune partie trouvée à cette adresse");
+            SetStatus(refused ? reason : "Impossible de rejoindre la partie");
             return;
         }
 
@@ -224,24 +293,5 @@ public sealed class NetSession : MonoBehaviour
     {
         Status = status;
         StatusChanged?.Invoke();
-    }
-
-    // The addresses other players can type. A VPN adds its own, so the home network ones come first.
-    private static string LocalAddress()
-    {
-        var found = new List<string>();
-        foreach (var card in NetworkInterface.GetAllNetworkInterfaces())
-        {
-            if (card.OperationalStatus != OperationalStatus.Up ||
-                card.NetworkInterfaceType == NetworkInterfaceType.Loopback) continue;
-            var properties = card.GetIPProperties();
-            if (properties.GatewayAddresses.Count == 0) continue;
-            foreach (var unicast in properties.UnicastAddresses)
-                if (unicast.Address.AddressFamily == AddressFamily.InterNetwork)
-                    found.Add(unicast.Address.ToString());
-        }
-
-        found.Sort((a, b) => b.StartsWith("192.168.").CompareTo(a.StartsWith("192.168.")));
-        return found.Count == 0 ? "127.0.0.1" : string.Join(" ou ", found);
     }
 }

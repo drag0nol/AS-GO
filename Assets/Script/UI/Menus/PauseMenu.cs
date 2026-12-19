@@ -51,13 +51,13 @@ public class PauseMenu : MonoBehaviour
 
     private void OnPause(InputAction.CallbackContext context)
     {
-        if (_lastToggleFrame == Time.frameCount) return;
+        if (SettingsMenu.IsOpen || _lastToggleFrame == Time.frameCount) return;
         Toggle();
     }
 
     private void OnCancel(InputAction.CallbackContext context)
     {
-        if (_lastToggleFrame == Time.frameCount) return;
+        if (SettingsMenu.IsOpen || _lastToggleFrame == Time.frameCount) return;
         if (_menuPanel.activeSelf) Toggle();
     }
 
