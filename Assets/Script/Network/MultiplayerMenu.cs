@@ -23,6 +23,7 @@ public sealed class MultiplayerMenu : MonoBehaviour
     private void Start()
     {
         _code.text = string.Empty;
+        _code.characterLimit = NetSession.MaxCodeLength;
         _hostLabel = _hostButton.GetComponentInChildren<TMP_Text>(true);
         _hostText = _hostLabel.text;
         _network.StatusChanged += Refresh;

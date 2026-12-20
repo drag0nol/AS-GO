@@ -16,6 +16,11 @@ using UnityEngine.SceneManagement;
 public sealed class NetSession : MonoBehaviour
 {
     public const int MaxPlayers = 4;
+    // Format of a Relay join code, see the SDK documentation of JoinRequest.
+    public const int MaxCodeLength = 12;
+    private const int MinCodeLength = 6;
+    private const string CodeCharacters = "6789BCDFGHJKLMNPQRTW";
+    private const string BadCodeStatus = "Code invalide : vérifiez le code de la partie";
     private const string FullReason = "La partie est complète";
     private const string StartedReason = "La partie a déjà commencé";
     private const string ConnectionType = "dtls";
@@ -136,6 +141,12 @@ public sealed class NetSession : MonoBehaviour
             SetStatus("Entrez le code de la partie");
             return;
         }
+        // A malformed code is a typing mistake: asking Relay would only get us an HTTP 400.
+        if (!IsWellFormed(code))
+        {
+            SetStatus(BadCodeStatus);
+            return;
+        }
 
         int attempt = Begin("Connexion...");
         try
@@ -148,12 +159,34 @@ public sealed class NetSession : MonoBehaviour
             _code = code;
             if (!_manager.StartClient()) Fail("Impossible de lancer la connexion");
         }
+        // A wrong or expired code is expected: no LogException, which reports to the Unity dashboard.
+        catch (RelayServiceException exception) when (IsBadCode(exception.Reason))
+        {
+            Debug.LogWarning($"Join code refused by Relay: {exception.Reason}");
+            if (!Abandoned(attempt)) Fail(BadCodeStatus);
+        }
         catch (System.Exception exception)
         {
             Debug.LogException(exception);
             if (!Abandoned(attempt)) Fail("Aucune partie trouvée : vérifiez le code et la connexion Internet");
         }
     }
+
+    private static bool IsWellFormed(string code)
+    {
+        if (code.Length < MinCodeLength || code.Length > MaxCodeLength) return false;
+        foreach (char character in code)
+        {
+            if (CodeCharacters.IndexOf(character) < 0) return false;
+        }
+        return true;
+    }
+
+    private static bool IsBadCode(RelayExceptionReason reason) =>
+        reason == RelayExceptionReason.JoinCodeNotFound
+        || reason == RelayExceptionReason.EntityNotFound
+        || reason == RelayExceptionReason.InvalidArgument
+        || reason == RelayExceptionReason.InvalidRequest;
 
     // Only the host can start, once everyone it was waiting for is in the lobby.
     public void StartGame()
